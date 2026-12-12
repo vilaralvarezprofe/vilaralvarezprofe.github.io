@@ -41,7 +41,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`ludoteca/`](ludoteca/), [`recursos/`](recursos/), [`herramientas/`](herramientas/), [`proyectos/`](proyectos/) y [`sobre-mi/`](sobre-mi/) | Páginas de cada sección. |
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
 | [`script.js`](script.js) | Menú móvil y redirección de enlaces antiguos de Inicio a las páginas de sección. |
-| [`assets/`](assets/) | Ilustración de la portada y capturas optimizadas de la Ludoteca. |
+| [`assets/`](assets/) | Ilustración de la portada, retrato de Mercedes y capturas de la Ludoteca. |
 | [`juegos/`](juegos/) | [Panel PRL](juegos/panel-prl/), [Detectives de riesgos](juegos/detectives-de-riesgos/) y [Auditoría PRL](juegos/auditoria-prl/) (versión 3). |
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |
