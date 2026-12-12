@@ -19,7 +19,7 @@ Dos juegos por equipos para trabajar la **prevención de riesgos laborales** en 
 
 ## El proyecto por dentro
 
-La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. En **Herramientas** ya puedes consultar el apartado **Webs de interés**. **Recursos**, **Herramientas digitales** y **Mis proyectos** están en preparación. En **Sobre mí** puedes ver quién está detrás de la web.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. En **Herramientas**, las **Webs de interés** se organizan por actividad. **Recursos** y **Mis proyectos** están en preparación. En **Sobre mí** puedes ver quién está detrás de la web.
 
 <details>
 <summary><strong>Cómo abrir la web en local</strong></summary>
