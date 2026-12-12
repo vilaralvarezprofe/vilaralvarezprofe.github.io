@@ -7,6 +7,7 @@ Prototipo de estructura e identidad visual para una web educativa personal. El n
 - index.html: estructura de la página y seis secciones de navegación.
 - styles.css: paleta, tipografía, diseño adaptable y estados visuales.
 - script.js: apertura y cierre del menú en pantallas pequeñas.
+- AGENTS.md: propósito, alcance e instrucciones de trabajo para agentes, basados en la documentación aprobada de Notion y las indicaciones posteriores de Mercedes.
 - juegos/panel-prl/index.html: juego Panel PRL.
 - juegos/detectives-de-riesgos/index.html: juego Detectives de riesgos.
 - .gitignore: archivos locales y salidas que no deben incorporarse al repositorio.
@@ -30,14 +31,15 @@ Los juegos conservan su contenido, diseño y funcionamiento originales. Son aut�
 
 Abre index.html en un navegador. Las fuentes Fraunces e Inter se cargan desde Google Fonts; si no hay conexión, se mostrarán las tipografías de reserva del sistema.
 
-## Subir los archivos a GitHub
+## Control de cambios y publicación
 
-1. Crea o abre el repositorio privado destinado al proyecto.
-2. Sube los archivos de la web y la carpeta `juegos`, conservando su estructura, y confirma el cambio en la rama de trabajo.
-3. Mantén GitHub Pages desactivado hasta que autorices expresamente la publicación.
+Repositorio: https://github.com/vilaralvarezprofe/mercedesvilaralvarez.github.io
 
-Subir el código al repositorio no publica la web. Al activar GitHub Pages, el sitio puede quedar accesible públicamente aunque el repositorio sea privado, según el plan y la configuración de GitHub. Consulta la documentación de GitHub Pages:
-https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+Mercedes autorizó el 12 de diciembre de 2026 hacer commit y push automáticamente al terminar cada cambio solicitado, y publicar la web en GitHub Pages. Estas indicaciones sustituyen la restricción anterior de mantener la publicación desactivada. El procedimiento completo está en `AGENTS.md`.
+
+La publicación se configura desde la rama `main`, carpeta raíz. Los cambios subidos a esa rama actualizarán la web mediante GitHub Pages. El sitio utiliza archivos estáticos; `.nojekyll` evita que se transformen mediante Jekyll.
+
+Comprobar el despliegue antes de afirmar que una actualización está disponible públicamente. El sitio sigue en desarrollo: las secciones vacías y las funcionalidades pendientes indicadas arriba no representan contenido o funciones terminadas.
 
 ## Cambios de contenido
 
