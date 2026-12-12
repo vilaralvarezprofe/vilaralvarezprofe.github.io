@@ -429,12 +429,6 @@ h1 {
   padding-block: 8px 48px;
 }
 
-.tool-directory h2 {
-  margin-bottom: 24px;
-  font-size: clamp(1.9rem, 3.5vw, 2.65rem);
-  line-height: 1.1;
-}
-
 .tool-category {
   --tool-accent: var(--orange);
 }
@@ -451,7 +445,7 @@ h1 {
   --tool-accent: var(--bergamot);
 }
 
-.tool-category h3 {
+.tool-category h2 {
   margin-bottom: 12px;
   font: 600 clamp(1.3rem, 2vw, 1.65rem)/1.2 var(--font-display);
   letter-spacing: -0.02em;
