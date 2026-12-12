@@ -632,6 +632,96 @@ h1 {
   margin-inline: auto;
 }
 
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.game-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--orange);
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+.game-card-detectives {
+  border-top-color: var(--lavender);
+}
+
+.game-card-header {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.game-topic {
+  max-width: 18rem;
+  margin: 0;
+  color: #6b5b67;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.game-number {
+  color: #6b5b67;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.game-card h3 {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.game-description {
+  margin-bottom: 1.25rem;
+  color: #5e5661;
+  font-size: 0.93rem;
+}
+
+.game-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: auto 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.game-details li {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cream);
+  color: #5e5661;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.game-card-detectives .button {
+  background: #E6DDF0;
+}
+
+.games-note {
+  margin: 1rem 0 0;
+  color: #645c67;
+  font-size: 0.78rem;
+}
+
 .empty-state {
   display: flex;
   min-height: 125px;
@@ -785,6 +875,10 @@ h1 {
 }
 
 @media (max-width: 760px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
   .section-wrap,
   .header-inner,
   .footer-inner {
