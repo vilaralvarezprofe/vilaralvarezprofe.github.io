@@ -33,9 +33,11 @@ Abre index.html en un navegador. Las fuentes Fraunces e Inter se cargan desde Go
 
 ## Control de cambios y publicación
 
-Repositorio: https://github.com/vilaralvarezprofe/mercedesvilaralvarez.github.io
+Repositorio: https://github.com/vilaralvarezprofe/vilaralvarezprofe.github.io
 
-Web pública: https://vilaralvarezprofe.github.io/mercedesvilaralvarez.github.io/
+Web pública: https://vilaralvarezprofe.github.io/
+
+El repositorio se llama `vilaralvarezprofe.github.io` para servir la web en la raíz del sitio de usuario de GitHub Pages.
 
 Mercedes autorizó el 12 de diciembre de 2026 hacer commit y push automáticamente al terminar cada cambio solicitado, y publicar la web en GitHub Pages. Estas indicaciones sustituyen la restricción anterior de mantener la publicación desactivada. El procedimiento completo está en `AGENTS.md`.
 

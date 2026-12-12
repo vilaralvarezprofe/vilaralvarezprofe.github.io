@@ -69,7 +69,7 @@ Diseñar para escritorio y móvil. La navegación es horizontal en escritorio y 
 ## Tecnología y mantenimiento
 
 - Continuar sobre este único proyecto, actualmente HTML, CSS y JavaScript estáticos. No reconstruirlo ni migrarlo sin necesidad y autorización.
-- Mantener compatibilidad con GitHub Pages y con el alojamiento del proyecto bajo una subruta. Usar enlaces relativos para archivos y juegos locales.
+- El repositorio remoto es `vilaralvarezprofe/vilaralvarezprofe.github.io` y la URL pública es `https://vilaralvarezprofe.github.io/`, en la raíz del sitio de usuario de GitHub Pages. Mantener enlaces relativos para archivos y juegos locales y conservar la compatibilidad con subrutas.
 - No introducir servidores, bases de datos, servicios de pago o dependencias complejas innecesarias.
 - Al desarrollar el catálogo modular, separar los datos de cada contenido de su presentación para alimentar listados, búsqueda y filtros sin duplicarlos.
 - Organizar y optimizar los recursos propios. Evitar cargar juegos pesados en la portada: cargar sus archivos al abrirlos.
