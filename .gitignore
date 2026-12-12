@@ -1,0 +1,22 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+
+# Dependencias y salidas de compilación, si se incorporan en el futuro
+node_modules/
+dist/
+build/
+
+# Registros locales
+*.log
+npm-debug.log*
+
+# Variables de entorno: no subir secretos
+.env
+.env.*
+!.env.example
