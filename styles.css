@@ -278,13 +278,6 @@ h1 {
   content: "";
 }
 
-.hero-lede {
-  max-width: 470px;
-  margin-bottom: clamp(10px, 2.3svh, 21px);
-  color: #5e5661;
-  line-height: 1.65;
-}
-
 .button {
   display: inline-flex;
   min-height: 45px;
@@ -435,6 +428,7 @@ h1 {
 .tool-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 20px;
   padding-bottom: 40px;
 }
@@ -455,6 +449,23 @@ h1 {
 .tool-group p {
   margin: 0;
   color: #5e5661;
+}
+
+.tool-group .tool-status {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.reference-links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.85rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.reference-links a {
+  text-underline-offset: 0.2em;
 }
 
 .game-grid {
@@ -511,12 +522,6 @@ h1 {
   margin: 0;
   font-size: 0.89rem;
   line-height: 1.45;
-}
-
-.games-note {
-  margin: 1rem 0 0;
-  color: #645c67;
-  font-size: 0.78rem;
 }
 
 .about-section {
@@ -721,10 +726,6 @@ h1 {
     font-size: clamp(1.75rem, min(8.8vw, 5.3svh), 3.4rem);
   }
 
-  .hero-lede {
-    font-size: 0.95rem;
-  }
-
   .hero-notebook {
     order: -1;
     max-width: 225px;
@@ -890,11 +891,6 @@ h1 {
     line-height: 1.04;
   }
 
-  .hero-lede {
-    font-size: 0.86rem;
-    line-height: 1.38;
-  }
-
   .hero-notebook {
     max-height: clamp(76px, 18svh, 164px);
   }
@@ -919,7 +915,6 @@ h1 {
   }
 
   .hero h1,
-  .hero-lede,
   .home-links h2 {
     margin-bottom: 8px;
   }
@@ -965,11 +960,6 @@ h1 {
   .hero h1 {
     margin-bottom: 8px;
     font-size: clamp(1.55rem, min(5vw, 8svh), 2.7rem);
-  }
-
-  .hero-lede {
-    margin-bottom: 8px;
-    font-size: 0.875rem;
   }
 
   .home-links h2 {
