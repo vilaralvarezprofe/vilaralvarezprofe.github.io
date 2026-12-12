@@ -1,50 +1,58 @@
-# Site educativo
+# [![Crear, experimentar y compartir educación. Mercedes · Formación Profesional](.github/readme/portada.webp)](https://vilaralvarezprofe.github.io/)
 
-Prototipo de estructura e identidad visual para una web educativa personal. El nombre «Site educativo» es provisional y no constituye una marca aprobada.
+Soy **Mercedes**, docente de Formación Profesional. Aquí comparto juegos y actividades que creo para el aula. Si quieres probarlos con tu grupo, solo necesitas un navegador.
 
-## Archivos
+**[Visitar la web ↗](https://vilaralvarezprofe.github.io/)** · [Ir a la Ludoteca](https://vilaralvarezprofe.github.io/#ludoteca)
 
-- index.html: estructura de la página y seis secciones de navegación.
-- styles.css: paleta, tipografía, diseño adaptable y estados visuales.
-- script.js: apertura y cierre del menú en pantallas pequeñas.
-- AGENTS.md: propósito, alcance e instrucciones de trabajo para agentes, basados en la documentación aprobada de Notion y las indicaciones posteriores de Mercedes.
-- juegos/panel-prl/index.html: juego Panel PRL.
-- juegos/detectives-de-riesgos/index.html: juego Detectives de riesgos.
-- .gitignore: archivos locales y salidas que no deben incorporarse al repositorio.
+## ¿Jugamos?
 
-## Alcance de esta entrega
+Dos juegos por equipos para trabajar la **prevención de riesgos laborales** en Itinerario Personal para la Empleabilidad I (IPE I). Podéis empezar sin registro.
 
-Incluye la portada, navegación y las secciones Ludoteca, Recursos, Herramientas, Mis proyectos y Sobre mí. Sigue la identidad visual aprobada: Fraunces e Inter, crema, tinta, naranja, bergamota y lavanda.
+<p align="center">
+  <a href="https://vilaralvarezprofe.github.io/juegos/panel-prl/"><img src=".github/readme/panel-prl.webp" width="48%" alt="Jugar a Panel PRL. Tablero con una frase a medio resolver."></a>
+  <a href="https://vilaralvarezprofe.github.io/juegos/detectives-de-riesgos/"><img src=".github/readme/detectives-de-riesgos.webp" width="48%" alt="Jugar a Detectives de riesgos. Dos escenas de una oficina para comparar."></a>
+</p>
 
-La Ludoteca incorpora dos juegos reales de Prevención de Riesgos Laborales para IPE I, seleccionados por Mercedes. Las demás secciones están preparadas para recibir materiales auténticos cuando se seleccionen.
+**[Panel PRL ↗](https://vilaralvarezprofe.github.io/juegos/panel-prl/)** · ¿Gastáis los puntos en una vocal o probáis con otra consonante? Descifrad la frase y resolved el reto de cada uno de los **8 paneles**.
 
-Cada juego tiene una ficha con su descripción y un enlace para jugar en una nueva pestaña. El menú móvil también funciona. El buscador, los filtros, las descargas y la vista previa de PDF todavía no están implementados.
+**[Detectives de riesgos ↗](https://vilaralvarezprofe.github.io/juegos/detectives-de-riesgos/)** · ¿Qué ha cambiado en el puesto de trabajo? Buscad **5 diferencias** en cada uno de los **3 escenarios** y explicad qué riesgo supone cada cambio antes de señalarlo.
 
-## Juegos de la Ludoteca
+## El proyecto por dentro
 
-- **Panel PRL:** ocho paneles para descifrar frases y resolver retos por equipos. Copia íntegra del archivo original `Panel_PRL.html`.
-- **Detectives de riesgos:** comparación de escenas para localizar factores de riesgo en tres escenarios, con marcador por equipos. Copia íntegra del archivo original `Detectives_de_riesgos_IPE_I.html`.
+La web está en desarrollo. **Inicio** y **Ludoteca** ya se pueden explorar. **Recursos**, **Herramientas**, **Mis proyectos** y **Sobre mí** tienen su espacio reservado. «Site educativo» es un nombre provisional.
 
-Los juegos conservan su contenido, diseño y funcionamiento originales. Son autónomos: sus estilos, scripts e imágenes están incluidos en sus respectivos HTML. No necesitan acceso a Dropbox ni servicios adicionales. Detectives de riesgos ocupa unos 16,5 MB por sus imágenes integradas; solo se carga al abrir el juego, no al visitar la portada.
+<details>
+<summary><strong>Cómo abrir la web en local</strong></summary>
 
-## Vista previa local
+Descarga el repositorio y abre [`index.html`](index.html) en tu navegador. No hace falta instalar nada. Las tipografías Fraunces e Inter se cargan desde Google Fonts. Sin conexión se usan las fuentes del sistema.
 
-Abre index.html en un navegador. Las fuentes Fraunces e Inter se cargan desde Google Fonts; si no hay conexión, se mostrarán las tipografías de reserva del sistema.
+Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. Puedes abrirlo por separado. [Detectives de riesgos](juegos/detectives-de-riesgos/index.html) pesa unos 16,5 MB y solo se descarga al abrir el juego.
 
-## Control de cambios y publicación
+</details>
 
-Repositorio: https://github.com/vilaralvarezprofe/vilaralvarezprofe.github.io
+<details>
+<summary><strong>Dónde está cada cosa</strong></summary>
 
-Web pública: https://vilaralvarezprofe.github.io/
+| Archivo o carpeta | Contenido |
+| --- | --- |
+| [`index.html`](index.html) | Portada, navegación, seis secciones y fichas de los juegos. |
+| [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
+| [`script.js`](script.js) | Apertura y cierre del menú móvil. |
+| [`juegos/`](juegos/) | Originales de [Panel PRL](juegos/panel-prl/) y [Detectives de riesgos](juegos/detectives-de-riesgos/). |
+| [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
+| [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |
 
-El repositorio se llama `vilaralvarezprofe.github.io` para servir la web en la raíz del sitio de usuario de GitHub Pages.
+Quedan pendientes el buscador, los filtros, las descargas de recursos y la vista previa de PDF.
 
-Mercedes autorizó el 12 de diciembre de 2026 hacer commit y push automáticamente al terminar cada cambio solicitado, y publicar la web en GitHub Pages. Estas indicaciones sustituyen la restricción anterior de mantener la publicación desactivada. El procedimiento completo está en `AGENTS.md`.
+</details>
 
-La publicación se configura desde la rama `main`, carpeta raíz. Los cambios subidos a esa rama actualizarán la web mediante GitHub Pages. El sitio utiliza archivos estáticos; `.nojekyll` evita que se transformen mediante Jekyll.
+<details>
+<summary><strong>Cómo añadir un juego y publicar los cambios</strong></summary>
 
-Comprobar el despliegue antes de afirmar que una actualización está disponible públicamente. El sitio sigue en desarrollo: las secciones vacías y las funcionalidades pendientes indicadas arriba no representan contenido o funciones terminadas.
+1. Incorpora únicamente materiales seleccionados y autorizados por Mercedes.
+2. Guarda el juego y sus dependencias en una subcarpeta de `juegos/`. Conserva el contenido y el funcionamiento del original.
+3. Añade su ficha a la Ludoteca en `index.html` y comprueba el enlace relativo en móvil y escritorio.
+4. Sigue el [procedimiento de revisión, commit y push](AGENTS.md). GitHub Pages publica desde la raíz de `main` y [`.nojekyll`](.nojekyll) evita el procesamiento con Jekyll.
+5. Comprueba el despliegue y los archivos modificados en [la web publicada](https://vilaralvarezprofe.github.io/).
 
-## Cambios de contenido
-
-No añadas materiales al sitio sin seleccionarlos y autorizarlos. Para añadir más juegos, guarda cada HTML con sus dependencias en una subcarpeta de `juegos` e incorpora su ficha y enlace en la sección Ludoteca de `index.html`.
+</details>
