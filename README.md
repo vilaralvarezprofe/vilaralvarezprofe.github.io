@@ -19,7 +19,7 @@ Dos juegos por equipos para trabajar la **prevención de riesgos laborales** en 
 
 ## El proyecto por dentro
 
-La web está en desarrollo. **Inicio** y **Ludoteca** ya se pueden explorar. **Recursos**, **Herramientas**, **Mis proyectos** y **Sobre mí** tienen su espacio reservado. «Site educativo» es un nombre provisional.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. La Ludoteca aparece justo debajo de la portada. Las tarjetas llevan a los juegos en una nueva pestaña. **Recursos**, **Herramientas** y **Mis proyectos** tienen su espacio reservado. En **Sobre mí** puedes ver quién está detrás de la web.
 
 <details>
 <summary><strong>Cómo abrir la web en local</strong></summary>
@@ -38,6 +38,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`index.html`](index.html) | Portada, navegación, seis secciones y fichas de los juegos. |
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
 | [`script.js`](script.js) | Apertura y cierre del menú móvil. |
+| [`assets/`](assets/) | Ilustración de la portada y capturas optimizadas de la Ludoteca. |
 | [`juegos/`](juegos/) | Originales de [Panel PRL](juegos/panel-prl/) y [Detectives de riesgos](juegos/detectives-de-riesgos/). |
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |

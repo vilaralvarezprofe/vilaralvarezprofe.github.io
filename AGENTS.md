@@ -4,7 +4,7 @@
 
 Esta es la web educativa personal de Mercedes, docente de Formación Profesional. Su propósito es crear, experimentar y compartir educación: reunir juegos, experiencias interactivas, recursos, herramientas y proyectos propios para ponerlos a disposición de docentes y estudiantes.
 
-La web puede crecer hacia otros ámbitos educativos; no se limita a FOL, IPE ni PRL. Debe conservar la identidad de su autora y la utilidad educativa, sin convertirse en un portafolio docente convencional, una web corporativa, un blog autobiográfico ni un repositorio impersonal. «Site educativo» sigue siendo una denominación provisional, no una marca definitiva.
+La web puede crecer hacia otros ámbitos educativos; no se limita a FOL, IPE ni PRL. Debe conservar la identidad de su autora y la utilidad educativa, sin convertirse en un portafolio docente convencional, una web corporativa, un blog autobiográfico ni un repositorio impersonal. «vilaralvarezprofe» es el título provisional de la web.
 
 ## Referencias y decisiones vigentes
 
