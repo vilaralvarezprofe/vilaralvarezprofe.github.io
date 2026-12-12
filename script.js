@@ -1,4 +1,15 @@
 (() => {
+  if (document.body.classList.contains("home-page")) {
+    const formerSections = new Set(["ludoteca", "recursos", "herramientas", "proyectos", "sobre-mi"]);
+    const redirectFormerSection = () => {
+      const section = window.location.hash.slice(1);
+      if (formerSections.has(section)) window.location.replace(`${section}/index.html`);
+    };
+
+    redirectFormerSection();
+    window.addEventListener("hashchange", redirectFormerSection);
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#site-navigation");
 

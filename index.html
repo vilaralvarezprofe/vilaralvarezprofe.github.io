@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="#inicio" aria-label="vilaralvarezprofe, inicio">vilaralvarez<span>profe</span></a>
+      <a class="wordmark" href="index.html" aria-label="vilaralvarezprofe, inicio">vilaralvarez<span>profe</span></a>
 
       <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
         <span class="menu-toggle-label">Menú</span>
@@ -25,156 +25,56 @@
       </button>
 
       <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#ludoteca">Ludoteca</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#herramientas">Herramientas</a>
-        <a href="#proyectos">Mis proyectos</a>
-        <a href="#sobre-mi">Sobre mí</a>
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="ludoteca/index.html">Ludoteca</a>
+        <a href="recursos/index.html">Recursos</a>
+        <a href="herramientas/index.html">Herramientas</a>
+        <a href="proyectos/index.html">Mis proyectos</a>
+        <a href="sobre-mi/index.html">Sobre mí</a>
       </nav>
     </div>
   </header>
 
   <main id="contenido">
-    <div class="featured">
-      <section class="hero section-wrap" id="inicio" aria-labelledby="hero-title">
-        <div>
-          <h1 id="hero-title">Crear, experimentar <br class="hero-break">y <span class="accent-word">compartir</span> educación.</h1>
-          <p class="hero-lede">Aquí comparto juegos y proyectos de aula para explorar nuevas formas de enseñar y aprender.</p>
-          <a class="button button-primary" href="#ludoteca">Explorar la Ludoteca <span aria-hidden="true">↗</span></a>
-        </div>
-        <img class="hero-notebook" src="assets/cuaderno.webp" alt="" width="820" height="740">
-      </section>
-
-      <section class="library section-wrap" id="ludoteca" aria-labelledby="ludoteca-title">
-        <div class="section-heading">
-          <h2 id="ludoteca-title">Ludoteca</h2>
-          <p class="section-intro">Dos juegos por equipos para trabajar la prevención de riesgos laborales en IPE I.</p>
-        </div>
-        <div class="game-grid">
-          <a class="game-card" href="juegos/panel-prl/index.html" target="_blank" rel="noopener" aria-labelledby="panel-prl-title" aria-describedby="games-new-tab">
-            <img class="game-preview" src="assets/panel-prl.webp" alt="Tablero con una frase a medio resolver" width="960" height="303" loading="lazy">
-            <div class="game-card-copy">
-              <h3 id="panel-prl-title">Panel PRL</h3>
-              <p>Descifra las frases y resuelve los retos de los 8 paneles.</p>
-              <span class="game-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-          <a class="game-card game-card-detectives" href="juegos/detectives-de-riesgos/index.html" target="_blank" rel="noopener" aria-labelledby="detectives-title" aria-describedby="games-new-tab">
-            <img class="game-preview" src="assets/detectives-de-riesgos.webp" alt="Dos escenas de una oficina para comparar" width="966" height="312" loading="lazy">
-            <div class="game-card-copy">
-              <h3 id="detectives-title">Detectives de riesgos</h3>
-              <p>Compara las escenas y localiza los riesgos en 3 escenarios.</p>
-              <span class="game-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </div>
-        <p class="games-note" id="games-new-tab">Los juegos se abren en una nueva pestaña.</p>
-      </section>
-    </div>
-
-    <section class="explore section-wrap" aria-labelledby="explore-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Explora el espacio</p>
-          <h2 id="explore-title">Ideas para llevar más lejos</h2>
-        </div>
-        <p class="section-intro">Juegos, materiales y proyectos que conectan el aprendizaje con situaciones reales.</p>
+    <section class="hero section-wrap" id="inicio" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Crear, experimentar <br class="hero-break">y <span class="accent-word">compartir</span> educación.</h1>
+        <p class="hero-lede">Aquí comparto juegos y proyectos de aula para explorar nuevas formas de enseñar y aprender.</p>
+        <a class="button button-primary" href="sobre-mi/index.html">Sobre mí <span aria-hidden="true">→</span></a>
       </div>
+      <img class="hero-notebook" src="assets/cuaderno.webp" alt="" width="820" height="740">
+    </section>
 
-      <div class="destination-grid">
-        <a class="destination-card destination-orange" href="#ludoteca">
-          <span class="destination-index">01</span>
-          <span class="destination-icon" aria-hidden="true">▦</span>
+    <section class="section-wrap home-links" aria-labelledby="explora">
+      <h2 id="explora">Explora la web</h2>
+      <div class="route-grid">
+        <a class="route-card route-ludoteca" href="ludoteca/index.html">
+          <span class="route-icon route-icon-orange" aria-hidden="true">▦</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
           <h3>Ludoteca</h3>
-          <p>Juegos y experiencias interactivas.</p>
-          <span class="destination-arrow" aria-hidden="true">↗</span>
+          <p>Juegos para usar en el aula.</p>
         </a>
-        <a class="destination-card destination-lavender" href="#recursos">
-          <span class="destination-index">02</span>
-          <span class="destination-icon" aria-hidden="true">▤</span>
+        <a class="route-card" href="recursos/index.html">
+          <span class="route-icon route-icon-lavender" aria-hidden="true">▤</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
           <h3>Recursos</h3>
-          <p>Materiales prácticos para aprender y enseñar.</p>
-          <span class="destination-arrow" aria-hidden="true">↗</span>
+          <p>Plantillas, guías y materiales educativos.</p>
+          <span class="route-status">En preparación</span>
         </a>
-        <a class="destination-card destination-yellow" href="#herramientas">
-          <span class="destination-index">03</span>
-          <span class="destination-icon" aria-hidden="true">⌘</span>
+        <a class="route-card" href="herramientas/index.html">
+          <span class="route-icon route-icon-bergamot" aria-hidden="true">⌘</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
           <h3>Herramientas</h3>
-          <p>Servicios digitales con un uso concreto.</p>
-          <span class="destination-arrow" aria-hidden="true">↗</span>
+          <p>Servicios digitales y webs de interés.</p>
+          <span class="route-status">En preparación</span>
         </a>
-        <a class="destination-card destination-white" href="#proyectos">
-          <span class="destination-index">04</span>
-          <span class="destination-icon" aria-hidden="true">↗</span>
+        <a class="route-card" href="proyectos/index.html">
+          <span class="route-icon route-icon-lavender" aria-hidden="true">↗</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
           <h3>Mis proyectos</h3>
-          <p>Ideas aplicadas y procesos propios.</p>
-          <span class="destination-arrow" aria-hidden="true">↗</span>
+          <p>Aplicaciones e ideas llevadas a la práctica.</p>
+          <span class="route-status">En preparación</span>
         </a>
-      </div>
-    </section>
-
-    <section class="social-preview section-wrap" aria-labelledby="social-title">
-      <div class="social-preview-copy">
-        <p class="eyebrow">Desde otros espacios</p>
-        <h2 id="social-title">Publicaciones seleccionadas</h2>
-        <p>Este espacio se completará con enlaces a publicaciones reales elegidas para la web.</p>
-      </div>
-      <span class="social-preview-mark" aria-hidden="true">↗</span>
-    </section>
-
-    <section class="content-section section-wrap section-tint" id="recursos" aria-labelledby="recursos-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Materiales para usar</p>
-          <h2 id="recursos-title">Recursos</h2>
-        </div>
-        <p class="section-intro">Prompts, plantillas, guías, rúbricas y otros materiales educativos.</p>
-      </div>
-      <div class="empty-state">
-        <span class="empty-state-mark" aria-hidden="true">▤</span>
-        <p>Espacio preparado para incorporar materiales seleccionados.</p>
-      </div>
-    </section>
-
-    <section class="content-section section-wrap" id="herramientas" aria-labelledby="herramientas-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Recursos digitales</p>
-          <h2 id="herramientas-title">Herramientas</h2>
-        </div>
-        <p class="section-intro">Servicios externos útiles para educación, orientación, empleabilidad y desarrollo profesional.</p>
-      </div>
-      <div class="empty-state">
-        <span class="empty-state-mark" aria-hidden="true">⌘</span>
-        <p>Espacio preparado para añadir herramientas y explicar para qué sirven.</p>
-      </div>
-    </section>
-
-    <section class="content-section section-wrap section-tint" id="proyectos" aria-labelledby="proyectos-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Ideas en práctica</p>
-          <h2 id="proyectos-title">Mis proyectos</h2>
-        </div>
-        <p class="section-intro">Aplicaciones personales de ideas relacionadas con el aprendizaje y el desarrollo profesional.</p>
-      </div>
-      <div class="empty-state">
-        <span class="empty-state-mark" aria-hidden="true">↗</span>
-        <p>Espacio preparado para presentar proyectos cuando estén seleccionados.</p>
-      </div>
-    </section>
-
-    <section class="about-section section-wrap" id="sobre-mi" aria-labelledby="about-title">
-      <div class="about-note" aria-hidden="true">
-        <span class="about-note-star">✦</span>
-        <span class="about-note-word">hola</span>
-        <span class="about-note-line"></span>
-      </div>
-      <div class="about-copy">
-        <p class="eyebrow">Quién está detrás</p>
-        <h2 id="about-title">Sobre mí</h2>
-        <p>Soy Mercedes, profesora de Formación Profesional.</p>
       </div>
     </section>
   </main>
@@ -182,7 +82,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p>Un espacio para crear, experimentar y compartir educación.</p>
-      <a class="back-to-top" href="#inicio">Volver arriba ↑</a>
+      <a class="back-to-top" href="#">Volver arriba ↑</a>
     </div>
   </footer>
 </body>

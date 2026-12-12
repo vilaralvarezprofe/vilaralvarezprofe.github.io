@@ -2,7 +2,7 @@
 
 Soy **Mercedes**, docente de Formación Profesional. Aquí comparto juegos y actividades que creo para el aula. Si quieres probarlos con tu grupo, solo necesitas un navegador.
 
-**[Visitar la web ↗](https://vilaralvarezprofe.github.io/)** · [Ir a la Ludoteca](https://vilaralvarezprofe.github.io/#ludoteca)
+**[Visitar la web ↗](https://vilaralvarezprofe.github.io/)** · [Ir a la Ludoteca](https://vilaralvarezprofe.github.io/ludoteca/)
 
 ## ¿Jugamos?
 
@@ -19,7 +19,7 @@ Dos juegos por equipos para trabajar la **prevención de riesgos laborales** en 
 
 ## El proyecto por dentro
 
-La web está en desarrollo y **vilaralvarezprofe** es su título provisional. La Ludoteca aparece justo debajo de la portada. Las tarjetas llevan a los juegos en una nueva pestaña. **Recursos**, **Herramientas** y **Mis proyectos** tienen su espacio reservado. En **Sobre mí** puedes ver quién está detrás de la web.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio presenta el proyecto y da acceso a sus páginas. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. **Herramientas** tiene un apartado para aplicaciones y servicios y otro para webs de interés. **Recursos**, **Herramientas** y **Mis proyectos** están en preparación. En **Sobre mí** puedes ver quién está detrás de la web.
 
 <details>
 <summary><strong>Cómo abrir la web en local</strong></summary>
@@ -35,9 +35,10 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 
 | Archivo o carpeta | Contenido |
 | --- | --- |
-| [`index.html`](index.html) | Portada, navegación, seis secciones y fichas de los juegos. |
+| [`index.html`](index.html) | Portada y accesos a las secciones. |
+| [`ludoteca/`](ludoteca/), [`recursos/`](recursos/), [`herramientas/`](herramientas/), [`proyectos/`](proyectos/) y [`sobre-mi/`](sobre-mi/) | Páginas de cada sección. |
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
-| [`script.js`](script.js) | Apertura y cierre del menú móvil. |
+| [`script.js`](script.js) | Menú móvil y redirección de enlaces antiguos de Inicio a las páginas de sección. |
 | [`assets/`](assets/) | Ilustración de la portada y capturas optimizadas de la Ludoteca. |
 | [`juegos/`](juegos/) | Originales de [Panel PRL](juegos/panel-prl/) y [Detectives de riesgos](juegos/detectives-de-riesgos/). |
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
@@ -52,7 +53,7 @@ Quedan pendientes el buscador, los filtros, las descargas de recursos y la vista
 
 1. Incorpora únicamente materiales seleccionados y autorizados por Mercedes.
 2. Guarda el juego y sus dependencias en una subcarpeta de `juegos/`. Conserva el contenido y el funcionamiento del original.
-3. Añade su ficha a la Ludoteca en `index.html` y comprueba el enlace relativo en móvil y escritorio.
+3. Añade su ficha en [`ludoteca/index.html`](ludoteca/index.html) y comprueba el enlace relativo en móvil y escritorio.
 4. Sigue el [procedimiento de revisión, commit y push](AGENTS.md). GitHub Pages publica desde la raíz de `main` y [`.nojekyll`](.nojekyll) evita el procesamiento con Jekyll.
 5. Comprueba el despliegue y los archivos modificados en [la web publicada](https://vilaralvarezprofe.github.io/).
 
