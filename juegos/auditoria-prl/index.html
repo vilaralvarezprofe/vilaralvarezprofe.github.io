@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría PRL · 15 expedientes</title>
+<style>
+:root{
+  --navy:#17283f;--blue:#276fc0;--blue-dark:#1d5799;--paper:#f4f6f8;
+  --white:#fff;--ink:#1d2938;--muted:#607082;--line:#dce3e9;
+  --green:#23744f;--green-bg:#e9f4ed;--red:#a9353e;--red-bg:#faecec;
+  --gold:#a96d0b;--gold-bg:#fff4da;--shadow:0 12px 32px rgba(23,40,63,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit}
+.screen{display:none;min-height:100vh;padding:32px 22px 48px}
+.screen.active{display:block}
+.wrap{width:min(1120px,100%);margin:0 auto}
+.cover{background:linear-gradient(145deg,#0b1220,#173d64);color:#fff;place-items:center;text-align:center}
+.cover.active{display:grid}
+.coverbox{width:min(850px,100%);padding:60px 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#c5d6e8}
+.cover .eyebrow{color:#ffd166}
+.cover h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1.04;margin:18px 0;color:#fff}
+.cover p{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#f7f9fc;max-width:680px;margin:0 auto}
+.primary,.secondary,.choice,.navbtn,.caseCard{border:0;border-radius:12px;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.primary{background:var(--blue);color:white;padding:13px 20px;font-weight:750}
+.primary:hover{background:var(--blue-dark)}
+.cover .primary{margin-top:30px;background:#ffd166;color:#17283f;padding:16px 25px}
+.cover .primary:hover{background:#ffe08a}
+.secondary{background:#e9eef3;color:var(--navy);padding:11px 16px;font-weight:700}
+.secondary:hover{background:#dce5ed}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 0 24px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;color:var(--navy);margin-bottom:9px}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;color:var(--navy);margin-bottom:8px}
+h3{font-size:1.12rem;line-height:1.25;color:var(--navy);margin-bottom:7px}
+.lead{font-size:1.08rem;color:var(--muted);max-width:760px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px)}
+.instructions{display:grid;gap:15px;margin:26px 0;padding:0;list-style:none}
+.instructions li{display:flex;gap:13px;align-items:flex-start}
+.step{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e8f0fa;color:var(--blue-dark);font-weight:800}
+.callout{border-left:4px solid var(--gold);background:var(--gold-bg);padding:14px 17px;border-radius:0 10px 10px 0;color:#62470e}
+.auditHead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+.progress{font-weight:750;color:var(--muted);white-space:nowrap}
+.caseGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.caseCard{display:block;text-align:left;background:white;border:1px solid var(--line);padding:18px;min-height:150px;box-shadow:0 4px 14px rgba(23,40,63,.04)}
+.caseCard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b7c8da}
+.caseCard.done{border-color:#98c3a9;background:#fbfefc}
+.cardNo{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:11px}
+.cardStatus{font-size:.86rem;color:var(--muted);margin-top:13px}
+.badge{display:inline-flex;align-items:center;border-radius:20px;background:#e9eff6;color:#304c6c;padding:5px 10px;font-size:.78rem;font-weight:750;margin:0 0 14px}
+.question{font-size:1.06rem;font-weight:700;color:var(--navy);margin:22px 0 15px}
+.caseBody p{font-size:1.04rem;line-height:1.68;margin:0 0 16px}
+.choiceRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 10px}
+.choice{background:#f4f7fa;border:2px solid var(--line);color:var(--navy);padding:17px 18px;font-weight:750;text-align:center}
+.choice:hover{background:#eaf1f8;border-color:#95b3d2}
+.choice.selected{border-color:var(--blue);background:#e8f1fb}
+.caseFoot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:24px}
+.muted{color:var(--muted)}
+.reviewTop{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.reviewNav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.navbtn{background:#e9eef3;color:var(--navy);padding:11px 16px;font-weight:750}
+.navbtn:hover:not(:disabled){background:#dce5ed}
+.navbtn:disabled{opacity:.45;cursor:not-allowed}
+.choiceSummary{background:#f5f7f9;border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:16px 0}
+.revealBox{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.verdict{display:inline-block;border-radius:8px;padding:8px 12px;font-weight:800;margin:3px 0 14px}
+.verdict.yes{background:var(--green-bg);color:var(--green)}
+.verdict.no{background:var(--red-bg);color:var(--red)}
+.comparison{border-radius:10px;padding:13px 16px;margin:0 0 17px;font-weight:750}
+.comparison.same{background:var(--green-bg);color:var(--green)}
+.comparison.different{background:var(--gold-bg);color:#79520b}
+.comparison.empty{background:#eef1f4;color:#516071}
+.detail{background:#f5f7f9;border-radius:10px;padding:15px 17px;margin:13px 0}
+.detail strong{display:block;color:var(--navy);margin-bottom:5px}
+.sources{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.sources a{color:var(--blue-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid #e8ad41;outline-offset:3px}
+@media(max-width:850px){.caseGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){
+  .screen{padding:22px 14px 34px}.caseGrid{grid-template-columns:1fr}
+  .caseCard{min-height:0}.header,.auditHead,.reviewTop{align-items:flex-start;flex-direction:column}
+  .choiceRow{grid-template-columns:1fr}.caseFoot,.reviewNav{align-items:stretch;flex-direction:column}
+  .reviewNav .navbtn,.caseFoot button{width:100%}
+}
+</style>
+</head>
+<body>
+<section id="cover" class="screen cover active">
+  <div class="coverbox">
+    <div class="eyebrow">Prevención de riesgos laborales · nivel avanzado</div>
+    <h1>Auditoría PRL</h1>
+    <p>Quince expedientes para analizar actuaciones preventivas, valorar evidencias y emitir un dictamen fundamentado.</p>
+    <button class="primary" id="openMission">Abrir auditoría</button>
+  </div>
+</section>
+<section id="mission" class="screen">
+  <div class="wrap">
+    <div class="panel">
+      <div class="eyebrow">El encargo</div>
+      <h1>Revisad cada expediente antes de valorar</h1>
+      <p class="lead">La auditoría reúne situaciones de cumplimiento normativo y valoraciones técnicas. El tipo de valoración aparece en cada expediente.</p>
+      <ul class="instructions">
+        <li><span class="step">1</span><span>Acceded a los expedientes desde el panel y avanzad en el orden que prefiráis.</span></li>
+        <li><span class="step">2</span><span>Leed todos los datos y seleccionad una de las dos valoraciones disponibles.</span></li>
+        <li><span class="step">3</span><span>Podéis volver al panel y modificar una valoración antes de iniciar la inspección final.</span></li>
+        <li><span class="step">4</span><span>En la inspección final, revisad los casos uno por uno. El dictamen se revela al pulsar el botón correspondiente.</span></li>
+      </ul>
+      <div class="callout"><strong>Importante:</strong> no se muestra el número de expedientes de cada tipo de respuesta. Valorad los hechos de cada caso.</div>
+      <div class="caseFoot"><span class="muted">No hay cuenta atrás.</span><button class="primary" id="startAudit">Iniciar revisión</button></div>
+    </div>
+  </div>
+</section>
+<section id="audit" class="screen">
+  <div class="wrap">
+    <div class="auditHead">
+      <div><div class="eyebrow">Fase 1</div><h1>Panel de expedientes</h1><p class="lead">Seleccionad un caso para leerlo y emitir o cambiar vuestra valoración.</p></div>
+      <div class="progress" id="progressText" aria-live="polite"></div>
+    </div>
+    <div class="caseGrid" id="caseGrid"></div>
+    <div class="caseFoot"><span class="muted">La navegación queda abierta durante toda la auditoría.</span><button class="primary" id="startInspection">Iniciar inspección final</button></div>
+  </div>
+</section>
+<section id="caseView" class="screen">
+  <div class="wrap">
+    <div class="header">
+      <div><div class="eyebrow" id="caseNumber"></div><h1 id="caseTitle"></h1><span class="badge" id="caseType"></span></div>
+      <button class="secondary" id="backToAudit">Volver al panel</button>
+    </div>
+    <div class="panel">
+      <div class="caseBody" id="caseParagraphs"></div>
+      <div class="question" id="caseQuestion"></div>
+      <p class="muted">Elegid la valoración que corresponde a este expediente.</p>
+      <div class="choiceRow" id="choiceRow"></div>
+    </div>
+  </div>
+</section>
+<section id="inspection" class="screen">
+  <div class="wrap">
+    <div class="reviewTop">
+      <div><div class="eyebrow">Fase 2 · corrección conjunta</div><h1>Inspección final</h1><div class="progress" id="reviewCount"></div></div>
+      <button class="secondary" id="backToGrid">Volver al panel</button>
+    </div>
+    <div class="panel">
+      <div class="eyebrow" id="reviewNumber"></div>
+      <h2 id="reviewTitle"></h2>
+      <span class="badge" id="reviewType"></span>
+      <div class="caseBody" id="reviewParagraphs"></div>
+      <div class="question" id="reviewQuestion"></div>
+      <div class="choiceSummary" id="studentChoice"></div>
+      <button class="primary" id="revealButton" aria-expanded="false">Revelar dictamen</button>
+      <div class="revealBox hidden" id="revealBox" aria-live="polite">
+        <div class="comparison" id="comparison"></div>
+        <div><strong>Dictamen:</strong> <span class="verdict" id="verdict"></span></div>
+        <div class="detail"><strong>Hecho determinante</strong><span id="keyFact"></span></div>
+        <div class="detail"><strong>Fundamentación</strong><span id="explanation"></span><div class="muted" id="legalBasis" style="margin-top:9px"></div><div class="sources" id="sourceLinks"></div></div>
+      </div>
+      <div class="reviewNav">
+        <button class="navbtn" id="previousReview">← Anterior</button>
+        <button class="navbtn" id="nextReview">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+const cases=[{"title":"Control del ruido","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["En una zona de envasado, las mediciones registran una exposición diaria al ruido de 86 dB(A). La empresa delimita el área, informa al personal, entrega protectores auditivos adecuados y organiza rotaciones.","La evaluación técnica estudia un cerramiento acústico para una máquina. Una prueba representativa confirma que es compatible con el proceso, reduce la exposición prevista a 82 dB(A) y no genera nuevos riesgos. La instalación cabe en una parada de mantenimiento ya programada.","Al cerrar la planificación de esa parada, la dirección mantiene las medidas actuales y deja el cerramiento fuera del programa porque las rotaciones y los protectores permiten sostener la producción."],"question":"¿La actuación preventiva descrita se ajusta a la normativa?","answer":"no","key":"La evaluación supera 85 dB(A) y documenta una medida técnica eficaz, viable y sin nuevos riesgos que reduciría la exposición en su origen.","explanation":"La señalización, la organización de turnos y los protectores son medidas relevantes, pero no justifican descartar una medida técnica viable. Al superar el valor superior de exposición que da lugar a una acción, la empresa debe establecer y ejecutar un programa de medidas técnicas u organizativas para reducir la exposición. Además, la LPRL ordena combatir los riesgos en su origen.","basis":"Ley 31/1995, art. 15.c; Real Decreto 286/2006, arts. 5 y 7.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"},{"label":"Real Decreto 286/2006 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2006-4414"}]},{"title":"Puesta en servicio de un equipo nuevo","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["Una empresa incorpora una máquina automática para cortar láminas de embalaje. El manual describe el funcionamiento con los materiales habituales, pero no incluye un material compuesto que la empresa quiere empezar a utilizar.","Antes de la primera operación con ese material, el servicio de prevención evalúa los riesgos previsibles. La evaluación identifica proyecciones y emisión de polvo; la empresa instala una pantalla y captación localizada, modifica las instrucciones y limita la tarea a personal formado.","Durante una prueba, se comprueba la eficacia de las protecciones. La evaluación y el procedimiento se actualizan antes de iniciar la producción ordinaria."],"question":"¿La puesta en servicio descrita se ajusta a las obligaciones preventivas?","answer":"yes","key":"El uso previsto no estaba contemplado por el fabricante, pero se evaluó antes de realizarlo y se adoptaron medidas para eliminar o controlar los riesgos detectados.","explanation":"El marcado y la documentación del equipo no sustituyen la evaluación de sus condiciones concretas de utilización. La normativa permite operaciones no contempladas por el fabricante cuando se realiza previamente la evaluación correspondiente y se toman medidas pertinentes. El caso sitúa esos pasos antes del inicio de la producción.","basis":"Real Decreto 1215/1997, anexo II, apartado 1.3; Ley 31/1995, art. 16.","sources":[{"label":"Real Decreto 1215/1997 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1997-17824"},{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Organismos preventivos y guías técnicas","type":"Valoración técnica","options":{"yes":"Fundamentada","no":"No fundamentada"},"paragraphs":["Una empresa gallega revisa un procedimiento preventivo. El equipo consulta estudios y guías del INSST y del ISSGA, y en el documento identifica a la ITSS como organismo encargado de vigilar el cumplimiento de la normativa.","La propuesta utiliza una Nota Técnica de Prevención (NTP) para comparar dos formas de realizar una tarea. La medida seleccionada se adapta al proceso y queda incorporada a las instrucciones de trabajo.","En la matriz de cumplimiento, la NTP aparece registrada como una disposición obligatoria. El informe descarta cualquier alternativa que se aparte de su recomendación, incluso cuando la evaluación del puesto justifique una medida equivalente."],"question":"¿Está técnicamente fundamentada la valoración de los organismos y las fuentes utilizadas?","answer":"no","key":"La propuesta presenta una NTP como norma obligatoria y excluye alternativas por ese solo motivo.","explanation":"Las NTP son guías de buenas prácticas y sus indicaciones no son vinculantes por sí mismas, salvo que una disposición normativa vigente las incorpore. Pueden orientar técnicamente la prevención, pero no deben confundirse con la norma aplicable. La ITSS vigila el cumplimiento normativo; el INSST y el ISSGA aportan conocimiento, asesoramiento y recursos técnicos dentro de sus competencias.","basis":"Ley 31/1995, arts. 8 y 9; información oficial del INSST sobre las NTP.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"},{"label":"Notas Técnicas de Prevención · INSST","url":"https://www.insst.es/ntp-notas-tecnicas-de-prevencion"},{"label":"El ISSGA · Xunta de Galicia","url":"https://issga.xunta.gal/es/el-issga"}]},{"title":"Cambio de funciones","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["Tres personas pasan a utilizar un equipo que hasta ese momento manejaba otro turno. Tienen experiencia con equipos similares y recibieron formación preventiva al incorporarse a la empresa.","El departamento de prevención revisa los riesgos del nuevo puesto y entrega instrucciones actualizadas. La empresa comprueba mediante un cuestionario que el personal conoce esas instrucciones.","Las nuevas tareas empiezan esa semana. La formación práctica específica para manejar el equipo queda programada para el mes siguiente."],"question":"¿La actuación preventiva de la empresa se ajusta a la normativa?","answer":"no","key":"La formación práctica específica se ha programado para después de que empiecen las tareas.","explanation":"La información actualizada y la experiencia con equipos similares no sustituyen la formación preventiva necesaria para las nuevas funciones. La formación debe centrarse en el puesto o función y adaptarse a los riesgos existentes.","basis":"Ley 31/1995, art. 19.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Uso de protección ocular","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["En una zona de trabajo se exige protección ocular durante determinadas operaciones. La empresa ha evaluado el riesgo, instalado protecciones colectivas en los equipos y facilitado gafas adecuadas para las tareas en las que permanece riesgo de proyección.","La persona trabajadora recibió formación sobre el uso de las protecciones. Durante una de las operaciones incluidas en las instrucciones, se retira las gafas y continúa la tarea. No comunica ninguna incidencia ni avería.","La auditoría se limita a valorar la conducta de esa persona durante la operación descrita."],"question":"¿La actuación examinada se ajusta a las obligaciones preventivas de la persona trabajadora?","answer":"no","key":"La persona continúa una tarea para la que se exige protección ocular y no comunica una incidencia que justifique retirarla.","explanation":"Las personas trabajadoras deben utilizar correctamente los medios y equipos de protección facilitados y comunicar las situaciones que puedan entrañar un riesgo. La valoración se refiere a la conducta examinada; no concluye por sí sola que la empresa haya incumplido su deber general de protección.","basis":"Ley 31/1995, art. 29.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Incidencia durante una operación","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["Durante una operación habitual, una persona trabajadora detecta que el resguardo móvil de un equipo no queda fijado en la posición prevista.","El procedimiento establece que las anomalías de los dispositivos de seguridad deben comunicarse al responsable de turno y que las intervenciones técnicas corresponden al personal autorizado. La persona interrumpe la operación y comunica la incidencia. El responsable dispone que el equipo permanezca fuera de servicio hasta su revisión.","Antes de abandonar el puesto, la persona comprueba que el equipo está detenido, coloca la señal de advertencia prevista y registra la incidencia. También deja las piezas en una posición estable, sin manipular el dispositivo afectado. Durante el resto del turno realiza otras tareas asignadas que no requieren ese equipo."],"question":"¿La actuación de la persona trabajadora se ajusta a sus obligaciones preventivas?","answer":"yes","key":"La persona interrumpe la operación, comunica la anomalía, no manipula el resguardo y mantiene el equipo fuera de uso según el procedimiento.","explanation":"La actuación descrita se mantiene dentro de las instrucciones y de las funciones de la persona trabajadora: comunica el riesgo, coopera en la prevención y no interviene en un dispositivo para el que no está autorizada.","basis":"Ley 31/1995, art. 29.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Sustitución de un producto","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["Una empresa utiliza un producto químico en una operación habitual. La evaluación identifica la exposición a sus vapores como un riesgo que requiere medidas preventivas.","El departamento técnico analiza varias alternativas. Las pruebas muestran que otro producto permite realizar la misma operación, tiene una peligrosidad significativamente menor y no introduce nuevos riesgos relevantes. El informe confirma que la alternativa es técnicamente viable para el proceso.","La empresa mantiene el producto original, conserva la ventilación localizada y los equipos de protección ya implantados, y no incluye la sustitución en la planificación preventiva."],"question":"¿La actuación preventiva de la empresa se ajusta a la normativa?","answer":"no","key":"La alternativa menos peligrosa es viable, adecuada y no introduce nuevos riesgos relevantes.","explanation":"La empresa debe sustituir lo peligroso por lo que entrañe poco o ningún peligro cuando la alternativa resulte adecuada. Mantener las medidas existentes no justifica descartar una sustitución viable sin una razón preventiva que lo apoye.","basis":"Ley 31/1995, art. 15.f.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Riesgo residual","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["Una empresa revisa un proceso que requiere manipular piezas mediante un equipo mecánico. La evaluación identifica un riesgo de atrapamiento. El análisis técnico estudia modificaciones para eliminar la intervención manual y documenta por qué las alternativas disponibles no permiten realizar una operación imprescindible.","La empresa instala resguardos y un sistema de parada de seguridad. Para la intervención manual que sigue siendo necesaria, establece un procedimiento específico y medios de protección adecuados.","La evaluación posterior registra el riesgo residual. La empresa informa y forma al personal afectado y programa controles periódicos sobre las condiciones de trabajo."],"question":"¿La actuación preventiva descrita se ajusta a la normativa?","answer":"yes","key":"La intervención manual no puede eliminarse por las alternativas analizadas y se acompaña de medidas, instrucciones y controles para el riesgo residual.","explanation":"La existencia de un riesgo residual no determina por sí sola un incumplimiento. El caso describe el análisis de alternativas, medidas para reducir el riesgo, información y formación, y controles posteriores.","basis":"Ley 31/1995, arts. 15 y 16.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Organización de una tarea repetitiva","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["Una empresa identifica molestias musculoesqueléticas asociadas a una tarea repetitiva. La evaluación determina que la frecuencia de movimientos y la duración de la exposición requieren cambios en las condiciones de trabajo.","La empresa imparte formación, establece pausas y organiza una rotación entre puestos. Un informe técnico confirma que una modificación del puesto reduciría el riesgo, es aplicable y resulta viable.","La organización mantiene el puesto actual, incorpora las pausas al procedimiento y programa una revisión de resultados dentro de seis meses. La modificación técnica no aparece en la planificación preventiva."],"question":"¿La actuación preventiva de la empresa se ajusta a la normativa?","answer":"no","key":"La modificación técnica es eficaz, viable y aplicable, pero se deja fuera de la planificación sin una justificación preventiva.","explanation":"La formación, las pausas y la rotación pueden complementar la prevención. No sustituyen una modificación viable que adapta el trabajo a la persona y reduce el riesgo identificado.","basis":"Ley 31/1995, arts. 15.d y 16.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Protección de una zona de trabajo","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["En una zona de trabajo se realizan operaciones que pueden producir proyecciones de pequeñas partículas. La evaluación identifica exposición para quien realiza la operación y para otras personas que circulan cerca.","La empresa instala una pantalla que separa físicamente la operación del resto del espacio, comprueba su eficacia y reorganiza los accesos para evitar la entrada de personas ajenas a la tarea.","La evaluación posterior determina que la pantalla controla la exposición fuera de la zona, aunque permanece un riesgo residual para quien realiza la operación. La empresa facilita protección ocular adecuada, da instrucciones de uso y comprueba periódicamente el estado de las protecciones."],"question":"¿La actuación preventiva descrita se ajusta a la normativa?","answer":"yes","key":"La protección colectiva reduce la exposición de terceras personas; el riesgo residual para quien realiza la operación se aborda con medidas adicionales.","explanation":"La protección colectiva tiene prioridad sobre la individual. Cuando queda un riesgo que no se ha podido eliminar o limitar suficientemente por medios colectivos u organizativos, pueden ser necesarios equipos de protección individual adecuados.","basis":"Ley 31/1995, arts. 15.h y 17.2.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Actualización de un procedimiento","type":"Cumplimiento normativo","options":{"yes":"Se ajusta a la normativa","no":"No se ajusta a la normativa"},"paragraphs":["Una empresa utiliza desde hace años un procedimiento de trabajo cuya evaluación de riesgos se revisa periódicamente. El departamento técnico identifica una solución que permite automatizar una operación y reducir la exposición a un riesgo mecánico.","Antes de incorporarla, analiza los riesgos asociados al nuevo sistema. El estudio confirma que disminuye la intervención directa y señala necesidades de seguridad durante los ajustes y el mantenimiento.","La empresa instala los dispositivos necesarios, establece procedimientos para esas operaciones, actualiza la evaluación y forma al personal afectado. El nuevo sistema comienza a utilizarse después de comprobar las medidas previstas."],"question":"¿La actuación preventiva descrita se ajusta a la normativa?","answer":"yes","key":"La empresa valora tanto la reducción del riesgo como los riesgos nuevos del sistema y prepara medidas antes de ponerlo en servicio.","explanation":"Tener en cuenta la evolución de la técnica no consiste en incorporar una solución sin más. El caso recoge una evaluación previa de los riesgos nuevos, medidas de protección, instrucciones, formación y comprobación antes del uso.","basis":"Ley 31/1995, arts. 15.e y 16.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Distribución de funciones preventivas","type":"Valoración técnica","options":{"yes":"Fundamentada","no":"No fundamentada"},"paragraphs":["Una empresa prepara un protocolo para gestionar consultas técnicas y actuaciones de control relacionadas con la prevención.","El servicio de prevención propone utilizar guías del INSST para revisar criterios técnicos de evaluación de riesgos y consultar documentación sobre métodos preventivos y cambios técnicos. El protocolo contempla la colaboración entre organismos públicos.","Para la vigilancia del cumplimiento normativo, el documento identifica a la ITSS como organismo inspector. También prevé que pueda solicitar apoyo técnico especializado cuando resulte necesario, y reserva a la ITSS las decisiones propias de sus competencias inspectoras."],"question":"¿Está técnicamente fundamentada la distribución de funciones?","answer":"yes","key":"El protocolo distingue las funciones de apoyo y generación de conocimiento técnico de las funciones de vigilancia y control normativo.","explanation":"El INSST desarrolla funciones científico-técnicas y de promoción; la ITSS vigila y controla el cumplimiento de la normativa. La colaboración técnica no sustituye las competencias inspectoras.","basis":"Ley 31/1995, arts. 8 y 9.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"},{"label":"Misión y funciones del INSST","url":"https://www.insst.es/el-instituto/conoce-el-instituto/mision-y-funciones"}]},{"title":"Comprobación de las condiciones de trabajo","type":"Valoración técnica","options":{"yes":"Fundamentada","no":"No fundamentada"},"paragraphs":["Una empresa recibe una comunicación sobre una actuación de comprobación de sus condiciones de seguridad y salud laboral. El departamento de administración prepara un documento interno para identificar las funciones de los organismos que pueden intervenir.","El documento atribuye a la ITSS la vigilancia y exigencia del cumplimiento de la normativa preventiva. También reconoce que puede desarrollar funciones de asistencia técnica dentro de su ámbito.","Para el análisis científico y la elaboración de documentación técnica especializada, identifica al INSST. Distingue las funciones de ambos organismos y contempla su colaboración cuando resulte procedente."],"question":"¿Está técnicamente fundamentada la distribución de funciones?","answer":"yes","key":"El documento asigna a la ITSS la vigilancia normativa y al INSST el análisis y apoyo científico-técnico.","explanation":"La ITSS tiene la función de vigilar y controlar la normativa preventiva; el INSST es un órgano científico-técnico especializado. La distinción no excluye la asistencia ni la colaboración entre organismos.","basis":"Ley 31/1995, arts. 8 y 9.","sources":[{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Coordinación preventiva en Galicia","type":"Valoración técnica","options":{"yes":"Fundamentada","no":"No fundamentada"},"paragraphs":["Una empresa con varios centros de trabajo en Galicia prepara un programa de mejora de las condiciones de seguridad y salud laboral.","El departamento de prevención identifica al ISSGA como órgano técnico autonómico para consultar estudios, materiales de divulgación y recursos especializados. El documento contempla la colaboración del ISSGA con otros organismos públicos y con la ITSS.","Para la vigilancia y exigencia del cumplimiento normativo, el programa identifica a la ITSS y diferencia esa función de las actividades de investigación, promoción y apoyo técnico."],"question":"¿Está técnicamente fundamentada la distribución de funciones?","answer":"yes","key":"El protocolo identifica al ISSGA como organismo técnico de Galicia y distingue sus funciones de las de vigilancia normativa de la ITSS.","explanation":"El ISSGA es el órgano técnico de la Xunta de Galicia en prevención de riesgos laborales y puede colaborar con la ITSS. La vigilancia y exigencia del cumplimiento normativo corresponde a la ITSS.","basis":"Ley 31/1995, art. 9; funciones oficiales del ISSGA.","sources":[{"label":"El ISSGA · Xunta de Galicia","url":"https://issga.xunta.gal/es/el-issga"},{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]},{"title":"Coordinación de una campaña preventiva","type":"Valoración técnica","options":{"yes":"Fundamentada","no":"No fundamentada"},"paragraphs":["Una empresa con centros en distintas comunidades autónomas participa en una campaña europea de sensibilización sobre riesgos laborales.","El servicio de prevención utiliza materiales de EU-OSHA para preparar contenidos formativos y consulta publicaciones del INSST para completar la documentación técnica. En los centros de Galicia incorpora también recursos del ISSGA.","El protocolo de actuación establece que la campaña no modifica las competencias de los organismos nacionales y autonómicos. Identifica a la ITSS para las actuaciones de vigilancia del cumplimiento normativo y mantiene a EU-OSHA como fuente de información y sensibilización."],"question":"¿Está técnicamente fundamentada la distribución de funciones?","answer":"yes","key":"La campaña europea se utiliza para informar y sensibilizar, mientras que la vigilancia normativa se atribuye a la ITSS.","explanation":"EU-OSHA desarrolla actividades de información, conocimiento y sensibilización. La participación en una campaña no transfiere a la Agencia las competencias nacionales de inspección y control.","basis":"Funciones oficiales de EU-OSHA; Ley 31/1995, art. 9.","sources":[{"label":"Sobre EU-OSHA","url":"https://osha.europa.eu/es/about-eu-osha/press-room/note-to-editor/about-eu-osha"},{"label":"Ley 31/1995 · BOE","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292"}]}];
+const selections=Array(cases.length).fill(null);
+const revealed=Array(cases.length).fill(false);
+let activeCase=0;
+let reviewCase=0;
+function screen(name){
+  document.querySelectorAll(".screen").forEach(function(el){el.classList.remove("active");});
+  document.getElementById(name).classList.add("active");
+  window.scrollTo(0,0);
+}
+function labelFor(c,value){return value==="yes"?c.options.yes:c.options.no;}
+function addParagraphs(container,paragraphs){
+  container.textContent="";
+  paragraphs.forEach(function(text){
+    const p=document.createElement("p");p.textContent=text;container.appendChild(p);
+  });
+}
+function renderGrid(){
+  const grid=document.getElementById("caseGrid");grid.textContent="";
+  let answered=0;
+  cases.forEach(function(c,index){
+    const done=selections[index]!==null;if(done)answered++;
+    const card=document.createElement("button");
+    card.type="button";card.className="caseCard"+(done?" done":"");
+    const no=document.createElement("div");no.className="cardNo";no.textContent="Expediente "+String(index+1).padStart(2,"0");
+    const title=document.createElement("h3");title.textContent=c.title;
+    const type=document.createElement("span");type.className="badge";type.textContent=c.type;
+    const status=document.createElement("div");status.className="cardStatus";status.textContent=done?"Valoración guardada":"Pendiente de valorar";
+    card.append(no,title,type,status);card.addEventListener("click",function(){openCase(index);});
+    grid.appendChild(card);
+  });
+  document.getElementById("progressText").textContent="Valorados "+answered+" de "+cases.length;
+}
+function openCase(index){
+  activeCase=index;const c=cases[index];
+  document.getElementById("caseNumber").textContent="Expediente "+String(index+1).padStart(2,"0");
+  document.getElementById("caseTitle").textContent=c.title;
+  document.getElementById("caseType").textContent=c.type;
+  addParagraphs(document.getElementById("caseParagraphs"),c.paragraphs);
+  document.getElementById("caseQuestion").textContent=c.question;
+  const row=document.getElementById("choiceRow");row.textContent="";
+  ["yes","no"].forEach(function(value){
+    const button=document.createElement("button");button.type="button";
+    button.className="choice"+(selections[index]===value?" selected":"");
+    button.textContent=c.options[value];
+    button.setAttribute("aria-pressed",selections[index]===value?"true":"false");
+    button.addEventListener("click",function(){selections[index]=value;renderGrid();screen("audit");});
+    row.appendChild(button);
+  });
+  screen("caseView");
+}
+function renderInspection(){
+  const c=cases[reviewCase];
+  document.getElementById("reviewCount").textContent="Expediente "+(reviewCase+1)+" de "+cases.length;
+  document.getElementById("reviewNumber").textContent="Expediente "+String(reviewCase+1).padStart(2,"0");
+  document.getElementById("reviewTitle").textContent=c.title;
+  document.getElementById("reviewType").textContent=c.type;
+  addParagraphs(document.getElementById("reviewParagraphs"),c.paragraphs);
+  document.getElementById("reviewQuestion").textContent=c.question;
+  const choice=document.getElementById("studentChoice");
+  if(selections[reviewCase]===null){choice.textContent="Vuestra valoración: no se registró ninguna respuesta.";}
+  else{choice.textContent="Vuestra valoración: "+labelFor(c,selections[reviewCase])+".";}
+  const box=document.getElementById("revealBox"),button=document.getElementById("revealButton");
+  box.classList.toggle("hidden",!revealed[reviewCase]);
+  button.setAttribute("aria-expanded",revealed[reviewCase]?"true":"false");
+  button.textContent=revealed[reviewCase]?"Ocultar dictamen":"Revelar dictamen";
+  if(revealed[reviewCase]){
+    const comparison=document.getElementById("comparison");
+    if(selections[reviewCase]===null){
+      comparison.className="comparison empty";comparison.textContent="No hay una valoración registrada para comparar.";
+    }else if(selections[reviewCase]===c.answer){
+      comparison.className="comparison same";comparison.textContent="La valoración coincide con el dictamen.";
+    }else{
+      comparison.className="comparison different";comparison.textContent="La valoración no coincide con el dictamen.";
+    }
+    const verdict=document.getElementById("verdict");
+    verdict.textContent=labelFor(c,c.answer);verdict.className="verdict "+c.answer;
+    document.getElementById("keyFact").textContent=c.key;
+    document.getElementById("explanation").textContent=c.explanation;
+    document.getElementById("legalBasis").textContent=c.basis;
+    const links=document.getElementById("sourceLinks");links.textContent="";
+    c.sources.forEach(function(source){
+      const a=document.createElement("a");a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source.label;links.appendChild(a);
+    });
+  }
+  document.getElementById("previousReview").disabled=reviewCase===0;
+  document.getElementById("nextReview").textContent=reviewCase===cases.length-1?"Volver al panel":"Siguiente →";
+}
+document.getElementById("openMission").addEventListener("click",function(){screen("mission");});
+document.getElementById("startAudit").addEventListener("click",function(){renderGrid();screen("audit");});
+document.getElementById("backToAudit").addEventListener("click",function(){renderGrid();screen("audit");});
+document.getElementById("startInspection").addEventListener("click",function(){reviewCase=0;renderInspection();screen("inspection");});
+document.getElementById("backToGrid").addEventListener("click",function(){renderGrid();screen("audit");});
+document.getElementById("previousReview").addEventListener("click",function(){if(reviewCase>0){reviewCase--;renderInspection();}});
+document.getElementById("nextReview").addEventListener("click",function(){
+  if(reviewCase<cases.length-1){reviewCase++;renderInspection();}
+  else{renderGrid();screen("audit");}
+});
+document.getElementById("revealButton").addEventListener("click",function(){
+  revealed[reviewCase]=!revealed[reviewCase];renderInspection();
+});
+document.getElementById("startInspection").setAttribute("aria-label","Iniciar inspección final expediente por expediente");
+</script>
+</body>
+</html>

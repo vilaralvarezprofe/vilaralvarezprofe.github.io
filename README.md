@@ -6,7 +6,7 @@ Soy **Mercedes**, docente de Formación Profesional. Aquí comparto juegos y act
 
 ## ¿Jugamos?
 
-Dos juegos por equipos para trabajar la **prevención de riesgos laborales** en Itinerario Personal para la Empleabilidad I (IPE I). Podéis empezar sin registro.
+Tres juegos para trabajar la **prevención de riesgos laborales** en Itinerario Personal para la Empleabilidad I (IPE I). Podéis empezar sin registro.
 
 <p align="center">
   <a href="https://vilaralvarezprofe.github.io/juegos/panel-prl/"><img src=".github/readme/panel-prl.webp" width="48%" alt="Jugar a Panel PRL. Tablero con una frase a medio resolver."></a>
@@ -16,6 +16,8 @@ Dos juegos por equipos para trabajar la **prevención de riesgos laborales** en 
 **[Panel PRL ↗](https://vilaralvarezprofe.github.io/juegos/panel-prl/)** · ¿Gastáis los puntos en una vocal o probáis con otra consonante? Descifrad la frase y resolved el reto de cada uno de los **8 paneles**.
 
 **[Detectives de riesgos ↗](https://vilaralvarezprofe.github.io/juegos/detectives-de-riesgos/)** · ¿Qué ha cambiado en el puesto de trabajo? Buscad **5 diferencias** en cada uno de los **3 escenarios** y explicad qué riesgo supone cada cambio antes de señalarlo.
+
+**[Auditoría PRL ↗](https://vilaralvarezprofe.github.io/juegos/auditoria-prl/)** · Revisad **15 expedientes**, valorad las evidencias y contrastad vuestras decisiones en la inspección final.
 
 ## El proyecto por dentro
 
@@ -40,7 +42,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
 | [`script.js`](script.js) | Menú móvil y redirección de enlaces antiguos de Inicio a las páginas de sección. |
 | [`assets/`](assets/) | Ilustración de la portada y capturas optimizadas de la Ludoteca. |
-| [`juegos/`](juegos/) | Originales de [Panel PRL](juegos/panel-prl/) y [Detectives de riesgos](juegos/detectives-de-riesgos/). |
+| [`juegos/`](juegos/) | [Panel PRL](juegos/panel-prl/), [Detectives de riesgos](juegos/detectives-de-riesgos/) y [Auditoría PRL](juegos/auditoria-prl/) (versión 3). |
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |
 
