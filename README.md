@@ -1,6 +1,6 @@
 # [![Crear, experimentar y compartir educación. Mercedes · Formación Profesional](.github/readme/portada.webp)](https://vilaralvarezprofe.github.io/)
 
-Soy **Mercedes**, docente de Formación Profesional. Aquí comparto juegos y actividades que creo para el aula. Si quieres probarlos con tu grupo, solo necesitas un navegador.
+Soy **Mercedes**, funcionaria de carrera de la especialidad de Formación y Orientación Laboral. Aquí comparto juegos, actividades para el aula y materiales para preparar oposiciones de FOL.
 
 **[Visitar la web ↗](https://vilaralvarezprofe.github.io/)** · [Ir a la Ludoteca](https://vilaralvarezprofe.github.io/ludoteca/)
 
@@ -21,7 +21,7 @@ Tres juegos para trabajar la **prevención de riesgos laborales** en Itinerario 
 
 ## El proyecto por dentro
 
-La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. En **Herramientas**, los enlaces se organizan por actividad. **Recursos** y **Mis proyectos** están en preparación. En **Sobre mí** puedes ver quién está detrás de la web.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. En **Herramientas**, los enlaces se organizan por actividad. **Preparación de oposiciones de FOL** incluye una muestra completa del Tema 1. **Mis proyectos** está en preparación. En **Sobre mí** puedes ver quién está detrás de la web.
 
 <details>
 <summary><strong>Cómo abrir la web en local</strong></summary>
@@ -46,7 +46,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |
 
-Quedan pendientes el buscador, los filtros, las descargas de recursos y la vista previa de PDF.
+Quedan pendientes el buscador, los filtros y una vista previa integrada de PDF; la muestra del Tema 1 se puede abrir o descargar.
 
 </details>
 

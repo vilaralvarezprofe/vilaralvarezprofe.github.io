@@ -412,6 +412,78 @@ h1 {
   padding-bottom: 40px;
 }
 
+.sample-section {
+  padding-bottom: 48px;
+}
+
+.sample-card {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid #EAE0D7;
+  border-radius: 22px;
+  background: #FFFFFF;
+}
+
+.sample-card-copy {
+  max-width: 650px;
+}
+
+.sample-label {
+  margin: 0 0 8px;
+  color: #A64624;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sample-card h2 {
+  margin: 0 0 8px;
+  font: 600 clamp(1.8rem, 3.5vw, 2.5rem)/1.1 var(--font-display);
+}
+
+.sample-card-copy > p:not(.sample-label) {
+  margin: 0;
+  color: #5e5661;
+}
+
+.sample-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.sample-download,
+.sample-contact a {
+  color: #8C3D21;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.sample-format {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #5e5661;
+  font-size: 0.85rem;
+}
+
+.sample-contact {
+  margin: 22px 0 0;
+  color: #5e5661;
+}
+
+@media (max-width: 600px) {
+  .sample-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
 .tool-directory {
   padding-block: 8px 48px;
 }

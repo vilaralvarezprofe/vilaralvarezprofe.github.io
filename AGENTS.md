@@ -25,7 +25,7 @@ Mantener las seis secciones aprobadas, cada una en su propia página:
 
 - **Inicio:** presentación breve, acceso a las secciones, búsqueda global y selección manual de publicaciones reales de Instagram y LinkedIn. Sin fotografía personal dominante, biografía extensa ni feed automático.
 - **Ludoteca:** juegos educativos y retos, con tarjetas visuales y filtros por temática y tipo de juego. Juegos propios en el navegador; incrustación o enlace para externos. Sin registro para jugar.
-- **Recursos:** prompts copiables, plantillas, guías, rúbricas y documentos descargables, con vista previa cuando sea compatible, especialmente PDF. Filtros por temática y formato. Los prompts pertenecen aquí.
+- **Preparación de oposiciones de FOL:** presentación concisa de los materiales propios para opositores y acceso a muestras reales del temario y, cuando esté disponible, de la programación didáctica. No convertirla en una tienda o catálogo amplio hasta que Mercedes lo solicite. La muestra actual es el Tema 1 completo, en PDF.
 - **Herramientas:** selección de servicios externos y sitios de referencia, con descripción de su uso y enlace al sitio original. Mostrar las tarjetas agrupadas por actividad. Filtros previstos por temática y finalidad.
 - **Mis proyectos:** aplicaciones personales y concretas relacionadas con el aprendizaje y el desarrollo profesional. Cuadrícula visual; filtro temático solo cuando el volumen lo justifique. DAFO/CAME, PLE o marca personal son posibilidades, no materiales disponibles por defecto.
 - **Sobre mí:** presentación breve y contacto con datos expresamente facilitados por Mercedes.
