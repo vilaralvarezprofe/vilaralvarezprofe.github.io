@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162c3c">
+  <meta name="description" content="Caso sobre fuentes del derecho laboral, participación y libertad sindical.">
+  <title>Fuentes del derecho laboral | Savia Gestión</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #162c3c;
+  --ink-soft: #415665;
+  --muted: #647580;
+  --line: #d7e0e5;
+  --paper: #ffffff;
+  --canvas: #edf2f4;
+  --blue: #17637b;
+  --blue-dark: #104c61;
+  --blue-pale: #e7f2f5;
+  --green: #2f725c;
+  --green-pale: #e8f3ed;
+  --amber: #8b5a16;
+  --amber-pale: #fff3dc;
+  --red: #943d3d;
+  --shadow: 0 16px 45px rgba(22, 44, 60, .08);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--canvas); font-size: 16px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #78b9cb; outline-offset: 3px; }
+a { color: inherit; }
+
+.topbar { min-height: 66px; padding: 0 clamp(18px, 5vw, 72px); display: flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--ink); color: #f7fbfc; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 680; letter-spacing: .01em; }
+.topbar-meta { color: #d0dce1; font-size: .9rem; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.meta-dot { width: 7px; height: 7px; border-radius: 50%; background: #75c4a0; }
+.app-shell { width: min(1120px, calc(100% - 32px)); min-height: calc(100vh - 118px); margin: 24px auto; }
+.site-footer { color: var(--muted); text-align: center; font-size: .85rem; padding: 16px; }
+.loading { padding: 40px; text-align: center; color: var(--muted); }
+
+.hero, .game-card, .result-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.hero { max-width: 840px; margin: clamp(16px, 4vh, 36px) auto; padding: clamp(26px, 5vw, 54px); }
+.eyebrow { color: var(--blue); font-size: .78rem; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 13px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; }
+.hero-lede { max-width: 690px; color: var(--ink-soft); font-size: 1.13rem; line-height: 1.65; margin-bottom: 0; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.hero .btn { margin-top: 22px; }
+.meta-pill { border: 1px solid var(--line); border-radius: 99px; padding: 7px 12px; color: var(--ink-soft); background: #fbfcfd; font-size: .88rem; }
+.case-grid { display: grid; grid-template-columns: minmax(0, 620px); justify-content: center; gap: 15px; margin-top: 22px; }
+.case-card { display: flex; flex-direction: column; min-height: 230px; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 26px rgba(22,44,60,.05); }
+.case-card h2 { margin: 0 0 9px; font-size: 1.28rem; }
+.case-card p { color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+.case-card .btn { margin-top: auto; align-self: flex-start; }
+.subtle-note { color: var(--muted); font-size: .9rem; line-height: 1.55; margin: 18px 4px 0; }
+
+.game-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); align-items: start; gap: 18px; }
+.sidebar, .game-card { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+.sidebar { position: sticky; top: 16px; padding: 18px 14px; }
+.case-tag { color: var(--muted); font-size: .76rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; margin: 0 8px 6px; }
+.sidebar h2 { margin: 0 8px 16px; font-size: 1.17rem; line-height: 1.25; }
+.step-list { display: grid; gap: 5px; }
+.step-link { width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 9px; border-radius: 9px; color: var(--ink-soft); font-size: .93rem; display: flex; align-items: center; gap: 10px; }
+.step-link:hover { background: #f2f6f7; }
+.step-link[aria-current="step"] { color: var(--blue-dark); background: var(--blue-pale); font-weight: 730; }
+.step-number { width: 23px; height: 23px; display: grid; place-items: center; flex: 0 0 23px; border: 1px solid #cbd9df; border-radius: 50%; background: #fff; font-size: .76rem; }
+.step-link[aria-current="step"] .step-number { border-color: var(--blue); background: var(--blue); color: #fff; }
+.sidebar-note { border-top: 1px solid var(--line); margin: 17px 7px 0; padding-top: 14px; color: var(--muted); font-size: .83rem; line-height: 1.5; }
+.game-card { overflow: hidden; }
+.game-head { padding: 25px clamp(21px, 4vw, 38px) 20px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, #fff, #f8fbfc); }
+.game-head h1 { font-size: clamp(1.7rem, 3vw, 2.45rem); margin: 0 0 8px; }
+.game-head p { color: var(--muted); margin: 0; line-height: 1.5; }
+.case-context { margin-top: 15px; padding: 13px 15px; border-left: 3px solid var(--blue); border-radius: 0 9px 9px 0; background: #f1f7f8; color: var(--ink-soft); line-height: 1.55; }
+.game-body { padding: clamp(21px, 4vw, 38px); }
+.game-body h2 { margin: 0 0 11px; font-size: 1.42rem; letter-spacing: -.02em; }
+.instruction { color: var(--ink-soft); line-height: 1.6; margin-bottom: 22px; }
+.task-panel { padding: 18px; background: #f7f9fa; border: 1px solid var(--line); border-radius: 13px; margin: 15px 0; }
+.task-panel h3 { margin: 0 0 9px; font-size: 1.04rem; }
+.task-panel p:last-child { margin-bottom: 0; }
+.panel-kicker { color: var(--muted); font-size: .78rem; font-weight: 740; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 9px; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; line-height: 1.5; }
+.source-list { display: grid; gap: 8px; padding: 0; margin: 15px 0 19px; list-style: none; }
+.source-item { min-height: 58px; display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+.source-handle { color: #78909c; font-size: 1.2rem; user-select: none; }
+.source-label { font-weight: 660; }
+.move-buttons { display: flex; gap: 5px; }
+.move-btn { min-width: 53px; height: 34px; padding: 0 7px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink-soft); font-size: .79rem; }
+.move-btn:hover { background: var(--blue-pale); border-color: #b7d4dc; }
+.custom-choice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 310px); align-items: center; gap: 16px; padding: 15px; background: #fff; border: 1px dashed #9db5bf; border-radius: 11px; }
+.custom-choice label { font-weight: 650; line-height: 1.45; }
+.select, .number-input { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #b9c9d1; border-radius: 9px; color: var(--ink); background: #fff; }
+.select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #526a76 50%), linear-gradient(135deg, #526a76 50%, transparent 50%); background-position: calc(100% - 17px) 19px, calc(100% - 12px) 19px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 35px; }
+.decision-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.decision-button { width: 100%; min-height: 92px; padding: 16px; text-align: left; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: #fff; line-height: 1.5; transition: border-color .15s, background .15s, transform .15s; }
+.decision-button:hover { border-color: #8cb8c6; transform: translateY(-1px); }
+.decision-button[aria-pressed="true"] { border: 2px solid var(--blue); background: var(--blue-pale); padding: 15px; }
+.decision-title { display: block; font-weight: 760; margin-bottom: 4px; }
+.data-strip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 15px 0; }
+.data-cell { min-height: 84px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.data-cell span { display: block; color: var(--muted); font-size: .83rem; margin-bottom: 6px; }
+.data-cell strong { font-size: 1.07rem; }
+.salary-table { width: 100%; border-collapse: collapse; margin: 12px 0 17px; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.salary-table th, .salary-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.salary-table tr:last-child td { border-bottom: 0; }
+.salary-table th { background: #eef4f6; color: var(--ink-soft); font-size: .88rem; }
+.calc-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.field-label { display: grid; gap: 7px; color: var(--ink-soft); font-size: .9rem; font-weight: 650; }
+.currency-field { position: relative; }
+.currency-field .number-input { padding-right: 55px; }
+.currency-symbol { position: absolute; top: 12px; right: 12px; color: var(--muted); }
+.radio-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.radio-card { display: inline-flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink-soft); }
+.radio-card:has(input:checked) { border-color: var(--blue); background: var(--blue-pale); color: var(--blue-dark); }
+.radio-card input { accent-color: var(--blue); }
+.principle-field { max-width: 430px; margin: 15px 0 0; }
+.checklist-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.check-card { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; line-height: 1.45; }
+.check-card input { width: 19px; height: 19px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--blue); }
+.check-card:has(input:checked) { border-color: var(--blue); background: var(--blue-pale); }
+.timeline { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 18px 0; }
+.timeline-node { padding: 16px; min-height: 113px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.timeline-node strong { display: block; margin-bottom: 7px; }
+.timeline-separator { color: var(--blue); font-size: 1.35rem; font-weight: 800; }
+.matching-grid { display: grid; gap: 10px; }
+.match-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px, .75fr); align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.match-description { line-height: 1.45; }
+.status-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.status-box { padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+.status-box label { display: block; margin-bottom: 10px; font-weight: 720; }
+.fact-box { padding: 14px 16px; border-left: 3px solid var(--amber); border-radius: 0 9px 9px 0; background: var(--amber-pale); color: #5e451f; line-height: 1.55; }
+.task-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 19px; border-top: 1px solid var(--line); margin-top: 25px; }
+.footer-note { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+.btn { display: inline-flex; min-height: 44px; justify-content: center; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 9px; padding: 10px 16px; font-weight: 730; text-decoration: none; transition: background .15s, border .15s, transform .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover { border-color: #9fb6bf; background: #f8fbfc; }
+.btn:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+.result-card { padding: clamp(24px, 5vw, 48px); }
+.result-heading { display: flex; align-items: flex-start; gap: 16px; }
+.result-icon { width: 48px; height: 48px; display: grid; place-items: center; flex: 0 0 48px; border-radius: 14px; background: var(--green-pale); color: var(--green); font-size: 1.35rem; font-weight: 850; }
+.result-icon.partial { background: var(--amber-pale); color: var(--amber); }
+.result-card h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); margin: 0 0 8px; }
+.result-lede { color: var(--ink-soft); line-height: 1.6; margin: 0; }
+.result-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 25px 0; padding: 0; list-style: none; }
+.result-list li { display: flex; align-items: center; gap: 10px; min-height: 49px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.result-mark { width: 22px; height: 22px; display: grid; place-items: center; flex: 0 0 22px; border-radius: 50%; font-size: .79rem; font-weight: 800; }
+.result-mark.pass { background: var(--green-pale); color: var(--green); }
+.result-mark.fail { background: #f8eaea; color: var(--red); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (max-width: 850px) {
+  .case-grid { grid-template-columns: 1fr; }
+  .case-card { min-height: 0; }
+  .game-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; padding: 13px; }
+  .sidebar h2 { margin-bottom: 10px; }
+  .step-list { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .step-link { justify-content: center; padding: 9px 5px; }
+  .step-link .step-label { display: none; }
+  .sidebar-note { margin-top: 10px; padding-top: 10px; }
+}
+@media (max-width: 580px) {
+  .topbar { padding: 12px 16px; align-items: flex-start; flex-direction: column; gap: 7px; }
+  .topbar-meta { font-size: .82rem; }
+  .app-shell { width: min(100% - 20px, 1120px); margin: 12px auto; }
+  .step-list { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .game-head { padding: 21px 19px 17px; }
+  .game-body { padding: 19px; }
+  .decision-grid, .data-strip, .calc-row, .status-grid, .result-list, .checklist-grid { grid-template-columns: 1fr; }
+  .custom-choice, .match-row { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr; }
+  .timeline-separator { transform: rotate(90deg); text-align: center; }
+  .task-footer { align-items: stretch; flex-direction: column; }
+  .task-footer .btn { width: 100%; }
+  .footer-note { order: 2; }
+  .salary-table th, .salary-table td { padding: 9px 8px; font-size: .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+  </style>
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>Savia Gestión</span></div>
+    <div class="topbar-meta"><span class="meta-dot"></span> Actividad en equipo · 30 min</div>
+  </header>
+  <main id="app" class="app-shell" aria-live="polite">
+    <div class="loading">Preparando el caso…</div>
+  </main>
+  <footer class="site-footer">Fuentes del derecho laboral, participación y libertad sindical</footer>
+<script>
+"use strict";
+
+const CASES = {
+  savia: {
+    id: "savia",
+    file: "Savia Gesti\u00F3n",
+    sector: "Servicios de mantenimiento y atenci\u00F3n de instalaciones",
+    intro: "La direcci\u00F3n revisa varios documentos laborales antes de reorganizar turnos y complementos. El equipo debe ordenar el marco aplicable y preparar una respuesta para la plantilla.",
+    sourceOrder: ["rd", "convenio", "contrato", "ce", "ley"],
+    min: { legal: 30, agreement: 32, contract: 28 },
+    pay: {
+      smi: { monthly: 1286, payments: 14 },
+      agreement: { monthly: 1310, payments: 14 }
+    },
+    individual: "un d\u00EDa de permiso retribuido adicional pactado en su contrato individual",
+    ambiguous: {
+      text: "Un tribunal debe interpretar una cl\u00E1usula del convenio que regula un complemento salarial. La cl\u00E1usula indica: \u00ABEl plus de cierre o apertura ser\u00E1 percibido por quienes tengan asignada la tarea de abrir o cerrar la empresa\u00BB.",
+      interpretation1: "Se reconoce el plus a las personas que tienen asignada la apertura o el cierre, aunque se alternen en distintos turnos.",
+      interpretation2: "Se reconoce el plus solo a la persona que aparece designada como responsable principal de la apertura o el cierre."
+    },
+    representation: {
+      unitary: true,
+      union: true,
+      facts: "En una empresa hay representantes elegidos por la plantilla. Consta una secci\u00F3n sindical.",
+      competence: "La empresa anuncia una reestructuraci\u00F3n de turnos y puestos que afecta a varias personas.",
+      competenceKey: "consult",
+      competencyOptions: [
+        { id: "inform", text: "Informar a la plantilla de los cambios que repercuten en sus relaciones laborales." },
+        { id: "monitor", text: "Vigilar el cumplimiento de la normativa laboral y comunicar los incumplimientos que procedan." },
+        { id: "consult", text: "Ser consultados, emitir informes y, cuando corresponda, negociar la reestructuraci\u00F3n." }
+      ]
+    }
+  }
+};
+
+const STEPS = [
+  "Fuentes",
+  "Condiciones",
+  "Retribuci\u00F3n",
+  "Contrato",
+  "Complemento",
+  "Representaci\u00F3n",
+  "Garant\u00EDas"
+];
+const BLOCKS = [
+  "Fuentes y usos profesionales",
+  "Condiciones de vacaciones",
+  "C\u00E1lculo anual del salario",
+  "Condici\u00F3n pactada en el contrato",
+  "Interpretaci\u00F3n del complemento",
+  "Representaci\u00F3n en la empresa",
+  "Competencias y garant\u00EDas"
+];
+
+const SOURCE_LABELS = {
+  ce: "Constituci\u00F3n Espa\u00F1ola",
+  ley: "Ley (Estatuto de los Trabajadores)",
+  rd: "Reglamento (Real Decreto)",
+  convenio: "Convenio colectivo",
+  contrato: "Contrato individual"
+};
+const PRINCIPLE_OPTIONS = [
+  ["irrenunciability", "Irrenunciabilidad de derechos"],
+  ["favorable", "Norma m\u00E1s favorable"],
+  ["dubio", "In dubio pro operario"],
+  ["beneficial", "Condici\u00F3n m\u00E1s beneficiosa"],
+  ["minimum", "Norma m\u00EDnima"]
+];
+
+const GUARANTEE_OPTIONS = [
+  { id: "transfer", label: "Prohibici\u00F3n de traslado a otro centro de trabajo", correct: false },
+  { id: "expression", label: "Libertad para expresar opiniones en materias relacionadas con la representaci\u00F3n", correct: true },
+  { id: "hours", label: "Cr\u00E9dito mensual de horas retribuidas para ejercer sus funciones", correct: true },
+  { id: "conditions", label: "Derecho a no modificar sus condiciones durante el mandato y el a\u00F1o posterior a su expiraci\u00F3n", correct: false },
+  { id: "priority", label: "Prioridad de permanencia en la empresa en caso de despido colectivo", correct: true },
+  { id: "protection", label: "Protecci\u00F3n frente al despido o la sanci\u00F3n por actuaciones vinculadas a la representaci\u00F3n", correct: true }
+];
+
+const params = new URLSearchParams(window.location.search);
+const caseId = params.get("caso") || params.get("expediente");
+const app = document.getElementById("app");
+const currentCase = CASES[caseId];
+const storageKey = currentCase ? `relaciones-laborales-${currentCase.id}-v4` : "";
+
+function emptyState(id) {
+  return {
+    caseId: id,
+    step: 0,
+    answers: {
+      sourceOrder: [...CASES[id].sourceOrder],
+      customRole: "",
+      minimumOutcome: "",
+      minimumPrinciple: "",
+      paySmi: "",
+      payAgreement: "",
+      payChoice: "",
+      payPrinciple: "",
+      individualOutcome: "",
+      individualPrinciple: "",
+      interpretation: "",
+      interpretationPrinciple: "",
+      unitaryExists: "",
+      unionExists: "",
+      unitaryScope: "",
+      unionScope: "",
+      participationNature: "",
+      participationTrigger: "",
+      competency: "",
+      guaranteeChecks: Object.fromEntries(GUARANTEE_OPTIONS.map((item) => [item.id, false]))
+
+    },
+    submitted: false,
+    results: null,
+  };
+}
+
+function loadState(id) {
+  try {
+    const saved = sessionStorage.getItem(`relaciones-laborales-${id}-v4`);
+    if (!saved) return emptyState(id);
+    const parsed = JSON.parse(saved);
+    return parsed.caseId === id ? { ...emptyState(id), ...parsed, answers: { ...emptyState(id).answers, ...parsed.answers } } : emptyState(id);
+  } catch { return emptyState(id); }
+}
+
+let state = currentCase ? loadState(currentCase.id) : null;
+
+function saveState() {
+  if (!state || !storageKey) return;
+  try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* The game remains usable without session storage. */ }
+}
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+function money(value) {
+  return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
+}
+
+function parseSalaryAmount(value) {
+  const raw = String(value).trim();
+  if (/^\d+$/.test(raw)) return Number(raw);
+  if (!/^\d{1,3}(?:[.,\s]\d{3})+$/.test(raw)) return NaN;
+  return Number(raw.replace(/[.,\s]/g, ""));
+}
+
+function startUrl(id) {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.searchParams.set("caso", id);
+  return url.href;
+}
+
+function renderLanding() {
+  app.innerHTML =
+    '<section class="hero">' +
+      '<p class="eyebrow">Caso pr\u00E1ctico \u00B7 relaciones laborales</p>' +
+      '<h1>Fuentes del derecho laboral, participaci\u00F3n y libertad sindical</h1>' +
+      '<p class="hero-lede">Trabajad en equipo para revisar documentaci\u00F3n, resolver incidencias laborales y preparar una respuesta para Savia Gesti\u00F3n.</p>' +
+      '<div class="hero-meta"><span class="meta-pill">Duraci\u00F3n prevista: 30 minutos</span><span class="meta-pill">Caso \u00FAnico</span><span class="meta-pill">Entrega autocorregida</span></div>' +
+      '<a class="btn btn-primary" href="' + esc(startUrl("savia")) + '">Empezar</a>' +
+    '</section>';
+}
+
+function renderSidebar() {
+  return `<aside class="sidebar">
+    <p class="case-tag">Caso</p>
+    <h2>${esc(currentCase.file)}</h2>
+    <nav class="step-list" aria-label="Secciones del caso">
+      ${STEPS.map((label, index) => `<button class="step-link" type="button" data-action="go-step" data-step="${index}" aria-current="${state.step === index ? "step" : "false"}"><span class="step-number">${index + 1}</span><span class="step-label">${esc(label)}</span></button>`).join("")}
+    </nav>
+    <p class="sidebar-note">Las respuestas se revisan al entregar. Podéis volver a las secciones anteriores antes de cerrar el expediente.</p>
+  </aside>`;
+}
+
+function renderShell(title, content, step = state.step) {
+  const context = step === 0 ? '<div class="case-context"><strong>Situaci\u00F3n:</strong> ' + esc(currentCase.intro) + '</div>' : "";
+  return '<div class="game-layout">' +
+    renderSidebar() +
+    '<section class="game-card"><header class="game-head"><h1>' + esc(title) + '</h1>' + context + '</header>' +
+    '<div class="game-body">' + content + '</div></section>' +
+  '</div>';
+}
+
+function sourceStep() {
+  const order = state.answers.sourceOrder || [];
+  const rows = order.map((id, index) => `<li class="source-item" data-source="${esc(id)}">
+    <span class="source-handle" aria-hidden="true">⠿</span><span class="source-label">${esc(SOURCE_LABELS[id])}</span>
+    <span class="move-buttons"><button type="button" class="move-btn" aria-label="Mover ${esc(SOURCE_LABELS[id])} hacia arriba" data-action="move-source" data-index="${index}" data-direction="-1" ${index === 0 ? "disabled" : ""}>Subir</button><button type="button" class="move-btn" aria-label="Mover ${esc(SOURCE_LABELS[id])} hacia abajo" data-action="move-source" data-index="${index}" data-direction="1" ${index === order.length - 1 ? "disabled" : ""}>Bajar</button></span>
+  </li>`).join("");
+  const content = `<h2>Ordena la carpeta documental</h2>
+    <p class="panel-kicker">De mayor a menor rango</p>
+    <ol class="source-list" aria-label="Documentos ordenables">${rows}</ol>
+    <div class="custom-choice"><label for="custom-role">¿Qué lugar ocupan los usos y costumbres locales o profesionales?</label>
+      <select class="select" id="custom-role" data-field="customRole" aria-label="Clasificación de usos y costumbres">
+        <option value="">Seleccionad una clasificación</option>
+        <option value="principal" ${state.answers.customRole === "principal" ? "selected" : ""}>Son prácticas repetidas que se aplican según el sector por lo que siempre deben prevalecer.</option>
+        <option value="subsidiary" ${state.answers.customRole === "subsidiary" ? "selected" : ""}>Solo se aplican en defecto de norma o pacto.</option>
+      </select>
+    </div>
+    ${stepFooter(0)}`;
+  return renderShell("Fuentes del expediente", content);
+}
+
+function stepFooter(step) {
+  const previous = step > 0 ? `<button class="btn btn-secondary" type="button" data-action="go-step" data-step="${step - 1}">Anterior</button>` : `<span class="footer-note">No se muestran aciertos ni errores durante la actividad.</span>`;
+  const next = step < STEPS.length - 1
+    ? `<button class="btn btn-primary" type="button" data-action="go-step" data-step="${step + 1}">Guardar y continuar</button>`
+    : `<button class="btn btn-primary" type="button" data-action="submit">Entregar expediente</button>`;
+  return `<div class="task-footer">${previous}${step < STEPS.length - 1 ? `<span class="footer-note">Sección ${step + 1} de ${STEPS.length}</span>` : ""}${next}</div>`;
+}
+
+function decisionButton(field, value, title, text) {
+  const selected = state.answers[field] === value;
+  return `<button class="decision-button" type="button" data-action="choose" data-field="${field}" data-value="${esc(value)}" aria-pressed="${selected}"><span class="decision-title">${esc(title)}</span>${esc(text)}</button>`;
+}
+
+function principleStep() {
+  const minimum = currentCase.min;
+  const cards = [
+    ["Norma", minimum.legal + " d\u00EDas"],
+    ["Convenio colectivo", minimum.agreement + " d\u00EDas"],
+    ["Contrato individual", minimum.contract + " d\u00EDas"]
+  ].map(([label, value]) => '<div class="data-cell"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>').join("");
+  const content =
+    '<h2>Condiciones de vacaciones</h2>' +
+    '<section class="task-panel"><div class="data-strip">' + cards + '</div>' +
+      '<h3>\u00BFQu\u00E9 duraci\u00F3n debe aplicarse?</h3>' +
+      '<div class="decision-grid">' +
+        decisionButton("minimumOutcome", String(minimum.contract), minimum.contract + " d\u00EDas", "") +
+        decisionButton("minimumOutcome", String(minimum.legal), minimum.legal + " d\u00EDas", "") +
+        decisionButton("minimumOutcome", String(minimum.agreement), minimum.agreement + " d\u00EDas", "") +
+      '</div></section>' +
+    principleField("minimumPrinciple", state.answers.minimumPrinciple) +
+    stepFooter(1);
+  return renderShell("Condiciones aplicables", content);
+}
+
+function favorableStep() {
+  const smi = currentCase.pay.smi;
+  const agreement = currentCase.pay.agreement;
+  const content =
+    '<h2>Retribuci\u00F3n en 2027</h2>' +
+    '<table class="salary-table"><thead><tr><th>Referencia</th><th>Salario mensual</th><th>N\u00FAmero de pagas</th></tr></thead><tbody>' +
+      '<tr><td>SMI (RD 1013/2026)</td><td>' + money(smi.monthly) + '</td><td>' + smi.payments + '</td></tr>' +
+      '<tr><td>Convenio colectivo aplicable</td><td>' + money(agreement.monthly) + '</td><td>' + agreement.payments + '</td></tr>' +
+    '</tbody></table>' +
+    '<div class="calc-row">' +
+      '<label class="field-label" for="pay-smi">Salario anual del SMI<div class="currency-field"><input class="number-input" id="pay-smi" data-field="paySmi" type="text" inputmode="decimal" autocomplete="off" value="' + esc(state.answers.paySmi) + '" placeholder="Importe anual"><span class="currency-symbol">\u20AC</span></div></label>' +
+      '<label class="field-label" for="pay-agreement">Salario anual del convenio<div class="currency-field"><input class="number-input" id="pay-agreement" data-field="payAgreement" type="text" inputmode="decimal" autocomplete="off" value="' + esc(state.answers.payAgreement) + '" placeholder="Importe anual"><span class="currency-symbol">\u20AC</span></div></label>' +
+    '</div>' +
+    '<section class="task-panel"><h3>Registra la propuesta que prevalece</h3>' +
+      '<div class="radio-row">' +
+        '<label class="radio-card"><input type="radio" name="pay-choice" data-field="payChoice" value="smi" ' + (state.answers.payChoice === "smi" ? "checked" : "") + '> SMI</label>' +
+        '<label class="radio-card"><input type="radio" name="pay-choice" data-field="payChoice" value="agreement" ' + (state.answers.payChoice === "agreement" ? "checked" : "") + '> Convenio colectivo aplicable</label>' +
+      '</div>' +
+    '</section>' +
+    principleField("payPrinciple", state.answers.payPrinciple) +
+    stepFooter(2);
+  return renderShell("Comparaci\u00F3n salarial", content);
+}
+
+function individualStep() {
+  const content =
+    '<div class="timeline">' +
+      '<div class="timeline-node"><p class="panel-kicker">Mejora pactada</p><strong>Condici\u00F3n individual</strong><span>' + esc(currentCase.individual) + '.</span></div>' +
+      '<div class="timeline-separator" aria-hidden="true">\u2192</div>' +
+      '<div class="timeline-node"><p class="panel-kicker">Cambio posterior</p><strong>La norma general empeora esa condici\u00F3n</strong><span>La mejora personal ya estaba reconocida antes del cambio.</span></div>' +
+    '</div>' +
+    '<section class="task-panel"><h3>\u00BFQu\u00E9 debe hacerse en este caso?</h3>' +
+      '<div class="decision-grid">' +
+        decisionButton("individualOutcome", "general", "Opci\u00F3n 1", "Prevalece la norma general.") +
+        decisionButton("individualOutcome", "contract", "Opci\u00F3n 2", "Se aplica la condici\u00F3n pactada en contrato.") +
+      '</div>' +
+    '</section>' +
+    principleField("individualPrinciple", state.answers.individualPrinciple) +
+    stepFooter(3);
+  return renderShell("Cambio contractual", content);
+}
+
+function ambiguityStep() {
+  const content =
+    '<div class="fact-box">' + esc(currentCase.ambiguous.text) + '</div>' +
+    '<div class="decision-grid" style="margin-top:16px">' +
+      decisionButton("interpretation", "interpretation1", "Interpretaci\u00F3n 1", currentCase.ambiguous.interpretation1) +
+      decisionButton("interpretation", "interpretation2", "Interpretaci\u00F3n 2", currentCase.ambiguous.interpretation2) +
+    '</div>' +
+    principleField("interpretationPrinciple", state.answers.interpretationPrinciple) +
+    stepFooter(4);
+  return renderShell("Complemento salarial", content);
+}
+
+function selectHtml(field, options, label, value) {
+  return '<label class="field-label">' + esc(label) + '<select class="select" data-field="' + field + '"><option value="">Seleccionad</option>' +
+    options.map(([id, name]) => '<option value="' + esc(id) + '"' + (value === id ? " selected" : "") + '>' + esc(name) + '</option>').join("") +
+    '</select></label>';
+}
+
+function principleField(field, value) {
+  return '<div class="principle-field">' + selectHtml(field, PRINCIPLE_OPTIONS, "Indica el principio aplicado", value) + '</div>';
+}
+
+function representationStep() {
+  const rep = currentCase.representation;
+  const yesNo = [["yes", "S\u00ED, consta"], ["no", "No consta"]];
+  const scopes = [["all", "A toda la plantilla"], ["members", "Solo a las personas afiliadas al sindicato"]];
+  const content =
+    '<div class="fact-box">' + esc(rep.facts) + '</div>' +
+    '<div class="status-grid" style="margin-top:16px">' +
+      '<div class="status-box">' + selectHtml("unitaryExists", yesNo, "\u00BFExiste representaci\u00F3n unitaria?", state.answers.unitaryExists) + '</div>' +
+      '<div class="status-box">' + selectHtml("unionExists", yesNo, "\u00BFExiste representaci\u00F3n sindical?", state.answers.unionExists) + '</div>' +
+    '</div>' +
+    '<section class="task-panel"><h3>Indica el alcance de cada figura</h3><div class="matching-grid">' +
+      '<div class="match-row"><span class="match-description">Representaci\u00F3n unitaria</span>' + selectHtml("unitaryScope", scopes, "A qui\u00E9n representa", state.answers.unitaryScope) + '</div>' +
+      '<div class="match-row"><span class="match-description">Secci\u00F3n sindical</span>' + selectHtml("unionScope", scopes, "A qui\u00E9n representa", state.answers.unionScope) + '</div>' +
+    '</div></section>' +
+    '<section class="task-panel"><h3>Corrige la siguiente afirmaci\u00F3n</h3><p class="small">\u00ABLa participaci\u00F3n en la empresa es una <strong>obligaci\u00F3n</strong> y todas las empresas deben tener siempre los dos tipos de representaci\u00F3n\u00BB.</p>' +
+      '<div class="calc-row">' +
+        selectHtml("participationNature", [["right", "Un derecho"], ["duty", "Una obligaci\u00F3n"]], "La participaci\u00F3n es\u2026", state.answers.participationNature) +
+        selectHtml("participationTrigger", [["staff", "Puede existir una, ambas o ninguna, seg\u00FAn decida la plantilla"], ["always", "Debe existir siempre"]], "La representaci\u00F3n\u2026", state.answers.participationTrigger) +
+      '</div>' +
+    '</section>' +
+    stepFooter(5);
+  return renderShell("Representaci\u00F3n en la empresa", content);
+}
+
+function actionGuaranteeStep() {
+  const rep = currentCase.representation;
+  const choices = rep.competencyOptions.map((option) =>
+    decisionButton("competency", option.id, option.id === "consult" ? "Consulta e informe" : option.id === "monitor" ? "Vigilancia y denuncia" : "Informaci\u00F3n a la plantilla", option.text)
+  ).join("");
+  const checklist = GUARANTEE_OPTIONS.map((item) =>
+    '<label class="check-card"><input type="checkbox" data-field="guaranteeChecks" value="' + esc(item.id) + '" ' +
+    (state.answers.guaranteeChecks[item.id] ? "checked" : "") + '><span>' + esc(item.label) + '</span></label>'
+  ).join("");
+  const content =
+    '<section class="task-panel"><p class="panel-kicker">Situaci\u00F3n</p><p>' + esc(rep.competence) + '</p>' +
+      '<p class="small">Indica qu\u00E9 competencia debe ejercer la representaci\u00F3n ante esta situaci\u00F3n.</p>' +
+      '<div class="decision-grid">' + choices + '</div>' +
+    '</section>' +
+    '<section class="task-panel"><h3>Marca las garant\u00EDas de la representaci\u00F3n unitaria</h3><div class="checklist-grid">' + checklist + '</div></section>' +
+    stepFooter(6);
+  return renderShell("Decisi\u00F3n y garant\u00EDas", content);
+}
+
+function renderGame() {
+  if (!currentCase) { renderLanding(); return; }
+  if (state.submitted) { renderFinal(state.results); return; }
+  const views = [sourceStep, principleStep, favorableStep, individualStep, ambiguityStep, representationStep, actionGuaranteeStep];
+  app.innerHTML = views[state.step]();
+  bindFields();
+}
+
+function bindFields() {
+  app.querySelectorAll("[data-field]").forEach((el) => {
+    const eventName = el.type === "number" || el.tagName === "TEXTAREA" ? "input" : "change";
+    el.addEventListener(eventName, () => {
+      const field = el.dataset.field;
+      if (field === "guaranteeChecks") {
+        state.answers.guaranteeChecks[el.value] = el.checked;
+      } else if (el.type === "radio") {
+        if (el.checked) state.answers[field] = el.value;
+      } else {
+        state.answers[field] = el.value;
+      }
+      saveState();
+    });
+  });
+}
+
+function evaluate() {
+  const a = state.answers;
+  const expectedSmi = currentCase.pay.smi.monthly * currentCase.pay.smi.payments;
+  const expectedAgreement = currentCase.pay.agreement.monthly * currentCase.pay.agreement.payments;
+  const rep = currentCase.representation;
+  const guaranteesCorrect = GUARANTEE_OPTIONS.every((item) => Boolean(a.guaranteeChecks[item.id]) === item.correct);
+  const checks = [
+    a.sourceOrder.join(",") === "ce,ley,rd,convenio,contrato" && a.customRole === "subsidiary",
+    a.minimumOutcome === String(currentCase.min.agreement) && a.minimumPrinciple === "minimum",
+    parseSalaryAmount(a.paySmi) === expectedSmi && parseSalaryAmount(a.payAgreement) === expectedAgreement &&
+      a.payChoice === "agreement" && a.payPrinciple === "favorable",
+    a.individualOutcome === "contract" && a.individualPrinciple === "beneficial",
+    a.interpretation === "interpretation1" && a.interpretationPrinciple === "dubio",
+    a.unitaryExists === (rep.unitary ? "yes" : "no") && a.unionExists === (rep.union ? "yes" : "no") &&
+      a.unitaryScope === "all" && a.unionScope === "members" && a.participationNature === "right" && a.participationTrigger === "staff",
+    a.competency === rep.competenceKey && guaranteesCorrect
+  ];
+  return { checks, passed: checks.every(Boolean) };
+}
+
+
+function submitCase() {
+  if (state.submitted) return;
+  state.results = evaluate();
+  state.submitted = true;
+  saveState();
+  renderFinal(state.results);
+}
+
+function renderFinal(result) {
+  const safeResult = result || { checks: Array(BLOCKS.length).fill(false), passed: false };
+  const list = BLOCKS.map((label, index) => {
+    const passed = safeResult.checks[index];
+    return '<li><span class="result-mark ' + (passed ? "pass" : "fail") + '">' +
+      (passed ? "\u2713" : "\u2715") + '</span><span>' + esc(label) + '</span>' +
+      '<strong class="sr-only">' + (passed ? "Superado" : "Pendiente") + '</strong></li>';
+  }).join("");
+  const message = safeResult.passed
+    ? "Todos los apartados est\u00E1n bien. El expediente queda cerrado."
+    : "Resultado registrado. El expediente queda cerrado.";
+  app.innerHTML =
+    '<section class="result-card">' +
+      '<div class="result-heading"><div class="result-icon ' + (safeResult.passed ? "" : "partial") + '">' +
+        (safeResult.passed ? "\u2713" : "\u2026") + '</div><div><p class="eyebrow">Entrega \u00B7 ' + esc(currentCase.file) + '</p>' +
+        '<h1>' + (safeResult.passed ? "Expediente superado" : "Expediente incompleto") + '</h1>' +
+        '<p class="result-lede">' + message + '</p></div></div>' +
+      '<ul class="result-list">' + list + '</ul>' +
+    '</section>';
+}
+
+app.addEventListener("input", (event) => {
+  const el = event.target;
+  if (!el.matches("[data-field]")) return;
+  const field = el.dataset.field;
+  if (field === "paySmi" || field === "payAgreement") { state.answers[field] = el.value; saveState(); }
+});
+
+app.addEventListener("change", (event) => {
+  const el = event.target;
+  if (!el.matches("[data-field]")) return;
+  const field = el.dataset.field;
+  if (field === "guaranteeChecks") state.answers.guaranteeChecks[el.value] = el.checked;
+  else if (el.type === "radio") {
+    if (el.checked) state.answers[field] = el.value;
+  } else state.answers[field] = el.value;
+  saveState();
+});
+
+app.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-action]");
+  if (!button || !currentCase) return;
+  const action = button.dataset.action;
+  if (action === "go-step") {
+    state.step = Math.max(0, Math.min(STEPS.length - 1, Number(button.dataset.step)));
+    saveState();
+    renderGame();
+  } else if (action === "move-source") {
+    const index = Number(button.dataset.index);
+    const next = index + Number(button.dataset.direction);
+    if (next >= 0 && next < state.answers.sourceOrder.length) {
+      const list = [...state.answers.sourceOrder];
+      [list[index], list[next]] = [list[next], list[index]];
+      state.answers.sourceOrder = list;
+      saveState();
+      renderGame();
+    }
+  } else if (action === "choose") {
+    state.answers[button.dataset.field] = button.dataset.value;
+    saveState();
+    renderGame();
+  } else if (action === "submit") {
+    submitCase();
+  }
+});
+
+if (currentCase) renderGame();
+else renderLanding();
+
+</script>
+</body>
+</html>

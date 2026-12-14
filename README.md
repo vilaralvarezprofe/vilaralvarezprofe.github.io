@@ -6,7 +6,7 @@ Soy **Mercedes**, funcionaria de carrera de la especialidad de Formación y Orie
 
 ## ¿Jugamos?
 
-Tres juegos para trabajar la **prevención de riesgos laborales** en Itinerario Personal para la Empleabilidad I (IPE I). Podéis empezar sin registro.
+Cuatro juegos para trabajar la **prevención de riesgos laborales** y las **relaciones laborales** en Itinerario Personal para la Empleabilidad I (IPE I). Podéis empezar sin registro.
 
 <p align="center">
   <a href="https://vilaralvarezprofe.github.io/juegos/panel-prl/"><img src=".github/readme/panel-prl.webp" width="48%" alt="Jugar a Panel PRL. Tablero con una frase a medio resolver."></a>
@@ -18,6 +18,8 @@ Tres juegos para trabajar la **prevención de riesgos laborales** en Itinerario 
 **[Detectives de riesgos ↗](https://vilaralvarezprofe.github.io/juegos/detectives-de-riesgos/)** · ¿Qué ha cambiado en el puesto de trabajo? Buscad **5 diferencias** en cada uno de los **3 escenarios** y explicad qué riesgo supone cada cambio antes de señalarlo.
 
 **[Auditoría PRL ↗](https://vilaralvarezprofe.github.io/juegos/auditoria-prl/)** · Revisad **15 expedientes**, valorad las evidencias y contrastad vuestras decisiones en la inspección final.
+
+**[Fuentes del derecho laboral ↗](https://vilaralvarezprofe.github.io/juegos/expedientes-laborales/)** · Revisad en equipo el expediente de **Savia Gestión**. El caso reúne siete retos sobre normativa laboral, participación y libertad sindical.
 
 ## El proyecto por dentro
 
@@ -42,7 +44,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
 | [`script.js`](script.js) | Menú móvil y redirección de enlaces antiguos de Inicio a las páginas de sección. |
 | [`assets/`](assets/) | Ilustración de la portada, retrato de Mercedes y capturas de la Ludoteca. |
-| [`juegos/`](juegos/) | [Panel PRL](juegos/panel-prl/), [Detectives de riesgos](juegos/detectives-de-riesgos/) y [Auditoría PRL](juegos/auditoria-prl/) (versión 3). |
+| [`juegos/`](juegos/) | [Panel PRL](juegos/panel-prl/), [Detectives de riesgos](juegos/detectives-de-riesgos/), [Auditoría PRL](juegos/auditoria-prl/) (versión 3) y [Fuentes del derecho laboral](juegos/expedientes-laborales/). |
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |
 
