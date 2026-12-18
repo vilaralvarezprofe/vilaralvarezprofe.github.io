@@ -579,7 +579,7 @@ h1 {
 }
 
 .game-card-radiografia {
-  background: color-mix(in srgb, var(--ink) 10%, var(--white));
+  background: #D8E5D4;
 }
 
 .game-card:hover {
