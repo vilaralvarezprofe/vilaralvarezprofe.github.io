@@ -559,10 +559,15 @@ h1 {
 .game-card {
   min-width: 0;
   padding: 20px;
+  border: 1px solid var(--line);
   border-radius: 24px;
-  background: var(--bergamot);
+  background: var(--white);
   text-decoration: none;
   transition: box-shadow 160ms ease;
+}
+
+.game-card-panel {
+  background: color-mix(in srgb, var(--bergamot) 56%, var(--white));
 }
 
 .game-card-detectives {
@@ -570,8 +575,11 @@ h1 {
 }
 
 .game-card-auditoria {
-  border: 1px solid #EAE0D7;
   background: #F7DDC9;
+}
+
+.game-card-radiografia {
+  background: color-mix(in srgb, var(--ink) 10%, var(--white));
 }
 
 .game-card:hover {
