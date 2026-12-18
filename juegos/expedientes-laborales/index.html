@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#162c3c">
   <meta name="description" content="Caso sobre fuentes del derecho laboral, participación y libertad sindical.">
-  <title>Fuentes del derecho laboral | Savia Gestión</title>
+  <title>Expediente Savia Gestión</title>
   <style>
 :root {
   color-scheme: light;
@@ -37,6 +37,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 a { color: inherit; }
 
 .topbar { min-height: 66px; padding: 0 clamp(18px, 5vw, 72px); display: flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--ink); color: #f7fbfc; }
+.topbar[hidden] { display: none; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 680; letter-spacing: .01em; }
 .topbar-meta { color: #d0dce1; font-size: .9rem; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
 .meta-dot { width: 7px; height: 7px; border-radius: 50%; background: #75c4a0; }
@@ -81,7 +82,7 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
 .game-body h2 { margin: 0 0 11px; font-size: 1.42rem; letter-spacing: -.02em; }
 .instruction { color: var(--ink-soft); line-height: 1.6; margin-bottom: 22px; }
 .task-panel { padding: 18px; background: #f7f9fa; border: 1px solid var(--line); border-radius: 13px; margin: 15px 0; }
-.task-panel h3 { margin: 0 0 9px; font-size: 1.04rem; }
+.task-panel h2, .task-panel h3 { margin: 0 0 9px; font-size: 1.04rem; }
 .task-panel p:last-child { margin-bottom: 0; }
 .panel-kicker { color: var(--muted); font-size: .78rem; font-weight: 740; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 9px; }
 .muted { color: var(--muted); }
@@ -119,15 +120,18 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
 .radio-card { display: inline-flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink-soft); }
 .radio-card:has(input:checked) { border-color: var(--blue); background: var(--blue-pale); color: var(--blue-dark); }
 .radio-card input { accent-color: var(--blue); }
-.principle-field { max-width: 430px; margin: 15px 0 0; }
+.principle-field { margin: 15px 0 0; }
+.principle-field .field-label { grid-template-columns: minmax(0, 1fr); }
+@supports (appearance: base-select) {
+  .principle-field select, .principle-field select::picker(select) { appearance: base-select; }
+  .principle-field select { align-items: center; padding-right: 12px; background-image: none; white-space: normal; }
+  .principle-field select::picker(select) { width: anchor-size(width); border: 1px solid var(--line); border-radius: 9px; }
+  .principle-field option { padding: 9px 12px; white-space: normal; }
+}
 .checklist-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .check-card { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; line-height: 1.45; }
 .check-card input { width: 19px; height: 19px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--blue); }
 .check-card:has(input:checked) { border-color: var(--blue); background: var(--blue-pale); }
-.timeline { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 18px 0; }
-.timeline-node { padding: 16px; min-height: 113px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-.timeline-node strong { display: block; margin-bottom: 7px; }
-.timeline-separator { color: var(--blue); font-size: 1.35rem; font-weight: 800; }
 .matching-grid { display: grid; gap: 10px; }
 .match-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px, .75fr); align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .match-description { line-height: 1.45; }
@@ -175,10 +179,10 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
   .step-list { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .game-head { padding: 21px 19px 17px; }
   .game-body { padding: 19px; }
+  .source-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .source-handle { display: none; }
   .decision-grid, .data-strip, .calc-row, .status-grid, .result-list, .checklist-grid { grid-template-columns: 1fr; }
   .custom-choice, .match-row { grid-template-columns: 1fr; }
-  .timeline { grid-template-columns: 1fr; }
-  .timeline-separator { transform: rotate(90deg); text-align: center; }
   .task-footer { align-items: stretch; flex-direction: column; }
   .task-footer .btn { width: 100%; }
   .footer-note { order: 2; }
@@ -191,14 +195,14 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
 
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar" data-case-only hidden>
     <div class="brand"><span>Savia Gestión</span></div>
     <div class="topbar-meta"><span class="meta-dot"></span> Actividad en equipo · 30 min</div>
   </header>
   <main id="app" class="app-shell" aria-live="polite">
     <div class="loading">Preparando el caso…</div>
   </main>
-  <footer class="site-footer">Fuentes del derecho laboral, participación y libertad sindical</footer>
+  <footer class="site-footer" data-case-only hidden>Fuentes del derecho laboral, participación y libertad sindical</footer>
 <script>
 "use strict";
 
@@ -207,16 +211,16 @@ const CASES = {
     id: "savia",
     file: "Savia Gesti\u00F3n",
     sector: "Servicios de mantenimiento y atenci\u00F3n de instalaciones",
-    intro: "La direcci\u00F3n revisa varios documentos laborales antes de reorganizar turnos y complementos. El equipo debe ordenar el marco aplicable y preparar una respuesta para la plantilla.",
+    intro: "Alguien ha mezclado los documentos de referencia del área laboral antes de guardarlos. Ordena las fuentes de mayor a menor rango (con Subir / Bajar) y clasifica el alcance de los usos y costumbres locales o profesionales.",
     sourceOrder: ["rd", "convenio", "contrato", "ce", "ley"],
     min: { legal: 30, agreement: 32, contract: 28 },
     pay: {
       smi: { monthly: 1286, payments: 14 },
-      agreement: { monthly: 1310, payments: 14 }
+      agreement: { monthly: 1230, payments: 15 }
     },
-    individual: "un d\u00EDa de permiso retribuido adicional pactado en su contrato individual",
+    individual: "Una trabajadora tenía un día extra de permiso retribuido en su contrato, y una norma posterior empeora esa condición. Decide qué opción debe aplicarse y selecciona el principio que justifica tu elección.",
     ambiguous: {
-      text: "Un tribunal debe interpretar una cl\u00E1usula del convenio que regula un complemento salarial. La cl\u00E1usula indica: \u00ABEl plus de cierre o apertura ser\u00E1 percibido por quienes tengan asignada la tarea de abrir o cerrar la empresa\u00BB.",
+      text: "Un tribunal debe interpretar una cláusula del convenio: «El plus de apertura o cierre corresponde al personal responsable de esa tarea». Tras revisar el resto del convenio, el tribunal considera razonables estas dos interpretaciones. ¿Cuál debe aplicar?",
       interpretation1: "Se reconoce el plus a las personas que tienen asignada la apertura o el cierre, aunque se alternen en distintos turnos.",
       interpretation2: "Se reconoce el plus solo a la persona que aparece designada como responsable principal de la apertura o el cierre."
     },
@@ -257,17 +261,18 @@ const BLOCKS = [
 const SOURCE_LABELS = {
   ce: "Constituci\u00F3n Espa\u00F1ola",
   ley: "Ley (Estatuto de los Trabajadores)",
-  rd: "Reglamento (Real Decreto)",
+  rd: "Real Decreto 902/2020, de 13 de octubre, de igualdad retributiva entre mujeres y hombres.",
   convenio: "Convenio colectivo",
   contrato: "Contrato individual"
 };
-const PRINCIPLE_OPTIONS = [
-  ["irrenunciability", "Irrenunciabilidad de derechos"],
-  ["favorable", "Norma m\u00E1s favorable"],
-  ["dubio", "In dubio pro operario"],
-  ["beneficial", "Condici\u00F3n m\u00E1s beneficiosa"],
-  ["minimum", "Norma m\u00EDnima"]
-];
+const PRINCIPLE_OPTIONS = {
+  irrenunciability: "Irrenunciabilidad: La persona trabajadora no puede renunciar válidamente a los derechos que la ley o el convenio reconocen como indisponibles.",
+  favorable: "Norma más favorable: Si concurren varias normas aplicables, se elige la más favorable en conjunto, en cómputo anual para lo cuantificable y respetando los mínimos obligatorios.",
+  dubio: "In dubio pro operario: Si persiste una duda razonable sobre cómo interpretar una misma norma, se elige la interpretación más favorable a la persona trabajadora.",
+  beneficial: "Condición más beneficiosa: La mejora incorporada al contrato se mantiene ante un cambio posterior menos favorable de la norma general.",
+  minimum: "Norma mínima: Las normas superiores fijan un mínimo que las inferiores solo pueden mejorar."
+};
+const PAY_AND_CONTRACT_PRINCIPLES = ["irrenunciability", "beneficial", "favorable"];
 
 const GUARANTEE_OPTIONS = [
   { id: "transfer", label: "Prohibici\u00F3n de traslado a otro centro de trabajo", correct: false },
@@ -282,7 +287,7 @@ const params = new URLSearchParams(window.location.search);
 const caseId = params.get("caso") || params.get("expediente");
 const app = document.getElementById("app");
 const currentCase = CASES[caseId];
-const storageKey = currentCase ? `relaciones-laborales-${currentCase.id}-v4` : "";
+const storageKey = currentCase ? `relaciones-laborales-${currentCase.id}-v5` : "";
 
 function emptyState(id) {
   return {
@@ -318,7 +323,7 @@ function emptyState(id) {
 
 function loadState(id) {
   try {
-    const saved = sessionStorage.getItem(`relaciones-laborales-${id}-v4`);
+    const saved = sessionStorage.getItem(storageKey);
     if (!saved) return emptyState(id);
     const parsed = JSON.parse(saved);
     return parsed.caseId === id ? { ...emptyState(id), ...parsed, answers: { ...emptyState(id).answers, ...parsed.answers } } : emptyState(id);
@@ -337,7 +342,7 @@ function esc(value) {
 }
 
 function money(value) {
-  return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0, useGrouping: "always" }).format(value);
 }
 
 function parseSalaryAmount(value) {
@@ -358,9 +363,9 @@ function renderLanding() {
   app.innerHTML =
     '<section class="hero">' +
       '<p class="eyebrow">Caso pr\u00E1ctico \u00B7 relaciones laborales</p>' +
-      '<h1>Fuentes del derecho laboral, participaci\u00F3n y libertad sindical</h1>' +
+      '<h1>Expediente Savia Gestión</h1>' +
       '<p class="hero-lede">Trabajad en equipo para revisar documentaci\u00F3n, resolver incidencias laborales y preparar una respuesta para Savia Gesti\u00F3n.</p>' +
-      '<div class="hero-meta"><span class="meta-pill">Duraci\u00F3n prevista: 30 minutos</span><span class="meta-pill">Caso \u00FAnico</span><span class="meta-pill">Entrega autocorregida</span></div>' +
+      '<div class="hero-meta"><span class="meta-pill">Fuentes del derecho laboral</span><span class="meta-pill">Participación</span><span class="meta-pill">Libertad sindical</span></div>' +
       '<a class="btn btn-primary" href="' + esc(startUrl("savia")) + '">Empezar</a>' +
     '</section>';
 }
@@ -392,13 +397,12 @@ function sourceStep() {
     <span class="move-buttons"><button type="button" class="move-btn" aria-label="Mover ${esc(SOURCE_LABELS[id])} hacia arriba" data-action="move-source" data-index="${index}" data-direction="-1" ${index === 0 ? "disabled" : ""}>Subir</button><button type="button" class="move-btn" aria-label="Mover ${esc(SOURCE_LABELS[id])} hacia abajo" data-action="move-source" data-index="${index}" data-direction="1" ${index === order.length - 1 ? "disabled" : ""}>Bajar</button></span>
   </li>`).join("");
   const content = `<h2>Ordena la carpeta documental</h2>
-    <p class="panel-kicker">De mayor a menor rango</p>
     <ol class="source-list" aria-label="Documentos ordenables">${rows}</ol>
     <div class="custom-choice"><label for="custom-role">¿Qué lugar ocupan los usos y costumbres locales o profesionales?</label>
       <select class="select" id="custom-role" data-field="customRole" aria-label="Clasificación de usos y costumbres">
         <option value="">Seleccionad una clasificación</option>
         <option value="principal" ${state.answers.customRole === "principal" ? "selected" : ""}>Son prácticas repetidas que se aplican según el sector por lo que siempre deben prevalecer.</option>
-        <option value="subsidiary" ${state.answers.customRole === "subsidiary" ? "selected" : ""}>Solo se aplican en defecto de norma o pacto.</option>
+        <option value="subsidiary" ${state.answers.customRole === "subsidiary" ? "selected" : ""}>Se aplican en defecto de norma o pacto, salvo que una norma o pacto las incorpore o remita a ellas expresamente.</option>
       </select>
     </div>
     ${stepFooter(0)}`;
@@ -421,30 +425,30 @@ function decisionButton(field, value, title, text) {
 function principleStep() {
   const minimum = currentCase.min;
   const cards = [
-    ["Norma", minimum.legal + " d\u00EDas"],
-    ["Convenio colectivo", minimum.agreement + " d\u00EDas"],
-    ["Contrato individual", minimum.contract + " d\u00EDas"]
-  ].map(([label, value]) => '<div class="data-cell"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong></div>').join("");
+    ["Estatuto de los Trabajadores", minimum.legal],
+    ["Convenio colectivo", minimum.agreement],
+    ["Contrato individual", minimum.contract]
+  ].map(([label, days]) => `<div class="data-cell"><span>${esc(label)}</span><strong>${days} días naturales</strong></div>`).join("");
   const content =
-    '<h2>Condiciones de vacaciones</h2>' +
+    '<p class="instruction">Tienes sobre la mesa tres duraciones distintas de las vacaciones. Decide cuál debe prevalecer en la ficha y selecciona el principio que respalda esa prioridad.</p>' +
     '<section class="task-panel"><div class="data-strip">' + cards + '</div>' +
-      '<h3>\u00BFQu\u00E9 duraci\u00F3n debe aplicarse?</h3>' +
+      '<h2>¿Qué duración debe aplicarse?</h2>' +
       '<div class="decision-grid">' +
-        decisionButton("minimumOutcome", String(minimum.contract), minimum.contract + " d\u00EDas", "") +
-        decisionButton("minimumOutcome", String(minimum.legal), minimum.legal + " d\u00EDas", "") +
-        decisionButton("minimumOutcome", String(minimum.agreement), minimum.agreement + " d\u00EDas", "") +
+        decisionButton("minimumOutcome", String(minimum.contract), minimum.contract + " días naturales", "") +
+        decisionButton("minimumOutcome", String(minimum.legal), minimum.legal + " días naturales", "") +
+        decisionButton("minimumOutcome", String(minimum.agreement), minimum.agreement + " días naturales", "") +
       '</div></section>' +
-    principleField("minimumPrinciple", state.answers.minimumPrinciple) +
+    principleField("minimumPrinciple", ["minimum", "beneficial", "dubio"]) +
     stepFooter(1);
-  return renderShell("Condiciones aplicables", content);
+  return renderShell("Condiciones de vacaciones", content);
 }
 
 function favorableStep() {
   const smi = currentCase.pay.smi;
   const agreement = currentCase.pay.agreement;
   const content =
-    '<h2>Retribuci\u00F3n en 2027</h2>' +
-    '<table class="salary-table"><thead><tr><th>Referencia</th><th>Salario mensual</th><th>N\u00FAmero de pagas</th></tr></thead><tbody>' +
+    `<p class="instruction">Tienes frente a ti dos referencias retributivas para el mismo puesto: el SMI (${money(smi.monthly)} en ${smi.payments} pagas) y el convenio colectivo (${agreement.payments} pagas de ${money(agreement.monthly)}). Calcula ambos salarios anuales, marca qué propuesta prevalece y selecciona el principio que justifica el resultado.</p>` +
+    '<table class="salary-table"><thead><tr><th scope="col">Referencia</th><th scope="col">Importe por paga</th><th scope="col">Número de pagas</th></tr></thead><tbody>' +
       '<tr><td>SMI (RD 1013/2026)</td><td>' + money(smi.monthly) + '</td><td>' + smi.payments + '</td></tr>' +
       '<tr><td>Convenio colectivo aplicable</td><td>' + money(agreement.monthly) + '</td><td>' + agreement.payments + '</td></tr>' +
     '</tbody></table>' +
@@ -452,31 +456,27 @@ function favorableStep() {
       '<label class="field-label" for="pay-smi">Salario anual del SMI<div class="currency-field"><input class="number-input" id="pay-smi" data-field="paySmi" type="text" inputmode="decimal" autocomplete="off" value="' + esc(state.answers.paySmi) + '" placeholder="Importe anual"><span class="currency-symbol">\u20AC</span></div></label>' +
       '<label class="field-label" for="pay-agreement">Salario anual del convenio<div class="currency-field"><input class="number-input" id="pay-agreement" data-field="payAgreement" type="text" inputmode="decimal" autocomplete="off" value="' + esc(state.answers.payAgreement) + '" placeholder="Importe anual"><span class="currency-symbol">\u20AC</span></div></label>' +
     '</div>' +
-    '<section class="task-panel"><h3>Registra la propuesta que prevalece</h3>' +
+    '<section class="task-panel"><h2>Registra la propuesta que prevalece</h2>' +
       '<div class="radio-row">' +
         '<label class="radio-card"><input type="radio" name="pay-choice" data-field="payChoice" value="smi" ' + (state.answers.payChoice === "smi" ? "checked" : "") + '> SMI</label>' +
         '<label class="radio-card"><input type="radio" name="pay-choice" data-field="payChoice" value="agreement" ' + (state.answers.payChoice === "agreement" ? "checked" : "") + '> Convenio colectivo aplicable</label>' +
       '</div>' +
     '</section>' +
-    principleField("payPrinciple", state.answers.payPrinciple) +
+    principleField("payPrinciple", PAY_AND_CONTRACT_PRINCIPLES) +
     stepFooter(2);
   return renderShell("Comparaci\u00F3n salarial", content);
 }
 
 function individualStep() {
   const content =
-    '<div class="timeline">' +
-      '<div class="timeline-node"><p class="panel-kicker">Mejora pactada</p><strong>Condici\u00F3n individual</strong><span>' + esc(currentCase.individual) + '.</span></div>' +
-      '<div class="timeline-separator" aria-hidden="true">\u2192</div>' +
-      '<div class="timeline-node"><p class="panel-kicker">Cambio posterior</p><strong>La norma general empeora esa condici\u00F3n</strong><span>La mejora personal ya estaba reconocida antes del cambio.</span></div>' +
-    '</div>' +
-    '<section class="task-panel"><h3>\u00BFQu\u00E9 debe hacerse en este caso?</h3>' +
+    '<p class="instruction">' + esc(currentCase.individual) + '</p>' +
+    '<section class="task-panel"><h2>¿Qué debe hacerse en este caso?</h2>' +
       '<div class="decision-grid">' +
         decisionButton("individualOutcome", "general", "Opci\u00F3n 1", "Prevalece la norma general.") +
         decisionButton("individualOutcome", "contract", "Opci\u00F3n 2", "Se aplica la condici\u00F3n pactada en contrato.") +
       '</div>' +
     '</section>' +
-    principleField("individualPrinciple", state.answers.individualPrinciple) +
+    principleField("individualPrinciple", PAY_AND_CONTRACT_PRINCIPLES) +
     stepFooter(3);
   return renderShell("Cambio contractual", content);
 }
@@ -488,7 +488,7 @@ function ambiguityStep() {
       decisionButton("interpretation", "interpretation1", "Interpretaci\u00F3n 1", currentCase.ambiguous.interpretation1) +
       decisionButton("interpretation", "interpretation2", "Interpretaci\u00F3n 2", currentCase.ambiguous.interpretation2) +
     '</div>' +
-    principleField("interpretationPrinciple", state.answers.interpretationPrinciple) +
+    principleField("interpretationPrinciple", ["irrenunciability", "dubio", "favorable"]) +
     stepFooter(4);
   return renderShell("Complemento salarial", content);
 }
@@ -499,8 +499,9 @@ function selectHtml(field, options, label, value) {
     '</select></label>';
 }
 
-function principleField(field, value) {
-  return '<div class="principle-field">' + selectHtml(field, PRINCIPLE_OPTIONS, "Indica el principio aplicado", value) + '</div>';
+function principleField(field, principles) {
+  const options = principles.map((id) => [id, PRINCIPLE_OPTIONS[id]]);
+  return '<div class="principle-field">' + selectHtml(field, options, "Indica el principio aplicado", state.answers[field]) + '</div>';
 }
 
 function representationStep() {
@@ -649,13 +650,17 @@ app.addEventListener("click", (event) => {
     renderGame();
   } else if (action === "move-source") {
     const index = Number(button.dataset.index);
-    const next = index + Number(button.dataset.direction);
+    const direction = Number(button.dataset.direction);
+    const next = index + direction;
     if (next >= 0 && next < state.answers.sourceOrder.length) {
       const list = [...state.answers.sourceOrder];
       [list[index], list[next]] = [list[next], list[index]];
       state.answers.sourceOrder = list;
       saveState();
       renderGame();
+      const row = app.querySelectorAll(".source-item")[next];
+      const nextButton = row.querySelector(`[data-direction="${direction}"]:enabled`) || row.querySelector(".move-btn:enabled");
+      nextButton?.focus({ preventScroll: true });
     }
   } else if (action === "choose") {
     state.answers[button.dataset.field] = button.dataset.value;
@@ -666,8 +671,12 @@ app.addEventListener("click", (event) => {
   }
 });
 
-if (currentCase) renderGame();
-else renderLanding();
+if (currentCase) {
+  document.querySelectorAll("[data-case-only]").forEach((element) => { element.hidden = false; });
+  renderGame();
+} else {
+  renderLanding();
+}
 
 </script>
 </body>
