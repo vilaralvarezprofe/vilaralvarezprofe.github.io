@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respuesta incorrecta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff2df;color:#392338;font:18px/1.45 system-ui,Segoe UI,sans-serif}main{max-width:1050px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:5px 0}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em}button,input,select{font:inherit}button{cursor:pointer;border:2px solid #66314e;border-radius:12px;padding:10px 16px;font-weight:700;color:#44243d;background:#fff8ec}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #943b6c;outline-offset:3px}.primary{background:#713454;color:white}.yes{background:#d6edce;border-color:#37663d;color:#214b2c}.no{background:#ffd4c5;border-color:#9c4433;color:#692d23}.panel{background:#fffaf0;border:2px solid #d5b6a1;border-radius:18px;padding:20px;margin:16px 0}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#7a4056}.stage{background:#63304f;color:#fff4e3;border-radius:24px;padding:clamp(22px,5vw,48px);min-height:300px;display:flex;flex-direction:column;justify-content:center}.stage .eyebrow{color:#ffd7b5}.question{font-size:clamp(30px,5.5vw,60px);line-height:1.13;font-weight:750;letter-spacing:-.035em;margin:18px 0}.clock{display:flex;align-items:center;gap:14px}.seconds{font-size:32px;font-weight:750;min-width:62px}.track{height:12px;border-radius:20px;background:#915b76;flex:1;overflow:hidden}.bar{height:100%;width:100%;background:#ffbb74}.controls,.scores{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.score{flex:1;min-width:130px;background:#fffaf0;border:1px solid #d2ae99;border-radius:12px;padding:12px}.score b{font-size:25px;display:block}.score.turn{border:3px solid #713454;padding:10px}.score input,select{width:100%;border:1px solid #bca08f;border-radius:7px;background:#fff9ed;color:#392338;padding:7px}.muted{font-size:15px;color:#684e54}.hidden{display:none!important}.notice{font-weight:650;min-height:28px}label{font-weight:650}dialog{border:2px solid #a87c76;border-radius:18px;background:#fff2df;color:#392338;max-width:90%;padding:22px}dialog::backdrop{background:#39233880}@media(max-width:600px){main{padding:12px}.stage{min-height:230px}.panel{padding:13px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">IPE I · Modo desconexión</div><h1>Respuesta incorrecta</h1></div><button id="reset">Nueva partida</button></header>
+<div class="panel"><b>Solo respuestas incorrectas</b><p>Responde en voz alta en cinco segundos. Una respuesta incorrecta suma un punto. Una respuesta correcta o sin contestar suma cero.</p><p class="muted">La docente valida la respuesta y avanza el turno.</p></div>
+<section id="setup" class="panel"><h2>Preparar partida</h2>
+<p><label for="mode">Modo</label></p><select id="mode"><option value="teams">Por equipos</option><option value="individual">Individual</option></select>
+<p><label for="number" id="numberlabel">Número de equipos</label></p><select id="number"></select>
+<p class="muted">Escribe los nombres si lo deseas.</p><div id="names" class="scores"></div><p id="plan" class="muted"></p>
+<div class="controls"><button class="primary" id="start">Empezar partida</button></div></section>
+<section id="game" class="hidden"><div class="stage"><div class="eyebrow" id="turnlabel"></div><div class="question" id="question">¿Preparados?</div><div class="clock"><span class="seconds" id="seconds">5 s</span><div class="track"><div class="bar" id="bar"></div></div></div></div>
+<div class="controls"><button class="primary" id="show">Mostrar pregunta</button><button class="yes hidden" id="valid">Incorrecta · +1</button><button class="no hidden" id="invalid">Correcta o sin respuesta · 0</button></div>
+<p class="notice" id="notice" role="status"></p><div class="scores" id="scores"></div></section>
+<section id="end" class="panel hidden"><h2>Fin de la partida</h2><div id="ranking"></div><div class="controls"><button class="primary" id="again">Jugar otra vez</button></div></section>
+</main>
+<dialog id="dialog"><h3>¿Empezar una nueva partida?</h3><p>Se borrarán los puntos y el turno actual.</p><div class="controls"><button id="cancel">Cancelar</button><button class="primary" id="confirm">Nueva partida</button></div></dialog>
+<script>
+const questions=[
+"¿Qué se toma en el descanso del bocadillo?",
+"¿Qué se toma en la pausa del café?",
+"¿Qué haces en una reunión de trabajo?",
+"¿Qué envías por correo electrónico?",
+"¿Qué consultas para saber tu horario?",
+"¿Qué haces cuando estás de vacaciones?",
+"¿Qué haces al terminar una tarea?",
+"¿Qué haces en una entrevista de trabajo?",
+"¿Qué parte del cuerpo protege el casco?",
+"¿Qué se pone en las manos para protegerlas?",
+"¿Qué se pone delante de los ojos para protegerlos?",
+"¿Qué apaga un extintor?",
+"¿Qué contiene un botiquín?",
+"¿Qué sentido afecta el ruido intenso?",
+"¿Qué indica una salida de emergencia?",
+"¿Para qué sirven los guantes de protección?",
+"¿Quién dirige el trabajo en la empresa?",
+"¿Quién representa a los trabajadores?",
+"¿Qué es un sindicato?",
+"¿Quién firma un contrato de trabajo?",
+"¿Qué es la negociación colectiva?",
+"¿Qué es un convenio colectivo?",
+"¿Quién elige a los delegados de personal?",
+"¿Qué hace la Inspección de Trabajo?"
+];
+const el=id=>document.getElementById(id);
+let names=[],points=[],deck=[],turn=0,total=0,timer=null,phase="setup",mode="teams",saved=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
+function clock(ms){let n=Math.max(0,ms);el("seconds").textContent=Math.ceil(n/1000)+" s";el("bar").style.width=(n/50)+"%"}
+function configure(){
+ let previous=Array.from(el("names").querySelectorAll("input")).map(x=>x.value);
+ if(previous.length)saved=previous;
+ mode=el("mode").value;el("numberlabel").textContent=mode==="teams"?"Número de equipos":"Número de personas";
+ let max=mode==="teams"?6:12,old=Number(el("number").value)||3;
+ el("number").replaceChildren();for(let i=2;i<=max;i++){let o=document.createElement("option");o.value=i;o.textContent=i;el("number").append(o)}
+ el("number").value=String(Math.min(max,Math.max(2,old)));renderNames()
+}
+function renderNames(){
+ let old=Array.from(el("names").querySelectorAll("input")).map(x=>x.value);if(old.length)saved=old;
+ let n=Number(el("number").value);el("names").replaceChildren();
+ for(let i=0;i<n;i++){let box=document.createElement("div");box.className="score";let label=document.createElement("label");label.textContent=(mode==="teams"?"Equipo ":"Persona ")+(i+1);let input=document.createElement("input");input.setAttribute("aria-label",label.textContent);input.value=saved[i]||label.textContent;box.append(label,input);el("names").append(box)}
+ let used=Math.floor(questions.length/n)*n;el("plan").textContent=used+" preguntas · "+(used/n)+" turnos por "+(mode==="teams"?"equipo":"persona")+"."
+}
+function scores(){el("scores").replaceChildren();names.forEach((name,i)=>{let b=document.createElement("div");b.className="score"+(i===turn%names.length?" turn":"");let s=document.createElement("span");s.textContent=name;let n=document.createElement("b");n.textContent=points[i]+" puntos";b.append(s,n);el("scores").append(b)})}
+function ready(){
+ stopTimer();phase="ready";clock(5000);el("turnlabel").textContent="Turno "+(turn+1)+" / "+total+" · "+names[turn%names.length];
+ el("question").textContent="¿Preparados?";el("show").classList.remove("hidden");el("valid").classList.add("hidden");el("invalid").classList.add("hidden");el("notice").textContent="Mostrar la pregunta cuando esté listo el turno.";scores()
+}
+function showQuestion(){
+ if(phase!=="ready")return;phase="answer";el("question").textContent=deck[turn];el("show").classList.add("hidden");el("valid").classList.remove("hidden");el("invalid").classList.remove("hidden");el("notice").textContent="Responded en voz alta.";
+ let end=performance.now()+5000;clock(5000);timer=setInterval(()=>{let left=end-performance.now();clock(left);if(left<=0){stopTimer();el("notice").textContent="Tiempo agotado. La docente valida la respuesta."}},80)
+}
+function judge(point){
+ if(phase!=="answer")return;phase="advance";stopTimer();points[turn%names.length]+=point;turn++;
+ if(turn>=total){finish();return}ready()
+}
+function finish(){
+ phase="end";stopTimer();el("game").classList.add("hidden");el("end").classList.remove("hidden");el("ranking").replaceChildren();
+ let top=Math.max(...points);names.map((n,i)=>[n,points[i]]).sort((a,b)=>b[1]-a[1]).forEach(([n,p])=>{let row=document.createElement("p");row.textContent=(p===top?"★ ":"")+n+" · "+p+" puntos";el("ranking").append(row)})
+}
+function setup(){stopTimer();phase="setup";el("setup").classList.remove("hidden");el("game").classList.add("hidden");el("end").classList.add("hidden");configure()}
+el("mode").onchange=()=>{saved=[];el("names").replaceChildren();configure()};
+el("number").onchange=renderNames;
+el("start").onclick=()=>{names=Array.from(el("names").querySelectorAll("input")).map((x,i)=>x.value.trim()||((mode==="teams"?"Equipo ":"Persona ")+(i+1)));points=names.map(()=>0);total=Math.floor(questions.length/names.length)*names.length;deck=shuffle([...questions]).slice(0,total);turn=0;el("setup").classList.add("hidden");el("game").classList.remove("hidden");ready()};
+el("show").onclick=showQuestion;el("valid").onclick=()=>judge(1);el("invalid").onclick=()=>judge(0);
+el("again").onclick=setup;el("reset").onclick=()=>{if(phase==="setup"||phase==="end"){setup();return}el("dialog").showModal()};
+el("cancel").onclick=()=>el("dialog").close();el("confirm").onclick=()=>{el("dialog").close();setup()};
+setup();
+</script></body></html>

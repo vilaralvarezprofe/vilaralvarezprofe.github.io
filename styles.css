@@ -582,6 +582,10 @@ h1 {
   background: #D8E5D4;
 }
 
+.game-card-respuesta {
+  background: #EFDAE4;
+}
+
 .game-card:hover {
   box-shadow: 0 8px 18px rgba(48, 42, 53, 0.14);
 }
