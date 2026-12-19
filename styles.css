@@ -571,6 +571,10 @@ h1 {
   padding-inline-start: 1.35em;
 }
 
+.prompt-text > :first-child {
+  margin-block-start: 0;
+}
+
 .prompt-text > :last-child {
   margin-bottom: 0;
 }
