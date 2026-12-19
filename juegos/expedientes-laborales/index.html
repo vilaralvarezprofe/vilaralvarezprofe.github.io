@@ -18,11 +18,6 @@
   --blue: #17637b;
   --blue-dark: #104c61;
   --blue-pale: #e7f2f5;
-  --green: #2f725c;
-  --green-pale: #e8f3ed;
-  --amber: #8b5a16;
-  --amber-pale: #fff3dc;
-  --red: #943d3d;
   --shadow: 0 16px 45px rgba(22, 44, 60, .08);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
@@ -152,18 +147,15 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
 .btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
 .btn-secondary:hover { border-color: #9fb6bf; background: #f8fbfc; }
 .btn:disabled { cursor: not-allowed; opacity: .55; transform: none; }
-.result-card { padding: clamp(24px, 5vw, 48px); }
-.result-heading { display: flex; align-items: flex-start; gap: 16px; }
-.result-icon { width: 48px; height: 48px; display: grid; place-items: center; flex: 0 0 48px; border-radius: 14px; background: var(--green-pale); color: var(--green); font-size: 1.35rem; font-weight: 850; }
-.result-icon.partial { background: var(--amber-pale); color: var(--amber); }
-.result-card h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); margin: 0 0 8px; }
-.result-lede { color: var(--ink-soft); line-height: 1.6; margin: 0; }
-.result-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 25px 0; padding: 0; list-style: none; }
-.result-list li { display: flex; align-items: center; gap: 10px; min-height: 49px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
-.result-mark { width: 22px; height: 22px; display: grid; place-items: center; flex: 0 0 22px; border-radius: 50%; font-size: .79rem; font-weight: 800; }
-.result-mark.pass { background: var(--green-pale); color: var(--green); }
-.result-mark.fail { background: #f8eaea; color: var(--red); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.results-page .topbar { min-height: 48px; flex-direction: row; align-items: center; }
+.results-page .topbar-meta, .results-page .site-footer { display: none; }
+.results-page .app-shell { min-height: 0; margin-block: 14px; }
+.result-card { max-width: 840px; margin-inline: auto; padding: clamp(17px, 3vw, 34px); }
+.result-card h1 { font-size: clamp(1.55rem, 4vw, 2.4rem); margin: 0 0 18px; }
+.result-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.result-groups h2 { margin: 0; padding-bottom: 8px; font-size: 1.04rem; color: var(--blue-dark); }
+.result-list { margin: 0; padding: 0; list-style: none; }
+.result-list li { padding: 7px 0; border-top: 1px solid var(--line); line-height: 1.35; }
 
 @media (max-width: 850px) {
   .case-grid { grid-template-columns: 1fr; }
@@ -185,7 +177,7 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
   .game-body { padding: 14px 19px 19px; }
   .source-item { grid-template-columns: minmax(0, 1fr) auto; }
   .source-handle { display: none; }
-  .decision-grid, .data-strip, .calc-row, .status-grid, .result-list, .checklist-grid { grid-template-columns: 1fr; }
+  .decision-grid, .data-strip, .calc-row, .status-grid, .result-groups, .checklist-grid { grid-template-columns: 1fr; }
   .custom-choice, .match-row { grid-template-columns: 1fr; }
   .task-footer { align-items: stretch; flex-direction: column; }
   .task-footer .btn { width: 100%; }
@@ -244,22 +236,13 @@ const CASES = {
 };
 
 const STEPS = [
-  "Fuentes",
-  "Condiciones",
-  "Retribuci\u00F3n",
-  "Contrato",
-  "Complemento",
-  "Representaci\u00F3n",
-  "Garant\u00EDas"
-];
-const BLOCKS = [
-  "Fuentes y usos profesionales",
-  "Condiciones de vacaciones",
-  "C\u00E1lculo anual del salario",
-  "Condici\u00F3n pactada en el contrato",
-  "Interpretaci\u00F3n del complemento",
-  "Representaci\u00F3n en la empresa",
-  "Competencias y garant\u00EDas"
+  { label: "Fuentes", title: "Fuentes del expediente" },
+  { label: "Condiciones", title: "Condiciones de vacaciones" },
+  { label: "Retribución", title: "Comparación salarial" },
+  { label: "Contrato", title: "Cambio contractual" },
+  { label: "Complemento", title: "Complemento salarial" },
+  { label: "Representación", title: "Representación en la empresa" },
+  { label: "Garantías", title: "Decisión y garantías" }
 ];
 
 const SOURCE_LABELS = {
@@ -390,13 +373,14 @@ function renderSidebar() {
     <p class="case-tag">Caso</p>
     <h2>${esc(currentCase.file)}</h2>
     <nav class="step-list" aria-label="Secciones del caso">
-      ${STEPS.map((label, index) => `<button class="step-link" type="button" data-action="go-step" data-step="${index}" aria-current="${state.step === index ? "step" : "false"}"><span class="step-number">${index + 1}</span><span class="step-label">${esc(label)}</span></button>`).join("")}
+      ${STEPS.map(({ label }, index) => `<button class="step-link" type="button" data-action="go-step" data-step="${index}" aria-current="${state.step === index ? "step" : "false"}"><span class="step-number">${index + 1}</span><span class="step-label">${esc(label)}</span></button>`).join("")}
     </nav>
     <p class="sidebar-note">Las respuestas se revisan al entregar. Podéis volver a las secciones anteriores antes de cerrar el expediente.</p>
   </aside>`;
 }
 
-function renderShell(title, statement, content, instruction = "") {
+function renderShell(statement, content, instruction = "") {
+  const { title } = STEPS[state.step];
   const contextInstruction = instruction ? `<p>${esc(instruction)}</p>` : "";
   const context = `<div class="case-context"><strong class="case-context-label">Situación</strong><p>${esc(statement)}</p>${contextInstruction}</div>`;
   return '<div class="game-layout">' +
@@ -422,7 +406,7 @@ function sourceStep() {
       </select>
     </div>
     ${stepFooter(0)}`;
-  return renderShell("Fuentes del expediente", currentCase.intro, content);
+  return renderShell(currentCase.intro, content);
 }
 
 function stepFooter(step) {
@@ -456,7 +440,7 @@ function principleStep() {
       '</div></section>' +
     principleField("minimumPrinciple", ["minimum", "beneficial", "dubio"]) +
     stepFooter(1);
-  return renderShell("Condiciones de vacaciones", statement, content);
+  return renderShell(statement, content);
 }
 
 function favorableStep() {
@@ -480,7 +464,7 @@ function favorableStep() {
     '</section>' +
     principleField("payPrinciple", PAY_AND_CONTRACT_PRINCIPLES) +
     stepFooter(2);
-  return renderShell("Comparaci\u00F3n salarial", statement, content);
+  return renderShell(statement, content);
 }
 
 function individualStep() {
@@ -493,7 +477,7 @@ function individualStep() {
     '</section>' +
     principleField("individualPrinciple", PAY_AND_CONTRACT_PRINCIPLES) +
     stepFooter(3);
-  return renderShell("Cambio contractual", currentCase.individual, content);
+  return renderShell(currentCase.individual, content);
 }
 
 function ambiguityStep() {
@@ -504,7 +488,7 @@ function ambiguityStep() {
     '</div>' +
     principleField("interpretationPrinciple", ["irrenunciability", "dubio", "favorable"]) +
     stepFooter(4);
-  return renderShell("Complemento salarial", currentCase.ambiguous.text, content);
+  return renderShell(currentCase.ambiguous.text, content);
 }
 
 function selectHtml(field, options, label, value) {
@@ -538,7 +522,7 @@ function representationStep() {
       '</div>' +
     '</section>' +
     stepFooter(5);
-  return renderShell("Representaci\u00F3n en la empresa", rep.facts, content);
+  return renderShell(rep.facts, content);
 }
 
 function actionGuaranteeStep() {
@@ -557,7 +541,7 @@ function actionGuaranteeStep() {
     '<section class="task-panel"><h3>Marca las garant\u00EDas de la representaci\u00F3n unitaria</h3><div class="checklist-grid">' + checklist + '</div></section>' +
     stepFooter(6);
   return renderShell(
-    "Decisi\u00F3n y garant\u00EDas", rep.competence, content,
+    rep.competence, content,
     "Indica qu\u00E9 competencia debe ejercer la representaci\u00F3n ante esta situaci\u00F3n."
   );
 }
@@ -617,24 +601,26 @@ function submitCase() {
 }
 
 function renderFinal(result) {
-  const safeResult = result || { checks: Array(BLOCKS.length).fill(false), passed: false };
-  const list = BLOCKS.map((label, index) => {
-    const passed = safeResult.checks[index];
-    return '<li><span class="result-mark ' + (passed ? "pass" : "fail") + '">' +
-      (passed ? "\u2713" : "\u2715") + '</span><span>' + esc(label) + '</span>' +
-      '<strong class="sr-only">' + (passed ? "Superado" : "Pendiente") + '</strong></li>';
+  const passed = [];
+  const pending = [];
+  STEPS.forEach(({ title }, index) => {
+    const group = result?.checks?.[index] ? passed : pending;
+    group.push(title);
+  });
+  const groups = [["Superados", passed], ["Pendientes", pending]].map(([label, titles]) => {
+    const list = titles.length
+      ? `<ul class="result-list" role="list">${titles.map((title) => `<li>${esc(title)}</li>`).join("")}</ul>`
+      : "";
+    return `<section><h2>${label} (${titles.length})</h2>${list}</section>`;
   }).join("");
-  const message = safeResult.passed
-    ? "Todos los apartados est\u00E1n bien. El expediente queda cerrado."
-    : "Resultado registrado. El expediente queda cerrado.";
-  app.innerHTML =
-    '<section class="result-card">' +
-      '<div class="result-heading"><div class="result-icon ' + (safeResult.passed ? "" : "partial") + '">' +
-        (safeResult.passed ? "\u2713" : "\u2026") + '</div><div><p class="eyebrow">Entrega \u00B7 ' + esc(currentCase.file) + '</p>' +
-        '<h1>' + (safeResult.passed ? "Expediente superado" : "Expediente incompleto") + '</h1>' +
-        '<p class="result-lede">' + message + '</p></div></div>' +
-      '<ul class="result-list">' + list + '</ul>' +
-    '</section>';
+
+  document.body.classList.add("results-page");
+  app.innerHTML = `<section class="result-card">
+    <h1 tabindex="-1">Resultado del expediente</h1>
+    <div class="result-groups">${groups}</div>
+  </section>`;
+  app.querySelector("h1").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 }
 
 app.addEventListener("input", (event) => {
