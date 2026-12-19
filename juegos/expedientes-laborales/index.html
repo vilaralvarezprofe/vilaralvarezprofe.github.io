@@ -52,6 +52,10 @@ h1, h2, h3, p { margin-top: 0; }
 h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; }
 .hero-lede { max-width: 690px; color: var(--ink-soft); font-size: 1.13rem; line-height: 1.65; margin-bottom: 0; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.hero-instructions { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.hero-instructions h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.hero-instructions ol { margin: 0; padding-inline-start: 1.35rem; color: var(--ink-soft); line-height: 1.5; }
+.hero-instructions li + li { margin-top: 6px; }
 .hero .btn { margin-top: 22px; }
 .meta-pill { border: 1px solid var(--line); border-radius: 99px; padding: 7px 12px; color: var(--ink-soft); background: #fbfcfd; font-size: .88rem; }
 .case-grid { display: grid; grid-template-columns: minmax(0, 620px); justify-content: center; gap: 15px; margin-top: 22px; }
@@ -360,14 +364,25 @@ function startUrl(id) {
 }
 
 function renderLanding() {
-  app.innerHTML =
-    '<section class="hero">' +
-      '<p class="eyebrow">Caso pr\u00E1ctico \u00B7 relaciones laborales</p>' +
-      '<h1>Expediente Savia Gestión</h1>' +
-      '<p class="hero-lede">Trabajad en equipo para revisar documentaci\u00F3n, resolver incidencias laborales y preparar una respuesta para Savia Gesti\u00F3n.</p>' +
-      '<div class="hero-meta"><span class="meta-pill">Fuentes del derecho laboral</span><span class="meta-pill">Participación</span><span class="meta-pill">Libertad sindical</span></div>' +
-      '<a class="btn btn-primary" href="' + esc(startUrl("savia")) + '">Empezar</a>' +
-    '</section>';
+  app.innerHTML = `<section class="hero">
+    <p class="eyebrow">Caso práctico · relaciones laborales</p>
+    <h1>Expediente Savia Gestión</h1>
+    <p class="hero-lede">Actividad en equipo de unos 30 minutos. En siete retos ordenaréis documentos, compararéis vacaciones y salarios y tomaréis decisiones sobre la representación de la plantilla.</p>
+    <div class="hero-meta">
+      <span class="meta-pill">Fuentes del derecho laboral</span>
+      <span class="meta-pill">Participación</span>
+      <span class="meta-pill">Libertad sindical</span>
+    </div>
+    <section class="hero-instructions">
+      <h2>Cómo se juega</h2>
+      <ol>
+        <li>Leed cada situación y acordad una respuesta. Si el reto lo pide, elegid también la regla laboral que la justifica.</li>
+        <li>Pulsad <strong>Guardar y continuar</strong> para avanzar. Podéis volver a los retos anteriores y cambiar vuestras respuestas.</li>
+        <li>Al terminar, pulsad <strong>Entregar expediente</strong> para ver qué apartados habéis superado.</li>
+      </ol>
+    </section>
+    <a class="btn btn-primary" href="${esc(startUrl("savia"))}">Empezar</a>
+  </section>`;
 }
 
 function renderSidebar() {
