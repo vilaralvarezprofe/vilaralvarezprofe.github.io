@@ -864,16 +864,16 @@ html:has(.sample-viewer[open]) {
 
 .about-section {
   display: grid;
-  max-width: 992px;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  max-width: 968px;
+  grid-template-columns: minmax(0, 25.8%) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(2rem, 5vw, 4rem);
-  padding-block: clamp(3rem, 7vw, 5rem) clamp(3rem, 8vw, 6rem);
+  gap: clamp(2rem, 4vw, 3rem);
+  padding-block: 3rem 3.5rem;
 }
 
 .about-portrait {
   display: block;
-  width: min(315px, 100%);
+  width: min(250px, 100%);
   height: auto;
   aspect-ratio: 1;
   margin-inline: auto;
@@ -881,18 +881,13 @@ html:has(.sample-viewer[open]) {
   object-fit: cover;
 }
 
-.about-copy {
-  max-width: 65ch;
-  margin-inline: auto;
-}
-
 .about-copy h1 {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .about-copy p {
-  margin-bottom: 1.15rem;
-  line-height: 1.7;
+  margin-bottom: 0.9rem;
+  line-height: 1.55;
 }
 
 .about-copy > p:last-child {
@@ -909,6 +904,12 @@ html:has(.sample-viewer[open]) {
   margin-top: auto;
   border-top: 1px solid var(--line);
   background: #F8F1E9;
+}
+
+@media (width > 760px) {
+  .about-page .site-footer {
+    margin-top: 0;
+  }
 }
 
 .footer-inner {
@@ -1113,13 +1114,31 @@ html:has(.sample-viewer[open]) {
   }
 
   .about-section {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding-block: 2.5rem 3rem;
+    grid-template-columns: minmax(0, 1fr) 88px;
+    align-items: center;
+    gap: 0.9rem 1rem;
+    padding-block: 1.5rem 2rem;
   }
 
   .about-portrait {
-    width: min(190px, 100%);
+    grid-column: 2;
+    grid-row: 1;
+    width: 88px;
+  }
+
+  .about-copy {
+    display: contents;
+  }
+
+  .about-copy h1 {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  .about-copy p {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
   }
 
   .footer-inner {
