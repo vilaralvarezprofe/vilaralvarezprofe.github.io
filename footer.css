@@ -1,0 +1,151 @@
+.footer-contacts {
+  margin-block-start: auto;
+  background: #FFFFFF;
+  color: #514A56;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.footer-contacts-inner {
+  position: relative;
+  width: min(1160px, calc(100% - 3rem));
+  margin-inline: auto;
+  border-top: 1px solid rgba(48, 42, 53, 0.14);
+}
+
+.footer-contacts-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 clamp(0.35rem, 1.1vw, 0.85rem);
+}
+
+.footer-contact,
+.footer-contacts .back-to-top {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.37rem;
+  padding-inline: 0.25rem;
+  color: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-contacts a:hover,
+.footer-contacts a:focus-visible {
+  color: #A64624;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-contacts a:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid #A64624;
+  outline-offset: -3px;
+}
+
+.footer-contacts .back-to-top {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+.footer-contact-divider {
+  width: 3px;
+  height: 3px;
+  flex: 0 0 3px;
+  border-radius: 50%;
+  background: #A64624;
+}
+
+.footer-icon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.footer-icon--instagram {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  color: #5C406F;
+}
+
+.footer-icon--instagram::before {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.footer-icon--instagram::after {
+  position: absolute;
+  inset: 1px 1px auto auto;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.footer-icon--mail {
+  width: 15px;
+  height: 11px;
+  overflow: hidden;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  color: #843816;
+}
+
+.footer-icon--mail::before {
+  position: absolute;
+  top: -6px;
+  left: 1px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  content: "";
+}
+
+.footer-icon--code {
+  color: #684715;
+  font: 700 0.73rem/1 Consolas, monospace;
+  letter-spacing: -0.07em;
+}
+
+@media (max-width: 760px) {
+  .footer-contacts-inner {
+    width: calc(100% - 2rem);
+  }
+
+  .footer-contacts .back-to-top {
+    position: static;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 370px) {
+  .footer-contacts-inner {
+    width: calc(100% - 1rem);
+  }
+
+  .footer-contacts-nav {
+    gap: 0 0.2rem;
+  }
+
+  .footer-contact {
+    gap: 0.23rem;
+    padding-inline: 0.15rem;
+    font-size: 0.75rem;
+  }
+}

@@ -41,7 +41,9 @@
   to { opacity: 0; transform: translate(var(--drift), calc(100vh + 24px)) rotate(var(--spin)); }
 }
 @media (prefers-reduced-motion: reduce) { .finish-confetti { display: none; } }
-</style></head>
+</style>
+  <link rel="stylesheet" href="../../footer.css">
+</head>
 <body><main>
 <header id="playheader" class="hidden"><div><div class="eyebrow">Juego oral</div><h1>Respuesta incorrecta</h1></div><button id="reset" type="button">Nueva partida</button></header>
 <section id="setup" class="panel setup-panel" aria-labelledby="setupheading">
@@ -200,4 +202,16 @@ el("reset").onclick = () => el("dialog").showModal();
 el("cancel").onclick = () => el("dialog").close();
 el("confirm").onclick = () => { el("dialog").close(); setup(true); };
 setup();
-</script></body></html>
+</script>
+  <footer class="footer-contacts">
+    <div class="footer-contacts-inner">
+      <nav class="footer-contacts-nav" aria-label="Contacto y proyecto">
+        <span class="footer-contact" title="Perfil de Instagram pendiente de confirmar"><span class="footer-icon footer-icon--instagram" aria-hidden="true"></span>Instagram</span>
+        <span class="footer-contact-divider" aria-hidden="true"></span>
+        <a class="footer-contact" href="mailto:vilaralvarezprofe@gmail.com" aria-label="Gmail: escribir a vilaralvarezprofe@gmail.com"><span class="footer-icon footer-icon--mail" aria-hidden="true"></span>Gmail</a>
+        <span class="footer-contact-divider" aria-hidden="true"></span>
+        <a class="footer-contact" href="https://github.com/vilaralvarezprofe/vilaralvarezprofe.github.io"><span class="footer-icon footer-icon--code" aria-hidden="true">&lt;/&gt;</span>Proyecto en GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body></html>

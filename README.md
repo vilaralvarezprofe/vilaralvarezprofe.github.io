@@ -29,6 +29,8 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. [**Calculadoras y trámites**](herramientas/) reúne servicios oficiales en dos bloques, Trabajo y derechos y Prestaciones y cotización. Sus enlaces se abren en una pestaña nueva. **Preparación de oposiciones de FOL** incluye una muestra descargable del Tema 2 completo. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
 
+El pie común de las páginas y los juegos reúne Instagram, el contacto por correo y el acceso al repositorio de GitHub.
+
 <details>
 <summary><strong>Cómo abrir la web en local</strong></summary>
 
@@ -48,6 +50,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`prompts/`](prompts/) | Cuadrícula de Mis prompts, fichas individuales, función de copia y visor para la muestra de Editorial Sketch. |
 | [`proyectos/`](proyectos/) | Redirección de la dirección anterior a Mis prompts. |
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
+| [`footer.css`](footer.css) | Estilos del pie común, compartidos también por los juegos. |
 | [`script.js`](script.js) | Menú móvil y redirección de enlaces antiguos de Inicio a las páginas de sección. |
 | [`assets/`](assets/) | Ilustración de la portada, retrato de Mercedes y capturas de la Ludoteca y Mis prompts. |
 | [`juegos/`](juegos/) | [Panel PRL](juegos/panel-prl/), [Detectives de riesgos](juegos/detectives-de-riesgos/), [Auditoría PRL](juegos/auditoria-prl/) (versión 3), [Expediente Savia Gestión](juegos/expedientes-laborales/), [Radiografía laboral](juegos/radiografia-laboral/) y [Respuesta incorrecta](juegos/respuesta-incorrecta/). |
