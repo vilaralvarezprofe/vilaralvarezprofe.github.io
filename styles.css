@@ -405,12 +405,9 @@ h1 {
   text-underline-offset: 0.22em;
 }
 
-.prompts-lead p {
-  max-width: 62ch;
-}
-
 @media (min-width: 76rem) {
-  .prompts-index-lead p {
+  .prompts-index-lead p,
+  .prompts-lead p {
     font-size: 0.8125rem;
   }
 }
