@@ -92,14 +92,16 @@ Antes de dar un cambio por terminado:
 
 ## Commit, push y publicación automáticos
 
-**Cada vez que termines un cambio o conjunto coherente de cambios solicitado, haz un commit y un push al remoto automáticamente, sin esperar a que Mercedes lo pida y sin solicitar una nueva confirmación conversacional.** Esta regla también se aplica a documentación y a este archivo.
+**Cada cambio solicitado y terminado debe quedar versionado en GitHub mediante un commit y un push automáticos.** La autorización de la tarea incluye ambos pasos. Aplicar este flujo al terminar un cambio o conjunto coherente de cambios, incluida la documentación y este archivo.
+
+Cuando Mercedes pida ver una propuesta o maqueta antes de editar el código, preparar la vista previa fuera del repositorio. Ejecutar el flujo de publicación al terminar la implementación autorizada.
 
 - Revisar y añadir explícitamente solo los archivos de la tarea. No incluir cambios ajenos ni crear commits vacíos. Un commit representa un cambio terminado, no cada edición intermedia de un archivo.
 - Usar mensajes de commit claros y descriptivos, preferentemente en español.
 - El flujo actual autoriza subir los cambios solicitados a `origin/main`, la rama de publicación. Para entregas amplias o experimentos que necesiten revisión, aislar el trabajo en una rama `codex/` y usar una PR en borrador cuando corresponda; subir esa rama no equivale a integrarla.
 - No usar `push --force`, reescribir historial ni descartar cambios ajenos. Ante un rechazo del remoto, revisar las diferencias y resolverlo sin sobrescribir trabajo.
 - Si el entorno exige permisos técnicos para ejecutar Git o acceder a la red, seguir ese mecanismo. Si el commit, push o despliegue falla, informar de lo que quedó realizado y del bloqueo real.
-- Verificar que la subida haya concluido y que el commit remoto coincida con el local. Indicar el commit en la respuesta final.
+- Verificar que el identificador de `HEAD` coincide con el de la rama remota, consultado directamente con `git ls-remote`. Indicar el commit en la respuesta final.
 - **La publicación de esta web en GitHub Pages y sus actualizaciones desde `main` están autorizadas.** Una vez configurado Pages, los cambios subidos a la rama de publicación pueden desplegarse automáticamente; no volver a pedir autorización para cada actualización solicitada de esta misma web.
-- Cuando el cambio afecte a la web publicada, comprobar el despliegue y las páginas o archivos afectados. Compartir la URL pública cuando corresponda; no confundir un push correcto con un despliegue ya verificado.
+- Cuando el cambio afecte a la web publicada, comprobar que GitHub Pages ya sirve la versión actualizada de las páginas o archivos afectados. Compartir la URL pública cuando corresponda. Si el commit está subido y Pages aún sirve la versión anterior, informar del estado del despliegue.
 - Esta autorización no incluye comprar dominios, contratar servicios, cambiar la visibilidad del repositorio ni publicar materiales no autorizados.
