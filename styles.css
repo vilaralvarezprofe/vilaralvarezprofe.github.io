@@ -137,7 +137,7 @@ button {
 
 .site-nav a:hover::after,
 .site-nav a:focus-visible::after,
-.site-nav a[aria-current="page"]::after {
+.site-nav a[aria-current]::after {
   transform: scaleX(1);
 }
 
@@ -360,13 +360,6 @@ h1 {
   line-height: 1.4;
 }
 
-.route-status,
-.page-lead .page-status {
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-
 .page-lead {
   position: relative;
   isolation: isolate;
@@ -398,14 +391,212 @@ h1 {
   color: #5e5661;
 }
 
-.page-lead .page-status {
-  margin-top: 12px;
-}
-
 .breadcrumb {
   font-size: 0.85rem;
   font-weight: 600;
   text-underline-offset: 0.22em;
+}
+
+.prompts-lead p {
+  max-width: 62ch;
+}
+
+.page-lead.prompt-detail-lead h1 {
+  max-width: 21ch;
+  font-size: clamp(2.05rem, 5vw, 3.65rem);
+  text-wrap: balance;
+}
+
+.prompt-grid,
+.prompt-detail {
+  display: grid;
+  padding-bottom: 36px;
+}
+
+.prompt-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prompt-card {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: clamp(19px, 2.4vw, 25px);
+  border: 1px solid #EAE0D7;
+  border-radius: 19px;
+  background: var(--white);
+  box-shadow: 0 3px 8px rgba(48, 42, 53, 0.03);
+}
+
+.prompt-card::before {
+  width: 30px;
+  height: 4px;
+  margin-bottom: 13px;
+  transform: rotate(-2deg);
+  border-radius: 90% 60% 75% 55%;
+  background: var(--prompt-mark, var(--orange));
+  content: "";
+}
+
+.prompt-card:nth-child(2) {
+  --prompt-mark: var(--bergamot);
+}
+
+.prompt-card:nth-child(3) {
+  --prompt-mark: var(--lavender);
+}
+
+.prompt-card h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  line-height: 1.12;
+}
+
+.prompt-card p {
+  margin-bottom: 17px;
+  color: #5E5661;
+  font-size: 0.94rem;
+}
+
+.prompt-card-link,
+.prompt-copy {
+  gap: 0.55em;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.prompt-card-link {
+  margin-top: auto;
+  border-color: #DED5D2;
+  background: var(--cream);
+}
+
+.prompt-detail {
+  gap: 21px;
+}
+
+.prompt-detail-with-sample {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+}
+
+.prompt-reader {
+  max-width: 760px;
+}
+
+.prompt-usage {
+  margin-bottom: 17px;
+  padding: 15px 19px;
+  border-left: 3px solid var(--bergamot);
+  border-radius: 0 11px 11px 0;
+  background: var(--cream);
+}
+
+.prompt-usage h2,
+.prompt-sample h2 {
+  margin-bottom: 6px;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.prompt-usage p,
+.prompt-sample figcaption {
+  margin: 0;
+  color: #5E5661;
+  font-size: 0.94rem;
+}
+
+.prompt-panel {
+  overflow: hidden;
+  border: 1px solid #EAE0D7;
+  border-radius: 17px;
+}
+
+.prompt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 16px;
+  padding: 11px 17px;
+  border-bottom: 1px solid #EAE0D7;
+  background: var(--cream);
+}
+
+.prompt-toolbar h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.prompt-copy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.prompt-copy {
+  cursor: pointer;
+}
+
+.prompt-copy[hidden] {
+  display: none;
+}
+
+.prompt-copy-status {
+  color: #5E5661;
+  font-size: 0.8rem;
+}
+
+.prompt-copy-status:not(:empty) {
+  margin-inline-start: 10px;
+}
+
+.prompt-text {
+  padding: 17px 19px 21px;
+  overflow-wrap: anywhere;
+}
+
+.prompt-text p {
+  white-space: pre-wrap;
+}
+
+.prompt-text :is(h3, h4) {
+  margin: 1.15em 0 0.45em;
+  font-size: 1em;
+}
+
+.prompt-text ul {
+  margin: 0.55em 0 1em;
+  padding-inline-start: 1.35em;
+}
+
+.prompt-text > :last-child {
+  margin-bottom: 0;
+}
+
+.prompt-sample {
+  padding: 16px;
+  border: 1px solid #EAE0D7;
+  border-radius: 17px;
+  background: var(--cream);
+}
+
+.prompt-sample figure {
+  margin: 0;
+}
+
+.prompt-sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 10px;
+  border: 1px solid #EAE0D7;
+  border-radius: 7px;
+}
+
+.prompt-sample figcaption {
+  font-size: 0.85rem;
 }
 
 .library {
@@ -724,7 +915,9 @@ h1 {
 
 @media (max-width: 760px) {
   .game-grid,
-  .tool-grid {
+  .tool-grid,
+  .prompt-grid,
+  .prompt-detail-with-sample {
     grid-template-columns: 1fr;
   }
 
@@ -775,7 +968,7 @@ h1 {
     content: none;
   }
 
-  .site-nav a[aria-current="page"] {
+  .site-nav a[aria-current] {
     padding-inline-start: 0.85rem;
     box-shadow: inset 3px 0 var(--orange);
   }
@@ -931,8 +1124,7 @@ h1 {
     font-size: 1.12rem;
   }
 
-  .route-card p,
-  .route-status {
+  .route-card p {
     font-size: 0.75rem;
   }
 

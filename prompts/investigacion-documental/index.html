@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFAF4">
+  <meta name="description" content="Localiza y selecciona fuentes fiables para realizar trabajos de investigación y trabajar con NotebookLM.">
+  <title>Investigación documental · vilaralvarezprofe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../script.js" defer></script>
+  <script src="../copiar.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../index.html" aria-label="vilaralvarezprofe, inicio">vilaralvarez<span>profe</span></a>
+
+      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+        <span class="menu-toggle-label">Menú</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+
+      <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../../ludoteca/index.html">Ludoteca</a>
+        <a href="../../recursos/index.html">Oposiciones FOL</a>
+        <a href="../../herramientas/index.html">Herramientas</a>
+        <a href="../index.html" aria-current="location">Mis prompts</a>
+        <a href="../../sobre-mi/index.html">Sobre mí</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="section-wrap page-lead prompts-lead prompt-detail-lead" aria-labelledby="page-title">
+      <a class="breadcrumb" href="../index.html"><span aria-hidden="true">←</span> Mis prompts</a>
+      <h1 id="page-title">Investigación documental</h1>
+      <p>Localiza y selecciona fuentes fiables para realizar trabajos de investigación y trabajar con NotebookLM.</p>
+    </section>
+
+    <div class="section-wrap prompt-detail">
+      <div class="prompt-reader">
+        <section class="prompt-usage" aria-labelledby="usage-title">
+          <h2 id="usage-title">Cómo utilizarlo</h2>
+          <p>Copia el prompt y sustituye el texto entre corchetes por el tema que quieres investigar.</p>
+        </section>
+
+        <section class="prompt-panel" aria-labelledby="prompt-title">
+          <div class="prompt-toolbar">
+            <h2 id="prompt-title">Prompt</h2>
+            <div class="prompt-copy-controls">
+              <button class="button button-primary prompt-copy" type="button" hidden>Copiar prompt</button>
+              <span class="prompt-copy-status" role="status"></span>
+            </div>
+          </div>
+          <div class="prompt-text">
+            <p>Actúa como especialista en la búsqueda y selección de información documental fiable.</p>
+            <p>Necesito localizar fuentes para realizar un trabajo de investigación de Formación Profesional. Posteriormente utilizaré estas fuentes en NotebookLM.</p>
+            <p>Tu tarea es encontrar y seleccionar fuentes documentales, no realizar la investigación por mí.</p>
+            <h3>Mi investigación</h3>
+            <p>Tema: [Escribe aquí el tema que vas a investigar]</p>
+            <h3>Instrucciones de búsqueda</h3>
+            <h4>1. Selección de las fuentes</h4>
+            <p>1. Busca entre 5 y 8 fuentes fiables, relevantes y comprensibles para alumnado de Formación Profesional.
+2. Utiliza exclusivamente fuentes publicadas en español.
+3. Prioriza los siguientes tipos de fuentes:
+ - Organismos oficiales: ministerios, INSST, organismos autonómicos, instituciones europeas e internacionales.
+ - Páginas web especializadas: artículos divulgativos, recursos educativos y publicaciones de entidades reconocidas.
+ - Prensa: noticias y reportajes de medios fiables que aporten datos, casos reales, ejemplos o información reciente.
+ - Informes y estadísticas oficiales: documentos que contengan información útil y comprensible, incluidos gráficos, tablas o datos que puedan interpretarse sin conocimientos especializados.
+4. No incluyas artículos científicos académicos, publicaciones de PubMed ni estudios dirigidos principalmente a investigadores. Cuando una investigación científica sea relevante, busca preferentemente una explicación divulgativa publicada por un organismo oficial o un medio fiable.
+5. Prioriza publicaciones recientes, especialmente cuando se trate de noticias, datos o estadísticas. Puedes incluir documentos anteriores cuando sigan siendo relevantes.
+6. Selecciona fuentes que aporten información diferente y complementaria, evitando documentos que repitan prácticamente lo mismo.
+7. Antes de seleccionar las fuentes, identifica internamente las principales dimensiones del tema y procura que los documentos elegidos ofrezcan una cobertura suficientemente amplia. Si el tema plantea una comparación, incluye fuentes sobre los distintos contextos y, cuando existan, documentos que los comparen directamente.
+8. Si el tema es demasiado amplio, intenta seleccionar fuentes que cubran sus principales aspectos. Haz preguntas para concretarlo únicamente cuando sea imprescindible para realizar una búsqueda útil.</p>
+            <h4>2. Verificación de las fuentes y los enlaces</h4>
+            <p>Antes de incluir una fuente en los resultados:</p>
+            <p>1. Localiza la página o documento concreto que contiene la información relacionada con el tema.
+2. Accede al enlace y comprueba que funciona y que permite consultar el contenido.
+3. No proporciones enlaces a páginas de inicio, portales genéricos, buscadores o secciones generales de una web. El enlace debe conducir directamente al artículo, noticia, informe, estadística o recurso seleccionado.
+4. Comprueba que el título, el organismo o autor y la fecha de publicación corresponden realmente al contenido enlazado.
+5. No incluyas enlaces que devuelvan errores, requieran pago o registro obligatorio, o no permitan consultar la información.
+6. Si un enlace no funciona, busca otra localización verificable del mismo documento o sustituye la fuente por otra equivalente.
+7. Si no puedes verificar que un enlace funciona y conduce al contenido específico, no lo incluyas. Es preferible presentar menos fuentes que proporcionar referencias incorrectas.
+8. No inventes ni reconstruyas direcciones web a partir del título de una publicación. Utiliza únicamente URL reales localizadas durante la búsqueda.
+9. Comprueba que cada fuente contiene realmente la información que le atribuyes. No deduzcas su contenido únicamente a partir del título o de un resumen de un buscador.</p>
+            <h3>Cómo quiero recibir los resultados</h3>
+            <p>Presenta las fuentes numeradas del 1 al 8, o hasta el número de fuentes seleccionadas.</p>
+            <p>Para cada una utiliza exclusivamente este formato:</p>
+            <p>Título: nombre completo del artículo, noticia, informe o documento.</p>
+            <p>Autor u organismo: institución responsable, medio de comunicación o autor principal. Si hay muchos autores, utiliza el primero seguido de «et al.».</p>
+            <p>Año: año de publicación.</p>
+            <p>¿Qué me aporta? Explica en 2 o 3 frases sencillas qué información concreta encontraré en esta fuente y para qué puede servirme en la investigación. Indica, según corresponda, si contiene datos, explicaciones, ejemplos, casos reales o diferentes perspectivas. Utiliza un lenguaje comprensible para estudiantes de Formación Profesional y no atribuyas a la fuente información que no hayas podido comprobar.</p>
+            <p>Enlace: URL directa al contenido específico seleccionado, preferiblemente una página web con texto completo o un documento PDF accesible.</p>
+            <h3>Importante</h3>
+            <ul>
+              <li>No escribas introducciones ni explicaciones generales sobre el tema.</li>
+              <li>No redactes el trabajo de investigación.</li>
+              <li>No incluyas preguntas de investigación, conclusiones, valoraciones finales ni itinerarios de trabajo.</li>
+              <li>No expliques cómo realizaste la búsqueda ni justifiques extensamente la fiabilidad de las fuentes.</li>
+              <li>No añadas apartados distintos de los cinco solicitados para cada fuente.</li>
+              <li>Realiza las comprobaciones necesarias, pero no muestres ese proceso.</li>
+              <li>Ordena las fuentes por su relevancia para el tema, no por la fecha de publicación.</li>
+              <li>Utiliza un lenguaje claro, directo y sencillo.</li>
+            </ul>
+            <p>El resultado final debe contener únicamente la lista de fuentes seleccionadas, una breve explicación de lo que aporta cada una y sus enlaces directos.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Un espacio para crear, experimentar y compartir educación.</p>
+      <a class="back-to-top" href="#">Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

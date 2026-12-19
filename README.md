@@ -27,7 +27,7 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 ## El proyecto por dentro
 
-La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. En **Herramientas**, los enlaces se organizan por actividad. **Preparación de oposiciones de FOL** incluye una muestra completa del Tema 1. **Mis proyectos** está en preparación. En **Sobre mí** puedes ver quién está detrás de la web.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. En **Herramientas**, los enlaces se organizan por actividad. **Preparación de oposiciones de FOL** incluye una muestra completa del Tema 1. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
 
 <details>
 <summary><strong>Cómo abrir la web en local</strong></summary>
@@ -44,10 +44,12 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | Archivo o carpeta | Contenido |
 | --- | --- |
 | [`index.html`](index.html) | Portada y accesos a las secciones. |
-| [`ludoteca/`](ludoteca/), [`recursos/`](recursos/), [`herramientas/`](herramientas/), [`proyectos/`](proyectos/) y [`sobre-mi/`](sobre-mi/) | Páginas de cada sección. |
+| [`ludoteca/`](ludoteca/), [`recursos/`](recursos/), [`herramientas/`](herramientas/) y [`sobre-mi/`](sobre-mi/) | Páginas de sección. |
+| [`prompts/`](prompts/) | Cuadrícula de Mis prompts, fichas individuales y función de copia. |
+| [`proyectos/`](proyectos/) | Redirección de la dirección anterior a Mis prompts. |
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
 | [`script.js`](script.js) | Menú móvil y redirección de enlaces antiguos de Inicio a las páginas de sección. |
-| [`assets/`](assets/) | Ilustración de la portada, retrato de Mercedes y capturas de la Ludoteca. |
+| [`assets/`](assets/) | Ilustración de la portada, retrato de Mercedes y capturas de la Ludoteca y Mis prompts. |
 | [`juegos/`](juegos/) | [Panel PRL](juegos/panel-prl/), [Detectives de riesgos](juegos/detectives-de-riesgos/), [Auditoría PRL](juegos/auditoria-prl/) (versión 3), [Expediente Savia Gestión](juegos/expedientes-laborales/), [Radiografía laboral](juegos/radiografia-laboral/) y [Respuesta incorrecta](juegos/respuesta-incorrecta/). |
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |

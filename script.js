@@ -1,9 +1,15 @@
 (() => {
   if (document.body.classList.contains("home-page")) {
-    const formerSections = new Set(["ludoteca", "recursos", "herramientas", "proyectos", "sobre-mi"]);
+    const formerSections = new Map([
+      ["ludoteca", "ludoteca"],
+      ["recursos", "recursos"],
+      ["herramientas", "herramientas"],
+      ["proyectos", "prompts"],
+      ["sobre-mi", "sobre-mi"],
+    ]);
     const redirectFormerSection = () => {
-      const section = window.location.hash.slice(1);
-      if (formerSections.has(section)) window.location.replace(`${section}/index.html`);
+      const section = formerSections.get(window.location.hash.slice(1));
+      if (section) window.location.replace(`${section}/index.html`);
     };
 
     redirectFormerSection();
