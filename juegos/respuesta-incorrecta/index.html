@@ -25,6 +25,22 @@
 .setup-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
 .setup-footer p { margin: 0; color: #684e54; font-size: 13px; }
 .setup-footer button { min-height: 44px; padding: 8px 14px; }
+.finish-confetti { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
+.finish-confetti span {
+  position: absolute;
+  top: -14px;
+  left: var(--left);
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confetti-fall 1.7s ease-in var(--delay) both;
+}
+@keyframes confetti-fall {
+  from { opacity: 0; transform: translate(0, 0) rotate(0); }
+  10%, 80% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--drift), calc(100vh + 24px)) rotate(var(--spin)); }
+}
+@media (prefers-reduced-motion: reduce) { .finish-confetti { display: none; } }
 </style></head>
 <body><main>
 <header id="playheader" class="hidden"><div><div class="eyebrow">Juego oral</div><h1>Respuesta incorrecta</h1></div><button id="reset" type="button">Nueva partida</button></header>
@@ -124,12 +140,34 @@ function judge(point){
  if(phase!=="answer")return;phase="advance";stopTimer();points[turn%names.length]+=point;turn++;
  if(turn>=total){finish();return}ready()
 }
+function showConfetti() {
+ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ const confetti = document.createElement("div");
+ confetti.id = "finishconfetti";
+ confetti.className = "finish-confetti";
+ confetti.setAttribute("aria-hidden", "true");
+ const colors = ["#713454", "#e17b54", "#ffbb74", "#8abf94", "#a887bd"];
+ for (let i = 0; i < 40; i++) {
+  const piece = document.createElement("span");
+  const direction = i % 2 === 0 ? 1 : -1;
+  piece.style.backgroundColor = colors[i % colors.length];
+  piece.style.setProperty("--left", `${Math.random() * 100}%`);
+  piece.style.setProperty("--delay", `${Math.random() * 260}ms`);
+  piece.style.setProperty("--drift", `${direction * (20 + Math.random() * 80)}px`);
+  piece.style.setProperty("--spin", `${direction * (240 + Math.random() * 480)}deg`);
+  confetti.append(piece);
+ }
+ document.body.append(confetti);
+ window.setTimeout(() => confetti.remove(), 2100);
+}
 function finish(){
  phase="end";stopTimer();el("game").classList.add("hidden");el("end").classList.remove("hidden");el("reset").classList.add("hidden");el("ranking").replaceChildren();
- let top=Math.max(...points);names.map((n,i)=>[n,points[i]]).sort((a,b)=>b[1]-a[1]).forEach(([n,p])=>{let row=document.createElement("p");row.textContent=(p===top?"★ ":"")+n+" · "+p+" puntos";el("ranking").append(row)})
+ let top=Math.max(...points);names.map((n,i)=>[n,points[i]]).sort((a,b)=>b[1]-a[1]).forEach(([n,p])=>{let row=document.createElement("p");row.textContent=(p===top?"★ ":"")+n+" · "+p+" puntos";el("ranking").append(row)});
+ showConfetti();
 }
 function setup(focus = false) {
  stopTimer();
+ el("finishconfetti")?.remove();
  phase = "setup";
  el("setup").classList.remove("hidden");
  ["playheader", "game", "end"].forEach(id => el(id).classList.add("hidden"));
