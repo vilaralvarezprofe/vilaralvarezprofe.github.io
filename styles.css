@@ -405,10 +405,10 @@ h1 {
   text-underline-offset: 0.22em;
 }
 
-@media (min-width: 76rem) {
+@media (width > 760px) {
   .prompts-index-lead p,
   .prompts-lead p {
-    font-size: 0.8125rem;
+    text-wrap: balance;
   }
 }
 
