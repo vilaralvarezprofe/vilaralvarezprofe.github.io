@@ -409,6 +409,12 @@ h1 {
   max-width: 62ch;
 }
 
+@media (min-width: 76rem) {
+  .prompts-index-lead p {
+    font-size: 0.8125rem;
+  }
+}
+
 .page-lead.prompt-detail-lead h1 {
   max-width: 21ch;
   font-size: clamp(2.05rem, 5vw, 3.65rem);
