@@ -4,25 +4,71 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#192b3b;font:16px/1.5 system-ui,Segoe UI,sans-serif}main{max-width:1250px;margin:auto;padding:20px}header{background:#20374d;color:white;padding:25px;border-radius:16px}h1{font-size:clamp(30px,5vw,46px);margin:3px 0}h2,h3,p{margin:6px 0}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#c5deeb;font-weight:bold}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1974ba;outline-offset:3px}.btn{border:1px solid #9aabba;background:white;padding:9px 14px;border-radius:8px;font-weight:650}.primary,.current{background:#174f73;color:white;border-color:#174f73}.nav,.tools,.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.tools strong{margin-right:auto}.panel,.case,.zone{background:white;border:1px solid #bdcbd6;border-radius:12px;padding:15px}.panel{margin:14px 0}.muted{color:#485e70;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.case h3{font-size:18px}.case p{margin:8px 0}.options{margin:10px 0 0}.choice{background:#f4f6f8;border:1px solid #a3b4c2;border-radius:8px;padding:7px 10px;font-size:14px}.chosen{background:#d7eaf8;border:2px solid #216b9b;padding:6px 9px}.good{border:2px solid #287947!important;background:#e1f4e7!important}.bad{border:2px solid #b6532d!important;background:#ffeadf!important}.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.zone{border-top:5px solid var(--accent);min-height:180px}.zone h3{color:var(--accent)}.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tile{background:white;border:1px solid #91a7b8;border-radius:8px;text-align:left;padding:9px 12px;cursor:grab}.tile.selected{background:#d7eaf8;border:2px solid #216b9b;padding:8px 11px}.zone .tile{display:block;width:100%;margin:7px 0;font-size:14px}.place{width:100%;border:1px dashed #829bad;background:#eef3f6;border-radius:8px;padding:8px;margin:8px 0}.status{background:#e2eaf1;border-radius:9px;padding:12px;margin:12px 0}.hidden{display:none!important}details{margin:14px 0}summary{cursor:pointer;font-weight:650}.solution{padding:10px;border-bottom:1px solid #ced8df}dialog{border:1px solid #9aabba;border-radius:12px;padding:20px;max-width:90%}dialog::backdrop{background:#18273880}@media(max-width:750px){main{padding:10px}.grid,.zones{grid-template-columns:1fr}}
 .bad{border:2px solid #b42318!important;background:#fee4e2!important}button:disabled{cursor:default;opacity:.8}.btn:disabled{background:#e2e8ef;color:#536475;border-color:#aab8c4}.solution{line-height:1.55}
+
+.landing, .results { max-width: 760px; margin: 0 auto; padding: clamp(18px, 4vw, 36px); }
+.landing .eyebrow { color: #174f73; }
+.landing h1, .results h1 { line-height: 1.12; }
+.landing h2 { margin-top: 20px; font-size: 19px; }
+.landing ol { margin: 8px 0 18px; padding-inline-start: 24px; }
+.landing li + li { margin-top: 6px; }
+.task-intro { margin: 10px 0; padding: 10px 13px; border-left: 3px solid #174f73; border-radius: 0 8px 8px 0; background: #e8f0f5; }
+.task-intro p { margin: 0; }
+.task-intro p + p { margin-top: 4px; }
+.result-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 14px 0 18px; }
+.result-groups h2 { margin: 0; font-size: 17px; color: #174f73; }
+.result-groups ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.result-groups li { border-top: 1px solid #ced8df; padding: 6px 0; }
+.view-heading:focus { outline: none; }
+@media (max-width: 580px) {
+  .result-groups { grid-template-columns: 1fr; }
+}
 </style></head>
 <body><main>
-<header><div class="eyebrow">IPE I · Unidad 2</div><h1>Radiografía laboral</h1><p>Dos retos en equipo para analizar relaciones laborales y clasificar derechos, deberes y poderes empresariales.</p></header>
-<div class="panel"><b>Instrucciones</b><p>Comentad cada decisión antes de marcarla. En la segunda pantalla, colocad las tarjetas en su categoría. Podéis corregir las respuestas y comprobarlas de nuevo.</p><p class="muted">Tiempo orientativo · 20–30 minutos</p></div>
-<nav class="nav"><button class="btn current" id="tab0">1 · Expedientes</button><button class="btn" id="tab1">2 · Clasificación</button></nav>
-<section id="page0"><div class="tools"><strong id="casecount"></strong></div>
-<p>Clasificad cada expediente como relación laboral ordinaria, especial o excluida.</p>
-<div class="grid" id="cases"></div><div class="tools"><button class="btn primary" id="checkcases">Comprobar expedientes</button></div><div class="status" id="casestatus" role="status">Seleccionad una opción en cada expediente.</div>
-<section class="panel hidden" id="casesolution"><h3>Soluciones razonadas</h3><div id="caseanswers"></div></section>
-</section>
-<section id="page1" class="hidden"><div class="tools"><strong id="cardcount"></strong></div>
-<p>Clasificad las tarjetas en derechos de las personas trabajadoras, deberes de las personas trabajadoras o poderes del empresario.</p>
-<p class="muted">Arrastrad una tarjeta a su categoría o seleccionadla y pulsad «Colocar aquí». Pulsad una tarjeta colocada para devolverla al banco.</p>
-<div class="zones" id="zones"></div>
-<div class="panel"><h3>Tarjetas pendientes</h3><div class="bank" id="bank"></div></div>
-<div class="tools"><button class="btn primary" id="checkcards">Comprobar clasificación</button></div>
-<div class="status" id="cardstatus" role="status">Distribuid todas las tarjetas.</div>
-<section class="panel hidden" id="cardsolution"><h3>Clasificación razonada</h3><div id="cardanswers"></div></section>
-<button class="btn" id="back">Volver a expedientes</button></section>
+  <section class="landing panel" id="landing">
+    <p class="eyebrow">IPE I · Unidad 2</p>
+    <h1>Radiografía laboral</h1>
+    <p>Dos retos en equipo. Tiempo orientativo de 20 a 30 minutos.</p>
+    <h2>Cómo se juega</h2>
+    <ol>
+      <li>Clasificad 12 expedientes como relación laboral ordinaria, especial o excluida.</li>
+      <li>Colocad 14 tarjetas en su categoría de derechos, deberes o poderes del empresario.</li>
+      <li>Comprobad las respuestas. Cada reto termina al acertar todo o agotar tres intentos. Después de los dos, pulsad <strong>Ver resultados</strong>.</li>
+    </ol>
+    <button class="btn primary" type="button" id="start">Empezar</button>
+  </section>
+  <div id="game" class="hidden">
+    <header><h1 class="view-heading" id="gameheading" tabindex="-1">Radiografía laboral</h1></header>
+    <nav class="nav" aria-label="Retos"><button class="btn current" id="tab0" aria-current="step">1 · Expedientes</button><button class="btn" id="tab1">2 · Clasificación</button></nav>
+    <section id="page0" aria-labelledby="title0">
+      <h2 id="title0">Expedientes</h2>
+      <div class="task-intro"><p>Clasificad cada expediente como relación laboral ordinaria, especial o excluida.</p></div>
+      <div class="tools"><strong id="casecount"></strong></div>
+      <div class="grid" id="cases"></div>
+      <div class="tools"><button class="btn primary" id="checkcases">Comprobar expedientes</button></div>
+      <div class="status" id="casestatus" role="status">Seleccionad una opción en cada expediente.</div>
+      <details class="panel hidden" id="casesolution"><summary>Soluciones razonadas</summary><div id="caseanswers"></div></details>
+    </section>
+    <section id="page1" class="hidden" aria-labelledby="title1">
+      <h2 id="title1">Clasificación de tarjetas</h2>
+      <div class="task-intro">
+        <p>Clasificad las tarjetas en derechos de las personas trabajadoras, deberes de las personas trabajadoras o poderes del empresario.</p>
+        <p class="muted">Arrastrad una tarjeta a su categoría o seleccionadla y pulsad «Colocar aquí». Pulsad una tarjeta colocada para devolverla al banco.</p>
+      </div>
+      <div class="tools"><strong id="cardcount"></strong></div>
+      <div class="zones" id="zones"></div>
+      <div class="panel"><h3>Tarjetas pendientes</h3><div class="bank" id="bank"></div></div>
+      <div class="tools"><button class="btn primary" id="checkcards">Comprobar clasificación</button></div>
+      <div class="status" id="cardstatus" role="status">Distribuid todas las tarjetas.</div>
+      <details class="panel hidden" id="cardsolution"><summary>Clasificación razonada</summary><div id="cardanswers"></div></details>
+      <button class="btn" id="back">Volver a expedientes</button>
+    </section>
+    <button class="btn primary hidden" type="button" id="showresults">Ver resultados</button>
+  </div>
+  <section class="results panel hidden" id="results" aria-labelledby="resultsheading">
+    <h1 class="view-heading" id="resultsheading" tabindex="-1">Resultados de Radiografía laboral</h1>
+    <div class="result-groups" id="resultgroups"></div>
+    <button class="btn" type="button" id="review">Revisar los retos</button>
+  </section>
 </main>
 <script>
 const types=["Relación laboral ordinaria","Relación laboral especial","Relación excluida"];
@@ -47,10 +93,25 @@ const cards=[
 [2,"Poder de dirección"],[2,"Poder de vigilancia"],[2,"Poder disciplinario"]
 ];
 let answers=[],placed={},order=[],selected=null,checkedCases=false,checkedCards=false;
-let attempts=[0,0],locked=[false,false],lastChecked=[null,null];
+let attempts=[0,0],locked=[false,false],lastChecked=[null,null],passed=[false,false];
 const el=id=>document.getElementById(id);
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function go(n){for(let i=0;i<2;i++){el("page"+i).classList.toggle("hidden",i!==n);el("tab"+i).classList.toggle("current",i===n)}window.scrollTo(0,0)}
+function showView(view, heading) {
+  ["landing", "game", "results"].forEach(id => el(id).classList.toggle("hidden", id !== view));
+  el(heading).focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+function go(n) {
+  for (let i = 0; i < 2; i++) {
+    el("page" + i).classList.toggle("hidden", i !== n);
+    const tab = el("tab" + i);
+    tab.classList.toggle("current", i === n);
+    if (i === n) tab.setAttribute("aria-current", "step");
+    else tab.removeAttribute("aria-current");
+  }
+  el(n === 0 ? "casestatus" : "cardstatus").after(el("showresults"));
+  window.scrollTo(0, 0);
+}
 function caseProgress(){el("casecount").textContent=answers.filter(x=>x!==null).length+" / "+cases.length+" clasificados"}
 function renderCases(){let host=el("cases");host.replaceChildren();cases.forEach((c,i)=>{
 let box=document.createElement("article");box.className="case";if(checkedCases&&answers[i]!==c[2])box.classList.add("bad");
@@ -68,12 +129,59 @@ el("cardcount").textContent=Object.keys(placed).length+" / "+cards.length+" tarj
 el("checkcards").onclick=()=>{if(locked[1])return;if(Object.keys(placed).length!==cards.length){el("cardstatus").textContent="Quedan tarjetas pendientes. No se ha consumido ningún intento.";return}let state=JSON.stringify(cards.map((c,i)=>placed[i]));if(state===lastChecked[1]){el("cardstatus").textContent="Revisad alguna tarjeta antes de volver a comprobar. No se ha consumido ningún intento.";return}lastChecked[1]=state;attempts[1]++;checkedCards=true;let ok=cards.every((c,i)=>placed[i]===c[0]);locked[1]=ok||attempts[1]>=3;renderCards();feedback(1,ok)};
 function feedback(page,ok){
 let status=el(page===0?"casestatus":"cardstatus"),remaining=3-attempts[page];
-status.textContent=ok?"¡Todo correcto! Soluciones disponibles.":remaining===0?"Has agotado los tres intentos. Consulta las soluciones razonadas.":"Hay errores marcados en rojo. Intentos restantes · "+remaining+".";
+status.textContent=ok?"¡Todo correcto! Soluciones disponibles.":remaining===0?"Habéis agotado los tres intentos. Consultad las soluciones razonadas.":"Hay errores marcados en rojo. Intentos restantes · "+remaining+".";
 el(page===0?"casesolution":"cardsolution").classList.toggle("hidden",!locked[page]);
 el(page===0?"checkcases":"checkcards").disabled=locked[page];
 if(page===1)document.querySelectorAll(".place").forEach(b=>b.disabled=locked[1]);
+passed[page] = ok;
+const complete = locked.every(Boolean);
+el("showresults").classList.toggle("hidden", !complete);
+if (complete) el("showresults").focus();
+}
+function showResults() {
+  if (!locked.every(Boolean)) return;
+  const superados = [];
+  const pendientes = [];
+  passed.forEach((ok, index) => {
+    const group = ok ? superados : pendientes;
+    group.push(el("title" + index).textContent);
+  });
+  const groups = [["Superados", superados], ["Pendientes", pendientes]].map(([label, titles]) => {
+    const section = document.createElement("section");
+    const heading = document.createElement("h2");
+    heading.textContent = `${label} (${titles.length})`;
+    section.append(heading);
+    if (titles.length) {
+      const list = document.createElement("ul");
+      list.setAttribute("role", "list");
+      titles.forEach(title => {
+        const item = document.createElement("li");
+        item.textContent = title;
+        list.append(item);
+      });
+      section.append(list);
+    }
+    return section;
+  });
+  el("resultgroups").replaceChildren(...groups);
+  showView("results", "resultsheading");
 }
 function solutions(){let a=el("caseanswers"),b=el("cardanswers");a.replaceChildren();b.replaceChildren();cases.forEach((c,i)=>{let p=document.createElement("p");p.className="solution";p.textContent=(i+1)+" · "+types[c[2]]+". "+c[3];a.append(p)});let reasons=["Son garantías de las personas trabajadoras durante la relación laboral.","Son obligaciones que las personas trabajadoras deben cumplir durante la relación laboral.","La empresa organiza el trabajo, vigila su cumplimiento y puede sancionar incumplimientos dentro de los límites legales."];categories.forEach((name,i)=>{let p=document.createElement("p");p.className="solution";p.textContent=name+" · "+cards.filter(c=>c[0]===i).map(c=>c[1]).join(" / ")+". "+reasons[i];b.append(p)})}
-function start(){answers=cases.map(()=>null);placed={};selected=null;checkedCases=false;checkedCards=false;attempts=[0,0];locked=[false,false];lastChecked=[null,null];order=shuffle(cards.map((c,i)=>i));["casesolution","cardsolution"].forEach(id=>el(id).classList.add("hidden"));["checkcases","checkcards"].forEach(id=>el(id).disabled=false);renderCases();renderCards();el("casestatus").textContent="Seleccionad una opción en cada expediente. Intentos disponibles · 3.";el("cardstatus").textContent="Distribuid todas las tarjetas. Intentos disponibles · 3.";go(0)}
-el("tab0").onclick=()=>go(0);el("tab1").onclick=()=>go(1);el("back").onclick=()=>go(0);solutions();start();
+function start() {
+  answers = cases.map(() => null);
+  order = shuffle(cards.map((card, index) => index));
+  renderCases();
+  renderCards();
+  solutions();
+  el("casestatus").textContent = "Seleccionad una opción en cada expediente. Intentos disponibles · 3.";
+  el("cardstatus").textContent = "Distribuid todas las tarjetas. Intentos disponibles · 3.";
+  go(0);
+  showView("game", "gameheading");
+}
+el("start").onclick = start;
+el("tab0").onclick = () => go(0);
+el("tab1").onclick = () => go(1);
+el("back").onclick = () => go(0);
+el("showresults").onclick = showResults;
+el("review").onclick = () => showView("game", "gameheading");
 </script></body></html>

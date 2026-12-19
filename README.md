@@ -21,7 +21,7 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 **[Expediente Savia Gestión ↗](https://vilaralvarezprofe.github.io/juegos/expedientes-laborales/)** · Revisad en equipo siete retos sobre fuentes del derecho laboral, participación y libertad sindical.
 
-**[Radiografía laboral ↗](https://vilaralvarezprofe.github.io/juegos/radiografia-laboral/)** · Clasificad **12 expedientes** según el tipo de relación laboral y ordenad las tarjetas de derechos, deberes y poderes empresariales.
+**[Radiografía laboral ↗](https://vilaralvarezprofe.github.io/juegos/radiografia-laboral/)** · Leed las instrucciones, clasificad **12 expedientes** y ordenad **14 tarjetas** de derechos, deberes y poderes empresariales. Al cerrar los dos retos podéis consultar el resultado y las soluciones razonadas.
 
 **[Respuesta incorrecta ↗](https://vilaralvarezprofe.github.io/juegos/respuesta-incorrecta/)** · Jugad por equipos o en modo individual. Tenéis **cinco segundos** para responder mal a propósito y sumar un punto.
 
