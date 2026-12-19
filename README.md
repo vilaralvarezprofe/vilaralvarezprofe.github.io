@@ -27,7 +27,7 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 ## El proyecto por dentro
 
-La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. En **Herramientas**, los enlaces se organizan por actividad. **Preparación de oposiciones de FOL** incluye una muestra completa del Tema 1. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. [**Calculadoras y trámites**](herramientas/) reúne servicios oficiales en dos bloques, Trabajo y derechos y Prestaciones y cotización. **Preparación de oposiciones de FOL** incluye una muestra descargable del Tema 1 completo. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
 
 <details>
 <summary><strong>Cómo abrir la web en local</strong></summary>
@@ -54,7 +54,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |
 
-Quedan pendientes el buscador, los filtros y una vista previa integrada de PDF; la muestra del Tema 1 se puede abrir o descargar.
+Quedan pendientes el buscador, los filtros y una vista previa integrada de PDF.
 
 </details>
 
