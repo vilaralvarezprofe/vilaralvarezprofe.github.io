@@ -74,13 +74,14 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
 .step-link[aria-current="step"] .step-number { border-color: var(--blue); background: var(--blue); color: #fff; }
 .sidebar-note { border-top: 1px solid var(--line); margin: 17px 7px 0; padding-top: 14px; color: var(--muted); font-size: .83rem; line-height: 1.5; }
 .game-card { overflow: hidden; }
-.game-head { padding: 25px clamp(21px, 4vw, 38px) 20px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, #fff, #f8fbfc); }
+.game-head { padding: 25px clamp(21px, 4vw, 38px) 14px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, #fff, #f8fbfc); }
 .game-head h1 { font-size: clamp(1.7rem, 3vw, 2.45rem); margin: 0; }
-.case-context { margin-top: 15px; padding: 13px 15px; border-left: 3px solid var(--blue); border-radius: 0 9px 9px 0; background: #f1f7f8; color: var(--ink-soft); line-height: 1.55; }
+.case-context { margin-top: 15px; padding: 11px 15px; border-left: 3px solid var(--blue); border-radius: 0 9px 9px 0; background: #f1f7f8; color: var(--ink-soft); line-height: 1.45; }
 .case-context p { margin: 0; }
-.case-context p + p { margin-top: 8px; }
-.case-context-label { display: block; }
-.game-body { padding: clamp(21px, 4vw, 38px); }
+.case-context p + p { margin-top: 4px; }
+.case-context-label { display: block; margin-bottom: 3px; font-size: .875rem; font-weight: 650; line-height: 1.3; }
+.game-body { padding: clamp(21px, 4vw, 38px); padding-top: 16px; }
+.game-body > :first-child { margin-top: 0; }
 .game-body h2 { margin: 0 0 11px; font-size: 1.42rem; letter-spacing: -.02em; }
 .task-panel { padding: 18px; background: #f7f9fa; border: 1px solid var(--line); border-radius: 13px; margin: 15px 0; }
 .task-panel h2, .task-panel h3 { margin: 0 0 9px; font-size: 1.04rem; }
@@ -176,8 +177,8 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
   .topbar-meta { font-size: .82rem; }
   .app-shell { width: min(100% - 20px, 1120px); margin: 12px auto; }
   .step-list { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  .game-head { padding: 21px 19px 17px; }
-  .game-body { padding: 19px; }
+  .game-head { padding: 21px 19px 12px; }
+  .game-body { padding: 14px 19px 19px; }
   .source-item { grid-template-columns: minmax(0, 1fr) auto; }
   .source-handle { display: none; }
   .decision-grid, .data-strip, .calc-row, .status-grid, .result-list, .checklist-grid { grid-template-columns: 1fr; }
@@ -380,10 +381,9 @@ function renderSidebar() {
   </aside>`;
 }
 
-function renderShell(title, statement, content, { label = "", instruction = "" } = {}) {
-  const contextLabel = label ? `<strong class="case-context-label">${esc(label)}</strong> ` : "";
+function renderShell(title, statement, content, instruction = "") {
   const contextInstruction = instruction ? `<p>${esc(instruction)}</p>` : "";
-  const context = `<div class="case-context"><p>${contextLabel}${esc(statement)}</p>${contextInstruction}</div>`;
+  const context = `<div class="case-context"><strong class="case-context-label">Situación</strong><p>${esc(statement)}</p>${contextInstruction}</div>`;
   return '<div class="game-layout">' +
     renderSidebar() +
     '<section class="game-card"><header class="game-head"><h1>' + esc(title) + '</h1>' + context + '</header>' +
@@ -407,7 +407,7 @@ function sourceStep() {
       </select>
     </div>
     ${stepFooter(0)}`;
-  return renderShell("Fuentes del expediente", currentCase.intro, content, { label: "Situaci\u00F3n:" });
+  return renderShell("Fuentes del expediente", currentCase.intro, content);
 }
 
 function stepFooter(step) {
@@ -541,10 +541,10 @@ function actionGuaranteeStep() {
     '</section>' +
     '<section class="task-panel"><h3>Marca las garant\u00EDas de la representaci\u00F3n unitaria</h3><div class="checklist-grid">' + checklist + '</div></section>' +
     stepFooter(6);
-  return renderShell("Decisi\u00F3n y garant\u00EDas", rep.competence, content, {
-    label: "SITUACI\u00D3N",
-    instruction: "Indica qu\u00E9 competencia debe ejercer la representaci\u00F3n ante esta situaci\u00F3n."
-  });
+  return renderShell(
+    "Decisi\u00F3n y garant\u00EDas", rep.competence, content,
+    "Indica qu\u00E9 competencia debe ejercer la representaci\u00F3n ante esta situaci\u00F3n."
+  );
 }
 
 function renderGame() {
