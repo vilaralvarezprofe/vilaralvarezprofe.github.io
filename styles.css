@@ -254,6 +254,16 @@ h1 {
   line-height: 1.5;
 }
 
+@media (min-width: 64rem) {
+  .hero-subtitle {
+    max-width: none;
+  }
+
+  .hero-subtitle-continuation {
+    display: block;
+  }
+}
+
 .accent-word {
   position: relative;
   z-index: 0;
