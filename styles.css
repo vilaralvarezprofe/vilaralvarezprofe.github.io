@@ -405,10 +405,11 @@ h1 {
   text-underline-offset: 0.22em;
 }
 
-@media (width > 760px) {
-  .prompts-index-lead p,
-  .prompts-lead p {
-    text-wrap: balance;
+@media (min-width: 64rem) {
+  .prompts-index-lead .subtitle-phrase,
+  .prompts-lead .subtitle-phrase {
+    display: inline-block;
+    max-inline-size: 100%;
   }
 }
 
