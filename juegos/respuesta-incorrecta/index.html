@@ -3,15 +3,62 @@
 <title>Respuesta incorrecta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff2df;color:#392338;font:18px/1.45 system-ui,Segoe UI,sans-serif}main{max-width:1050px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:5px 0}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em}button,input,select{font:inherit}button{cursor:pointer;border:2px solid #66314e;border-radius:12px;padding:10px 16px;font-weight:700;color:#44243d;background:#fff8ec}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #943b6c;outline-offset:3px}.primary{background:#713454;color:white}.yes{background:#d6edce;border-color:#37663d;color:#214b2c}.no{background:#ffd4c5;border-color:#9c4433;color:#692d23}.panel{background:#fffaf0;border:2px solid #d5b6a1;border-radius:18px;padding:20px;margin:16px 0}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#7a4056}.stage{background:#63304f;color:#fff4e3;border-radius:24px;padding:clamp(22px,5vw,48px);min-height:300px;display:flex;flex-direction:column;justify-content:center}.stage .eyebrow{color:#ffd7b5}.question{font-size:clamp(30px,5.5vw,60px);line-height:1.13;font-weight:750;letter-spacing:-.035em;margin:18px 0}.clock{display:flex;align-items:center;gap:14px}.seconds{font-size:32px;font-weight:750;min-width:62px}.track{height:12px;border-radius:20px;background:#915b76;flex:1;overflow:hidden}.bar{height:100%;width:100%;background:#ffbb74}.controls,.scores{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.score{flex:1;min-width:130px;background:#fffaf0;border:1px solid #d2ae99;border-radius:12px;padding:12px}.score b{font-size:25px;display:block}.score.turn{border:3px solid #713454;padding:10px}.score input,select{width:100%;border:1px solid #bca08f;border-radius:7px;background:#fff9ed;color:#392338;padding:7px}.muted{font-size:15px;color:#684e54}.hidden{display:none!important}.notice{font-weight:650;min-height:28px}label{font-weight:650}dialog{border:2px solid #a87c76;border-radius:18px;background:#fff2df;color:#392338;max-width:90%;padding:22px}dialog::backdrop{background:#39233880}@media(max-width:600px){main{padding:12px}.stage{min-height:230px}.panel{padding:13px}}
+
+.setup-panel { max-width: 760px; margin: 0 auto; padding: clamp(16px, 4vw, 28px); font-size: 16px; }
+.setup-panel .eyebrow { margin: 0 0 4px; color: #713454; }
+.setup-panel h1 { margin: 0; line-height: 1.08; }
+.setup-panel h1:focus { outline: none; }
+.setup-panel h2 { margin: 0 0 5px; font-size: 18px; }
+.setup-topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; padding: 0; list-style: none; }
+.setup-topics li { padding: 3px 9px; border: 1px solid #d5b6a1; border-radius: 999px; background: #fff9ed; color: #684e54; font-size: 12px; }
+.setup-rules p { margin: 0; }
+.setup-rules p + p { margin-top: 5px; color: #684e54; font-size: 14px; }
+.setup-options { margin-top: 16px; padding-top: 13px; border-top: 1px solid #d5b6a1; }
+.setup-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.setup-fields label { display: grid; gap: 4px; align-content: end; font-size: 13px; }
+.setup-fields select, .setup-names input { min-height: 44px; font-size: 16px; }
+.setup-names { margin-top: 9px; }
+.setup-names summary { min-height: 44px; padding: 11px 0; color: #713454; font-size: 14px; font-weight: 700; cursor: pointer; }
+.setup-names summary:focus-visible { outline: 3px solid #943b6c; outline-offset: 3px; }
+.setup-names .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin: 2px 0 10px; }
+.setup-names .score { min-width: 0; padding: 8px; font-size: 13px; }
+.setup-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.setup-footer p { margin: 0; color: #684e54; font-size: 13px; }
+.setup-footer button { min-height: 44px; padding: 8px 14px; }
 </style></head>
 <body><main>
-<header><div><div class="eyebrow">IPE I · Modo desconexión</div><h1>Respuesta incorrecta</h1></div><button id="reset">Nueva partida</button></header>
-<div class="panel"><b>Solo respuestas incorrectas</b><p>Responde en voz alta en cinco segundos. Una respuesta incorrecta suma un punto. Una respuesta correcta o sin contestar suma cero.</p><p class="muted">La docente valida la respuesta y avanza el turno.</p></div>
-<section id="setup" class="panel"><h2>Preparar partida</h2>
-<p><label for="mode">Modo</label></p><select id="mode"><option value="teams">Por equipos</option><option value="individual">Individual</option></select>
-<p><label for="number" id="numberlabel">Número de equipos</label></p><select id="number"></select>
-<p class="muted">Escribe los nombres si lo deseas.</p><div id="names" class="scores"></div><p id="plan" class="muted"></p>
-<div class="controls"><button class="primary" id="start">Empezar partida</button></div></section>
+<header id="playheader" class="hidden"><div><div class="eyebrow">Juego oral</div><h1>Respuesta incorrecta</h1></div><button id="reset" type="button">Nueva partida</button></header>
+<section id="setup" class="panel setup-panel" aria-labelledby="setupheading">
+  <p class="eyebrow">Juego oral</p>
+  <h1 id="setupheading" tabindex="-1">Respuesta incorrecta</h1>
+  <ul class="setup-topics" role="list" aria-label="Temas del juego">
+    <li>Entorno de trabajo</li>
+    <li>Prevención de riesgos laborales</li>
+    <li>Relaciones laborales</li>
+  </ul>
+  <section class="setup-rules" aria-labelledby="rulesheading">
+    <h2 id="rulesheading">Cómo se juega</h2>
+    <p>Tenéis <strong>5 segundos</strong> para responder en voz alta. Una respuesta incorrecta a propósito suma <strong>1 punto</strong>. Si acertáis o no respondéis, sumáis <strong>0 puntos</strong>.</p>
+    <p>La docente valida la respuesta y pasa al siguiente turno.</p>
+  </section>
+  <section class="setup-options" aria-labelledby="optionsheading">
+    <h2 id="optionsheading">Preparar partida</h2>
+    <div class="setup-fields">
+      <label for="mode">Modo de juego
+        <select id="mode"><option value="teams">Por equipos</option><option value="individual">Individual</option></select>
+      </label>
+      <label for="number"><span id="numberlabel">Número de equipos</span><select id="number"></select></label>
+    </div>
+    <details class="setup-names" id="customize">
+      <summary>Personalizar nombres</summary>
+      <div id="names" class="scores"></div>
+    </details>
+    <div class="setup-footer">
+      <p id="plan" aria-live="polite"></p>
+      <button class="primary" id="start" type="button">Empezar partida</button>
+    </div>
+  </section>
+</section>
 <section id="game" class="hidden"><div class="stage"><div class="eyebrow" id="turnlabel"></div><div class="question" id="question">¿Preparados?</div><div class="clock"><span class="seconds" id="seconds">5 s</span><div class="track"><div class="bar" id="bar"></div></div></div></div>
 <div class="controls"><button class="primary" id="show">Mostrar pregunta</button><button class="yes hidden" id="valid">Incorrecta · +1</button><button class="no hidden" id="invalid">Correcta o sin respuesta · 0</button></div>
 <p class="notice" id="notice" role="status"></p><div class="scores" id="scores"></div></section>
@@ -62,7 +109,7 @@ function renderNames(){
  let old=Array.from(el("names").querySelectorAll("input")).map(x=>x.value);if(old.length)saved=old;
  let n=Number(el("number").value);el("names").replaceChildren();
  for(let i=0;i<n;i++){let box=document.createElement("div");box.className="score";let label=document.createElement("label");label.textContent=(mode==="teams"?"Equipo ":"Persona ")+(i+1);let input=document.createElement("input");input.setAttribute("aria-label",label.textContent);input.value=saved[i]||label.textContent;box.append(label,input);el("names").append(box)}
- let used=Math.floor(questions.length/n)*n;el("plan").textContent=used+" preguntas · "+(used/n)+" turnos por "+(mode==="teams"?"equipo":"persona")+"."
+ let used=Math.floor(questions.length/n)*n;el("plan").textContent=used+" preguntas en total"
 }
 function scores(){el("scores").replaceChildren();names.forEach((name,i)=>{let b=document.createElement("div");b.className="score"+(i===turn%names.length?" turn":"");let s=document.createElement("span");s.textContent=name;let n=document.createElement("b");n.textContent=points[i]+" puntos";b.append(s,n);el("scores").append(b)})}
 function ready(){
@@ -78,15 +125,41 @@ function judge(point){
  if(turn>=total){finish();return}ready()
 }
 function finish(){
- phase="end";stopTimer();el("game").classList.add("hidden");el("end").classList.remove("hidden");el("ranking").replaceChildren();
+ phase="end";stopTimer();el("game").classList.add("hidden");el("end").classList.remove("hidden");el("reset").classList.add("hidden");el("ranking").replaceChildren();
  let top=Math.max(...points);names.map((n,i)=>[n,points[i]]).sort((a,b)=>b[1]-a[1]).forEach(([n,p])=>{let row=document.createElement("p");row.textContent=(p===top?"★ ":"")+n+" · "+p+" puntos";el("ranking").append(row)})
 }
-function setup(){stopTimer();phase="setup";el("setup").classList.remove("hidden");el("game").classList.add("hidden");el("end").classList.add("hidden");configure()}
+function setup(focus = false) {
+ stopTimer();
+ phase = "setup";
+ el("setup").classList.remove("hidden");
+ ["playheader", "game", "end"].forEach(id => el(id).classList.add("hidden"));
+ el("customize").open = false;
+ configure();
+ if (focus) {
+  el("setupheading").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+ }
+}
 el("mode").onchange=()=>{saved=[];el("names").replaceChildren();configure()};
 el("number").onchange=renderNames;
-el("start").onclick=()=>{names=Array.from(el("names").querySelectorAll("input")).map((x,i)=>x.value.trim()||((mode==="teams"?"Equipo ":"Persona ")+(i+1)));points=names.map(()=>0);total=Math.floor(questions.length/names.length)*names.length;deck=shuffle([...questions]).slice(0,total);turn=0;el("setup").classList.add("hidden");el("game").classList.remove("hidden");ready()};
+el("start").onclick = () => {
+ names = Array.from(el("names").querySelectorAll("input")).map((input, i) =>
+  input.value.trim() || `${mode === "teams" ? "Equipo" : "Persona"} ${i + 1}`
+ );
+ points = names.map(() => 0);
+ total = Math.floor(questions.length / names.length) * names.length;
+ deck = shuffle([...questions]).slice(0, total);
+ turn = 0;
+ el("setup").classList.add("hidden");
+ ["playheader", "game", "reset"].forEach(id => el(id).classList.remove("hidden"));
+ ready();
+ el("show").focus({ preventScroll: true });
+ window.scrollTo(0, 0);
+};
 el("show").onclick=showQuestion;el("valid").onclick=()=>judge(1);el("invalid").onclick=()=>judge(0);
-el("again").onclick=setup;el("reset").onclick=()=>{if(phase==="setup"||phase==="end"){setup();return}el("dialog").showModal()};
-el("cancel").onclick=()=>el("dialog").close();el("confirm").onclick=()=>{el("dialog").close();setup()};
+el("again").onclick = () => setup(true);
+el("reset").onclick = () => el("dialog").showModal();
+el("cancel").onclick = () => el("dialog").close();
+el("confirm").onclick = () => { el("dialog").close(); setup(true); };
 setup();
 </script></body></html>
