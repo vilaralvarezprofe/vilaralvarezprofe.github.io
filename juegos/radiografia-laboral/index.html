@@ -6,11 +6,14 @@
 .bad{border:2px solid #b42318!important;background:#fee4e2!important}button:disabled{cursor:default;opacity:.8}.btn:disabled{background:#e2e8ef;color:#536475;border-color:#aab8c4}.solution{line-height:1.55}
 
 .landing, .results { max-width: 760px; margin: 0 auto; padding: clamp(18px, 4vw, 36px); }
-.landing .eyebrow { color: #174f73; }
+.landing .eyebrow { margin: 0 0 4px; color: #174f73; }
 .landing h1, .results h1 { line-height: 1.12; }
-.landing h2 { margin-top: 20px; font-size: 19px; }
+.landing h1 { margin: 0; }
+.landing-topics { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 18px; padding: 0; list-style: none; }
+.landing-topics li { max-width: 100%; padding: 4px 10px; border: 1px solid #ced8df; border-radius: 999px; background: #f4f7f9; color: #314a5c; font-size: 13px; line-height: 1.45; }
+.landing h2 { margin: 0; font-size: 19px; }
 .landing ol { margin: 8px 0 18px; padding-inline-start: 24px; }
-.landing li + li { margin-top: 6px; }
+.landing ol li + li { margin-top: 6px; }
 .task-intro { margin: 10px 0; padding: 10px 13px; border-left: 3px solid #174f73; border-radius: 0 8px 8px 0; background: #e8f0f5; }
 .task-intro p { margin: 0; }
 .task-intro p + p { margin-top: 4px; }
@@ -25,14 +28,19 @@
 </style></head>
 <body><main>
   <section class="landing panel" id="landing">
-    <p class="eyebrow">IPE I · Unidad 2</p>
+    <p class="eyebrow">Derecho laboral</p>
     <h1>Radiografía laboral</h1>
     <p>Dos retos en equipo. Tiempo orientativo de 20 a 30 minutos.</p>
+    <ul class="landing-topics" role="list" aria-label="Temas del juego">
+      <li>Derechos y deberes laborales</li>
+      <li>Poderes del empresario</li>
+      <li>Relación laboral</li>
+    </ul>
     <h2>Cómo se juega</h2>
     <ol>
       <li>Clasificad 12 expedientes como relación laboral ordinaria, especial o excluida.</li>
       <li>Colocad 14 tarjetas en su categoría de derechos, deberes o poderes del empresario.</li>
-      <li>Comprobad las respuestas. Cada reto termina al acertar todo o agotar tres intentos. Después de los dos, pulsad <strong>Ver resultados</strong>.</li>
+      <li>Comprobad las respuestas. Cada reto termina al acertar todo o agotar tres intentos. Al terminar pulsad <strong>ver resultados</strong>.</li>
     </ol>
     <button class="btn primary" type="button" id="start">Empezar</button>
   </section>
