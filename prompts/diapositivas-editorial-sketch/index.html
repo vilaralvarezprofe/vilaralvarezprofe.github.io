@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../script.js" defer></script>
   <script src="../copiar.js" defer></script>
+  <script src="muestra.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -94,11 +95,27 @@
       <aside class="prompt-sample" aria-labelledby="sample-title">
         <h2 id="sample-title">Muestra del resultado</h2>
         <figure>
-          <img src="../../assets/diapositiva-editorial-sketch.png" width="917" height="511" alt="Diapositiva en gallego sobre primeros auxilios y emergencias laborales, con una cruz naranja dibujada a mano sobre un fondo crema.">
-          <figcaption>Diapositiva de una presentación de NotebookLM sobre primeros auxilios y emergencias laborales.</figcaption>
+          <a class="prompt-sample-link" href="../../assets/diapositiva-editorial-sketch.webp" aria-labelledby="sample-open-label">
+            <img src="../../assets/diapositiva-editorial-sketch.webp" width="1541" height="857" loading="lazy" alt="«Un risco invisible ascende desde o subsolo galego.» Una casa de piedra dibujada sobre terreno agrietado, rodeada de trazos a mano.">
+            <span id="sample-open-label">Ampliar imagen <span aria-hidden="true">↗</span></span>
+          </a>
+          <figcaption>Diapositiva creada con NotebookLM en estilo Editorial Sketch.</figcaption>
         </figure>
       </aside>
     </div>
+
+    <dialog class="sample-viewer" aria-labelledby="sample-viewer-title">
+      <header class="sample-viewer-toolbar">
+        <h2 id="sample-viewer-title">Muestra de Editorial Sketch</h2>
+        <div class="sample-viewer-actions">
+          <button class="button button-primary sample-viewer-zoom" type="button" aria-controls="sample-viewer-image">Ampliar</button>
+          <form method="dialog">
+            <button class="button sample-viewer-close" type="submit" autofocus>Cerrar</button>
+          </form>
+        </div>
+      </header>
+      <div class="sample-viewer-image" id="sample-viewer-image" role="region" aria-label="Diapositiva ampliable" tabindex="0"></div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

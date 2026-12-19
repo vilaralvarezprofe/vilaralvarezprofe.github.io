@@ -45,7 +45,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | --- | --- |
 | [`index.html`](index.html) | Portada y accesos a las secciones. |
 | [`ludoteca/`](ludoteca/), [`recursos/`](recursos/), [`herramientas/`](herramientas/) y [`sobre-mi/`](sobre-mi/) | Páginas de sección. |
-| [`prompts/`](prompts/) | Cuadrícula de Mis prompts, fichas individuales y función de copia. |
+| [`prompts/`](prompts/) | Cuadrícula de Mis prompts, fichas individuales, función de copia y visor para la muestra de Editorial Sketch. |
 | [`proyectos/`](proyectos/) | Redirección de la dirección anterior a Mis prompts. |
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
 | [`script.js`](script.js) | Menú móvil y redirección de enlaces antiguos de Inicio a las páginas de sección. |
