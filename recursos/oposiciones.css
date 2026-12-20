@@ -71,7 +71,6 @@
 }
 
 .material-copy .material-detail {
-  margin-top: auto;
   padding-top: 6px;
   color: #A64624;
   font-size: 0.85rem;
@@ -79,13 +78,13 @@
 }
 
 #temario-detail {
-  margin-top: 0;
   padding-top: 0;
 }
 
 .material-action {
   align-self: flex-start;
-  margin-top: 4px;
+  margin-top: auto;
+  cursor: pointer;
 }
 
 .opposition-contact {
@@ -107,6 +106,94 @@
   margin-top: 6px;
 }
 
+html:has(.sample-reader[open]) {
+  overflow: hidden;
+}
+
+.sample-reader {
+  padding: 0;
+  width: min(900px, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(850px, calc(100dvh - 2rem));
+  border: 1px solid #EAE0D7;
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.sample-reader[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.sample-reader::backdrop {
+  background: rgb(48 42 53 / 62%);
+}
+
+.sample-reader-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 14px clamp(14px, 3vw, 25px);
+  border-bottom: 1px solid var(--line);
+}
+
+.sample-reader-header h2 {
+  flex: 1 1 12ch;
+  margin: 0;
+  font: 600 clamp(1.25rem, 3vw, 1.8rem)/1.15 var(--font-display);
+  text-wrap: balance;
+}
+
+.sample-reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sample-reader-controls .button {
+  background: var(--white);
+  border-color: var(--line);
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+}
+
+.sample-reader-controls .sample-reader-close {
+  width: 44px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.sample-pages {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(10px, 2.5vw, 24px);
+  background: #EDE7E1;
+}
+
+.sample-pages img {
+  display: block;
+  width: min(100%, 650px);
+  height: auto;
+  margin-inline: auto;
+  background: var(--white);
+  box-shadow: 0 2px 9px rgb(48 42 53 / 13%);
+}
+
+.sample-pages img + img {
+  margin-top: 12px;
+}
+
+.sample-pages.is-expanded img {
+  width: max(125%, 850px);
+}
+
 @media (max-width: 760px) {
   .material-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -115,5 +202,19 @@
   .opposition-contact {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .material-action {
+    margin-top: 4px;
+  }
+
+  .sample-reader {
+    width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 16px;
+  }
+
+  .sample-reader-header {
+    gap: 8px;
   }
 }

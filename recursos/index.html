@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../footer.css">
   <link rel="stylesheet" href="oposiciones.css">
   <script src="../script.js" defer></script>
+  <script src="muestras.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -54,7 +55,7 @@
             <h2 id="temario-title">Temario de FOL</h2>
             <p>Temas listos para estudiar y desarrollar en las dos horas de la prueba escrita.</p>
             <p class="material-detail" id="temario-detail">Tema 2 completo</p>
-            <a class="button button-primary material-action" href="tema-2-fol.pdf" download aria-describedby="temario-detail">Consultar muestra</a>
+            <button class="button button-primary material-action" type="button" data-sample="muestra-temario" aria-haspopup="dialog" aria-describedby="temario-detail">Consultar muestra</button>
           </div>
         </article>
 
@@ -66,7 +67,7 @@
             <h2 id="programacion-title">Programación didáctica de IPE I</h2>
             <p>Diseñada para el Ciclo Superior de Animación Sociocultural y Turística, con desarrollo de las unidades didácticas e instrumentos de evaluación.</p>
             <p class="material-detail">Convocatoria 2025 · Galicia</p>
-            <a class="button button-primary material-action" href="muestra-programacion-ipe-i.pdf" download aria-label="Consultar muestra de la programación didáctica de IPE I">Consultar muestra</a>
+            <button class="button button-primary material-action" type="button" data-sample="muestra-programacion" aria-haspopup="dialog" aria-describedby="programacion-title">Consultar muestra</button>
           </div>
         </article>
       </div>
@@ -93,5 +94,32 @@
       <a class="back-to-top" href="#">Volver arriba ↑</a>
     </div>
   </footer>
+
+  <dialog class="sample-reader" aria-labelledby="sample-reader-title">
+    <header class="sample-reader-header">
+      <h2 id="sample-reader-title"></h2>
+      <div class="sample-reader-controls">
+        <button class="button sample-reader-zoom" type="button" aria-controls="sample-pages">Ampliar</button>
+        <button class="button sample-reader-close" type="button" aria-label="Cerrar muestra" autofocus><span aria-hidden="true">×</span></button>
+      </div>
+    </header>
+    <div class="sample-pages" id="sample-pages" tabindex="0" role="region" aria-label="Páginas de la muestra"></div>
+  </dialog>
+
+  <template id="muestra-temario" data-title="Tema 2 completo">
+    <img src="muestras/temario/pagina-1.webp" width="1005" height="1300" alt="Tema 2, página 1 de 4">
+    <img src="muestras/temario/pagina-2.webp" width="1005" height="1300" alt="Tema 2, página 2 de 4" loading="lazy">
+    <img src="muestras/temario/pagina-3.webp" width="1005" height="1300" alt="Tema 2, página 3 de 4" loading="lazy">
+    <img src="muestras/temario/pagina-4.webp" width="1005" height="1300" alt="Tema 2, página 4 de 4" loading="lazy">
+  </template>
+
+  <template id="muestra-programacion" data-title="Programación didáctica de IPE I">
+    <img src="muestras/programacion/pagina-1.webp" width="920" height="1300" alt="Programación didáctica de IPE I, página 1 de 6">
+    <img src="muestras/programacion/pagina-2.webp" width="920" height="1300" alt="Programación didáctica de IPE I, página 2 de 6" loading="lazy">
+    <img src="muestras/programacion/pagina-3.webp" width="920" height="1300" alt="Programación didáctica de IPE I, página 3 de 6" loading="lazy">
+    <img src="muestras/programacion/pagina-4.webp" width="920" height="1300" alt="Programación didáctica de IPE I, página 4 de 6" loading="lazy">
+    <img src="muestras/programacion/pagina-5.webp" width="920" height="1300" alt="Programación didáctica de IPE I, página 5 de 6" loading="lazy">
+    <img src="muestras/programacion/pagina-6.webp" width="920" height="1300" alt="Programación didáctica de IPE I, página 6 de 6" loading="lazy">
+  </template>
 </body>
 </html>

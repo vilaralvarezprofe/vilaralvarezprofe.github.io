@@ -27,7 +27,7 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 ## El proyecto por dentro
 
-La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. [**Calculadoras y trámites**](herramientas/) reúne servicios oficiales en dos bloques, Trabajo y derechos y Prestaciones y cotización. Sus enlaces se abren en una pestaña nueva. [**Preparación de oposiciones de FOL**](recursos/) ofrece muestras descargables del Tema 2 completo del temario y de la programación didáctica de IPE I. También ofrece un enlace de contacto por correo para consultar sobre los materiales completos. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. [**Calculadoras y trámites**](herramientas/) reúne servicios oficiales en dos bloques, Trabajo y derechos y Prestaciones y cotización. Sus enlaces se abren en una pestaña nueva. [**Preparación de oposiciones de FOL**](recursos/) muestra el Tema 2 completo del temario y la muestra de la programación didáctica de IPE I en un visor dentro de la página. También ofrece un enlace de contacto por correo para consultar sobre los materiales completos. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
 
 El pie común de las páginas y los juegos reúne Instagram, el contacto por correo y el acceso al repositorio de GitHub.
 
@@ -47,6 +47,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | --- | --- |
 | [`index.html`](index.html) | Portada y accesos a las secciones. |
 | [`ludoteca/`](ludoteca/), [`recursos/`](recursos/), [`herramientas/`](herramientas/) y [`sobre-mi/`](sobre-mi/) | Páginas de sección. |
+| [`recursos/muestras/`](recursos/muestras/) | Páginas de las muestras de Oposiciones FOL, renderizadas desde sus PDF y cargadas al abrir el visor. |
 | [`prompts/`](prompts/) | Cuadrícula de Mis prompts, fichas individuales, función de copia y visor para la muestra de Editorial Sketch. |
 | [`proyectos/`](proyectos/) | Redirección de la dirección anterior a Mis prompts. |
 | [`styles.css`](styles.css) | Tipografía, colores y diseño para móvil y escritorio. |
@@ -57,7 +58,7 @@ Cada juego incluye sus estilos, imágenes y código en un único archivo HTML. P
 | [`.github/readme/`](.github/readme/) | Cabecera y vistas previas de este README. |
 | [`AGENTS.md`](AGENTS.md) | Criterios de contenido, diseño, mantenimiento y publicación. |
 
-Quedan pendientes el buscador, los filtros y una vista previa integrada de PDF.
+Quedan pendientes el buscador y los filtros.
 
 </details>
 
