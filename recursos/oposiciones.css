@@ -6,6 +6,12 @@
   text-wrap: pretty;
 }
 
+@media (min-width: 930px) and (max-width: 980px) {
+  .resource-lead p {
+    margin-inline-end: -24px;
+  }
+}
+
 .opposition-materials {
   display: grid;
   gap: 24px;
