@@ -26,6 +26,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--canvas); font-size: 16px; }
+body:has(.app-shell > .hero) { min-height: 100dvh; display: flex; flex-direction: column; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #78b9cb; outline-offset: 3px; }
@@ -37,11 +38,12 @@ a { color: inherit; }
 .topbar-meta { color: #d0dce1; font-size: .9rem; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
 .meta-dot { width: 7px; height: 7px; border-radius: 50%; background: #75c4a0; }
 .app-shell { width: min(1120px, calc(100% - 32px)); min-height: calc(100vh - 118px); margin: 24px auto; }
+.app-shell:has(> .hero) { min-height: 0; margin-block: clamp(12px, 3vh, 24px); }
 .site-footer { color: var(--muted); text-align: center; font-size: .85rem; padding: 16px; }
 .loading { padding: 40px; text-align: center; color: var(--muted); }
 
 .hero, .game-card, .result-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
-.hero { max-width: 840px; margin: clamp(16px, 4vh, 36px) auto; padding: clamp(26px, 5vw, 54px); }
+.hero { max-width: 840px; margin-inline: auto; padding: clamp(16px, min(4vw, 6vh), 44px); }
 .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 13px; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.04em; }
@@ -184,6 +186,14 @@ h1 { max-width: 760px; margin-bottom: 14px; font-size: clamp(2rem, 5vw, 3.4rem);
   .task-footer .btn { width: 100%; }
   .footer-note { order: 2; }
   .salary-table th, .salary-table td { padding: 9px 8px; font-size: .9rem; }
+}
+
+@media (max-height: 700px) {
+  .app-shell:has(> .hero) { margin-block: 10px; }
+  .hero { padding-block: 16px; }
+  .hero-meta { margin-top: 12px; }
+  .hero-instructions { margin-top: 14px; padding-top: 12px; }
+  .hero .btn { margin-top: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
