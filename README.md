@@ -17,7 +17,7 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 **[Detectives de riesgos ↗](https://vilaralvarezprofe.github.io/juegos/detectives-de-riesgos/)** · Leed las instrucciones de la portada y pulsad **Empezar**. Buscad **5 diferencias** en cada uno de los **3 escenarios** y explicad qué riesgo supone cada cambio antes de señalarlo.
 
-**[Auditoría PRL ↗](https://vilaralvarezprofe.github.io/juegos/auditoria-prl/)** · Revisad **15 expedientes**, valorad las evidencias y contrastad vuestras decisiones en la inspección final.
+**[Auditoría PRL ↗](https://vilaralvarezprofe.github.io/juegos/auditoria-prl/)** · Leed las instrucciones de la portada y responded a los **15 expedientes**. En la inspección final, pulsad **Ver solución** para comparar cada respuesta y leer la explicación.
 
 **[Expediente Savia Gestión ↗](https://vilaralvarezprofe.github.io/juegos/expedientes-laborales/)** · Revisad en equipo siete retos sobre fuentes del derecho laboral, participación y libertad sindical.
 
