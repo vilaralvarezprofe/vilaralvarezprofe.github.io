@@ -28,15 +28,104 @@ content="width=device-width,initial-scale=1.0">
 
 body{
   margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
   font-family:Arial,Helvetica,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
 
 main{
+  width:100%;
   max-width:1600px;
-  margin:auto;
+  margin:0 auto;
   padding:16px;
+}
+
+.landing{
+  max-width:780px;
+  margin:clamp(8px,4vh,36px) auto;
+  padding:clamp(20px,5vw,44px);
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--panel);
+  box-shadow:0 16px 45px rgba(23,35,43,.08);
+  font-family:Inter,system-ui,sans-serif;
+  line-height:1.55;
+}
+
+.landing .eyebrow{
+  margin:0 0 8px;
+  color:var(--blue);
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+.landing h1{
+  margin:0;
+  font-size:clamp(2rem,5vw,3rem);
+  line-height:1.12;
+  letter-spacing:-.03em;
+}
+
+.landing .intro{
+  margin:12px 0 16px;
+}
+
+.landing-scenarios{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 22px;
+  padding:0;
+  list-style:none;
+}
+
+.landing-scenarios li{
+  padding:4px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#f4f7f9;
+  color:var(--blue);
+  font-size:.85rem;
+}
+
+.landing-instructions{
+  padding-top:17px;
+  border-top:1px solid var(--border);
+}
+
+.landing-instructions h2{
+  margin:0;
+  font-size:1.2rem;
+}
+
+.landing-instructions ol{
+  margin:8px 0 0;
+  padding-inline-start:1.35rem;
+}
+
+.landing-instructions li + li{
+  margin-top:6px;
+}
+
+.landing .primary{
+  margin-top:22px;
+  padding-inline:20px;
+  font-weight:700;
+}
+
+.landing .primary:hover{
+  background:#19485e;
+}
+
+.landing button:focus-visible,
+#game-title:focus{
+  outline:3px solid var(--blue);
+  outline-offset:3px;
 }
 
 header{
@@ -371,9 +460,31 @@ th{
 
 <main>
 
+<section class="landing" id="landing" aria-labelledby="landing-title">
+  <p class="eyebrow">Prevención de riesgos laborales</p>
+  <h1 id="landing-title">Detectives de riesgos</h1>
+  <p class="intro">Jugad por turnos en tres equipos. Encontrad cinco diferencias en cada escenario y explicad qué riesgo laboral revela cada cambio.</p>
+  <ul class="landing-scenarios" role="list" aria-label="Escenarios del juego">
+    <li>Oficina y zona técnica</li>
+    <li>Almacén y preparación de pedidos</li>
+    <li>Limpieza y acondicionamiento</li>
+  </ul>
+  <section class="landing-instructions">
+    <h2>Cómo se juega</h2>
+    <ol>
+      <li>Comparad las dos imágenes de cada escenario. Las diferencias están en la <strong>escena B</strong>.</li>
+      <li>En vuestro turno, explicad qué ha cambiado y por qué puede suponer un riesgo. Después, pulsad sobre ese punto.</li>
+      <li>Si acertáis, sumáis un punto y conserváis el turno. Si falláis, pasa al siguiente equipo.</li>
+      <li>Al encontrar las cinco diferencias, pasad al siguiente escenario. Tras el último, veréis el marcador final.</li>
+    </ol>
+  </section>
+  <button type="button" class="primary" id="start">Empezar</button>
+</section>
+
+<div id="game" hidden>
 <header>
 
-<h1>Detectives de riesgos</h1>
+<h1 id="game-title" tabindex="-1">Detectives de riesgos</h1>
 
 <p>
 Compara ambas escenas. La imagen B contiene cinco diferencias relacionadas
@@ -709,6 +820,7 @@ Jugar de nuevo
 
 </section>
 
+</div>
 </main>
 <script>
 
@@ -1510,9 +1622,14 @@ document
 );
 
 
-paintTimer();
-updateTeams();
-loadRound();
+document.getElementById("start").addEventListener("click", function(){
+  paintTimer();
+  updateTeams();
+  loadRound();
+  document.getElementById("landing").hidden = true;
+  document.getElementById("game").hidden = false;
+  document.getElementById("game-title").focus();
+}, { once:true });
 
 </script>
 

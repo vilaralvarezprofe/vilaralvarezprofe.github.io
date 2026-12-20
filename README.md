@@ -15,7 +15,7 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 **[Panel PRL ↗](https://vilaralvarezprofe.github.io/juegos/panel-prl/)** · ¿Gastáis los puntos en una vocal o probáis con otra consonante? Descifrad la frase y resolved el reto de cada uno de los **8 paneles**.
 
-**[Detectives de riesgos ↗](https://vilaralvarezprofe.github.io/juegos/detectives-de-riesgos/)** · ¿Qué ha cambiado en el puesto de trabajo? Buscad **5 diferencias** en cada uno de los **3 escenarios** y explicad qué riesgo supone cada cambio antes de señalarlo.
+**[Detectives de riesgos ↗](https://vilaralvarezprofe.github.io/juegos/detectives-de-riesgos/)** · Leed las instrucciones de la portada y pulsad **Empezar**. Buscad **5 diferencias** en cada uno de los **3 escenarios** y explicad qué riesgo supone cada cambio antes de señalarlo.
 
 **[Auditoría PRL ↗](https://vilaralvarezprofe.github.io/juegos/auditoria-prl/)** · Revisad **15 expedientes**, valorad las evidencias y contrastad vuestras decisiones en la inspección final.
 
