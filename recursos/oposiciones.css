@@ -42,28 +42,12 @@
   background: var(--cream);
 }
 
-.material-cover,
-.material-cover-pending {
-  width: clamp(138px, 16vw, 184px);
-  height: auto;
-  aspect-ratio: 665 / 860;
-}
-
 .material-cover {
   display: block;
-  object-fit: contain;
+  width: auto;
+  height: clamp(178px, 20.7vw, 238px);
   background: var(--white);
   box-shadow: 0 0 0 1px var(--line), 0 5px 16px rgba(48, 42, 53, 0.1);
-}
-
-.material-cover-pending {
-  display: grid;
-  place-items: center;
-  padding: 12px;
-  border: 1px dashed var(--muted);
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-align: center;
 }
 
 .material-copy {
@@ -102,14 +86,6 @@
 .material-action {
   align-self: flex-start;
   margin-top: 4px;
-}
-
-.material-action:disabled {
-  transform: none;
-  border-color: var(--line);
-  background: var(--cream);
-  box-shadow: none;
-  color: var(--muted);
 }
 
 .opposition-contact {
