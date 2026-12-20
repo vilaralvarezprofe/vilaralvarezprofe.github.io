@@ -27,7 +27,7 @@ Seis juegos para trabajar la **prevención de riesgos laborales** y las **relaci
 
 ## El proyecto por dentro
 
-La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. [**Calculadoras y trámites**](herramientas/) reúne servicios oficiales en dos bloques, Trabajo y derechos y Prestaciones y cotización. Sus enlaces se abren en una pestaña nueva. **Preparación de oposiciones de FOL** incluye una muestra descargable del Tema 2 completo. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
+La web está en desarrollo y **vilaralvarezprofe** es su título provisional. Inicio reúne la presentación y los accesos a las páginas en una vista compacta. La **Ludoteca** reúne las tarjetas que abren los juegos en una nueva pestaña. [**Calculadoras y trámites**](herramientas/) reúne servicios oficiales en dos bloques, Trabajo y derechos y Prestaciones y cotización. Sus enlaces se abren en una pestaña nueva. [**Preparación de oposiciones de FOL**](recursos/) presenta el temario, con la muestra descargable del Tema 2 completo, y la programación didáctica de IPE I, con la muestra pendiente. También ofrece un enlace de contacto por correo para consultar sobre los materiales completos. [**Mis prompts**](prompts/) reúne cuatro fichas con instrucciones de uso y el texto completo para copiar. En **Sobre mí** puedes ver quién está detrás de la web.
 
 El pie común de las páginas y los juegos reúne Instagram, el contacto por correo y el acceso al repositorio de GitHub.
 

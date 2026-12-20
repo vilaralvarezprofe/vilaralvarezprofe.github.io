@@ -1,0 +1,137 @@
+.resource-lead h1 {
+  text-wrap: balance;
+}
+
+.resource-lead p {
+  text-wrap: pretty;
+}
+
+.opposition-materials {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 48px;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.material-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #EAE0D7;
+  border-radius: 22px;
+  background: var(--white);
+}
+
+.material-preview {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  padding: 22px;
+  border-bottom: 1px solid #EAE0D7;
+  background: var(--cream);
+}
+
+.material-cover,
+.material-cover-pending {
+  width: clamp(138px, 16vw, 184px);
+  height: auto;
+  aspect-ratio: 665 / 860;
+}
+
+.material-cover {
+  display: block;
+  object-fit: contain;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line), 0 5px 16px rgba(48, 42, 53, 0.1);
+}
+
+.material-cover-pending {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.material-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.material-copy h2,
+.opposition-contact h2 {
+  margin: 0;
+  font: 600 clamp(1.5rem, 2.8vw, 2rem)/1.12 var(--font-display);
+}
+
+.material-copy p,
+.opposition-contact p {
+  margin: 0;
+  color: #5e5661;
+}
+
+.material-copy .material-detail {
+  margin-top: auto;
+  padding-top: 6px;
+  color: #A64624;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#temario-detail {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.material-action {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.material-action:disabled {
+  transform: none;
+  border-color: var(--line);
+  background: var(--cream);
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.opposition-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #EAE0D7;
+  border-radius: 22px;
+  background: var(--cream);
+}
+
+.opposition-contact h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+}
+
+.opposition-contact p {
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .material-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opposition-contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
